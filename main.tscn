@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://tq12n0u3jd55"]
 
 [ext_resource type="PackedScene" uid="uid://b7qvckpqe22a0" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://cams2oo8ctgn2" path="res://enemy.tscn" id="2_0xm2m"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_stuq3"]
 size = Vector3(60, 2, 60)
@@ -24,10 +25,13 @@ transform = Transform3D(1, 0, 0, 0, -0.009110185, 0.9999585, 0, -0.9999585, -0.0
 shadow_enabled = true
 
 [node name="Player" parent="." unique_id=578228100 instance=ExtResource("1_ig7tw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24914932, 2.7686424, 4.1082077)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24914932, 0.7686424, 4.1082077)
 
 [node name="CameraPivot" type="Marker3D" parent="Player" unique_id=1881481451]
 transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0.24914932, -2.7686424, -4.1082077)
 
 [node name="Camera3D" type="Camera3D" parent="Player/CameraPivot" unique_id=251160403]
 transform = Transform3D(1, 0, 0, 0, 0.86677426, -0.49870092, 0, 0.49870092, 0.86677426, 0.3656373, -1.390285, 10.043072)
+
+[node name="Enemy" parent="." unique_id=1423254807 node_paths=PackedStringArray("target") instance=ExtResource("2_0xm2m")]
+target = NodePath("../Player")
