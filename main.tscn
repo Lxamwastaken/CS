@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://tq12n0u3jd55"]
+
+[ext_resource type="PackedScene" uid="uid://b7qvckpqe22a0" path="res://player.tscn" id="1_ig7tw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_stuq3"]
+size = Vector3(60, 2, 60)
+
+[sub_resource type="BoxMesh" id="BoxMesh_stuq3"]
+size = Vector3(60, 2, 60)
+
+[node name="Main" type="Node3D" unique_id=1583717570]
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=2021128773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1872054926]
+shape = SubResource("BoxShape3D_stuq3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1623446561]
+mesh = SubResource("BoxMesh_stuq3")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1887334608]
+transform = Transform3D(1, 0, 0, 0, -0.009110185, 0.9999585, 0, -0.9999585, -0.009110185, 0, 18.683578, 0)
+shadow_enabled = true
+
+[node name="Player" parent="." unique_id=578228100 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24914932, 2.7686424, 4.1082077)
+
+[node name="CameraPivot" type="Marker3D" parent="Player" unique_id=1881481451]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0.24914932, -2.7686424, -4.1082077)
+
+[node name="Camera3D" type="Camera3D" parent="Player/CameraPivot" unique_id=251160403]
+transform = Transform3D(1, 0, 0, 0, 0.86677426, -0.49870092, 0, 0.49870092, 0.86677426, 0.3656373, -1.390285, 10.043072)
