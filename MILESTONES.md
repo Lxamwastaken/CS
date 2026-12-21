@@ -13,7 +13,7 @@ Work top to bottom. Don't start a milestone until the one before it is committed
 |---|---|---|---|
 | [M0](#m0-setup) | Setup | 1 evening | Done |
 | [M1](#m1-movement-and-camera) | Movement and camera | Weekend 1 | Done |
-| [M2](#m2-enemies) | Enemies | Weekend 2 | Not started |
+| [M2](#m2-enemies) | Enemies | Weekend 2 | Done |
 | [M3](#m3-combat) | Combat | Weekend 3 | Not started |
 | [M4](#m4-xp-and-level-up) | XP and level-up | Weekend 4 | Not started |
 | [M5](#m5-make-it-a-game) | Make it a game | After tripwire | Not started |
@@ -44,13 +44,13 @@ Work top to bottom. Don't start a milestone until the one before it is committed
 
 *Target: weekend 2*
 
-- [ ] Enemy scene with a simple mesh
-- [ ] Enemy chases the player (do this without the tutorial)
-- [ ] Spawner places enemies on a ring around the player
-- [ ] Spawn rate increases over time
-- [ ] Player has health and takes damage on contact
-- [ ] Death restarts the scene
-- [ ] Commit
+- [x] Enemy scene with a simple mesh
+- [x] Enemy chases the player (do this without the tutorial)
+- [x] Spawner places enemies on a ring around the player
+- [x] Spawn rate increases over time
+- [x] Player has health and takes damage on contact
+- [x] Death restarts the scene
+- [x] Commit
 
 ## M3: Combat
 
