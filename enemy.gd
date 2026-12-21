@@ -6,7 +6,7 @@ class_name Enemy
 @export var fall_acceleration: float = 75.0
 
 func _physics_process(_delta: float) -> void:
-	if target == null:
+	if target == null or not target.is_inside_tree():
 		return
 	var direction: Vector3 = target.global_position - global_position # arrow pointing from this enemy to the target
 	direction.y = 0.0             # stay on the ground, don't fly up at the player

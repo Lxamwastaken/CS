@@ -1,15 +1,23 @@
 extends CharacterBody3D
 
 # How fast the player moves in meters per second.
-@export var speed = 14
+@export var speed: float = 14.0
 # The downward acceleration when in the air, in meters per second squared.
-@export var fall_acceleration = 75
+@export var fall_acceleration: float = 75.0
 # Vertical impulse applied to the character upon jumping in meters per second.
-@export var jump_impulse = 20
-
+@export var jump_impulse: float = 20.0
 @export var sensitivity: float = 0.003
+@export var max_health: int = 100
+@export var contact_damage: int = 10
 
-var target_velocity = Vector3.ZERO
+@onready var health: int = max_health
+@onready var hurtbox: Area3D = $Hurtbox
+@onready var invuln_timer: Timer = $Hurtbox/InvulnTimer
+
+signal health_changed(current: int, maximum: int)
+signal died
+
+var target_velocity: Vector3 = Vector3.ZERO
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -21,8 +29,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
-func _physics_process(delta):
-	var direction = Vector3.ZERO
+func _physics_process(delta: float) -> void:
+	var direction: Vector3 = Vector3.ZERO
+	move_and_slide()
+	_check_contact()
 
 	if Input.is_action_pressed("move_right"):
 		direction.x += 1
@@ -37,7 +47,6 @@ func _physics_process(delta):
 		direction = direction.normalized()
 		direction = direction.rotated(Vector3.UP, rotation.y)
 		# Setting the basis property will affect the rotation of the node.
-		$Pivot.basis = Basis.looking_at(direction)
 
 	# Ground Velocity
 	target_velocity.x = direction.x * speed
@@ -53,3 +62,21 @@ func _physics_process(delta):
 	# Moving the Character
 	velocity = target_velocity
 	move_and_slide()
+	
+func _check_contact() -> void:
+	if not invuln_timer.is_stopped():
+		return
+	for body in hurtbox.get_overlapping_bodies():
+		if body is Enemy: 
+			take_damage(contact_damage)
+			return
+
+
+func take_damage(amount: int) -> void:
+	health = maxi(0, health - amount)                # subtract, but never go below 0 (maxi)
+	health_changed.emit(health, max_health)
+	print("health: ", health)     # temporary, no UI until M4
+	invuln_timer.start()        # begin the cooldown
+	if health == 0:
+		died.emit()
+		get_tree().reload_current_scene()          # reload the current scene
