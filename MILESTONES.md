@@ -11,7 +11,7 @@ Work top to bottom. Don't start a milestone until the one before it is committed
 
 | # | Milestone | Target | Status |
 |---|---|---|---|
-| [M0](#m0-setup) | Setup | 1 evening | Not started |
+| [M0](#m0-setup) | Setup | 1 evening | Done |
 | [M1](#m1-movement-and-camera) | Movement and camera | Weekend 1 | Not started |
 | [M2](#m2-enemies) | Enemies | Weekend 2 | Not started |
 | [M3](#m3-combat) | Combat | Weekend 3 | Not started |
@@ -25,10 +25,10 @@ Work top to bottom. Don't start a milestone until the one before it is committed
 
 *Target: 1 evening*
 
-- [ ] Install Godot 4 standard (not .NET)
-- [ ] Create a Git repo and add a Godot `.gitignore`
-- [ ] Turn on static typing warnings in project settings
-- [ ] Commit an empty project
+- [x] Install Godot 4 standard (not .NET)
+- [x] Create a Git repo and add a Godot `.gitignore`
+- [x] Turn on static typing warnings in project settings
+- [x] Commit an empty project
 
 ## M1: Movement and camera
 

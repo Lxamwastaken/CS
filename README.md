@@ -7,7 +7,7 @@ Move, auto-attack, collect XP, pick upgrades, survive.
 
 ![Godot 4](https://img.shields.io/badge/Godot-4.x-478CBF?logo=godotengine&logoColor=white)
 ![GDScript](https://img.shields.io/badge/language-GDScript-355570)
-![Status](https://img.shields.io/badge/status-milestone%200-lightgrey)
+![Status](https://img.shields.io/badge/status-milestone%201-lightgrey)
 ![Type](https://img.shields.io/badge/type-learning%20project-blue)
 
 [Roadmap](#roadmap) · [Design decisions](#design-decisions-and-tradeoffs) · [Run it](#run-it) · [Milestones](MILESTONES.md)
@@ -34,7 +34,7 @@ This is a learning project, not a product. The goal is to build a small game fro
 
 | Milestone | Goal | Status |
 |---|---|---|
-| M0 | Setup: Godot, repo, typing on | Not started |
+| M0 | Setup: Godot, repo, typing on | Done |
 | M1 | Movement and camera | Not started |
 | M2 | Enemies and spawner | Not started |
 | M3 | Auto-attack and combat | Not started |
