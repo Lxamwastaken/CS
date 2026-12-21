@@ -7,8 +7,19 @@ extends CharacterBody3D
 # Vertical impulse applied to the character upon jumping in meters per second.
 @export var jump_impulse = 20
 
+@export var sensitivity: float = 0.003
+
 var target_velocity = Vector3.ZERO
 
+func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		var motion := event as InputEventMouseMotion
+		rotate_y(-motion.relative.x * sensitivity)
+	if event.is_action_pressed("ui_cancel"):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func _physics_process(delta):
 	var direction = Vector3.ZERO
@@ -24,6 +35,7 @@ func _physics_process(delta):
 		
 	if direction != Vector3.ZERO:
 		direction = direction.normalized()
+		direction = direction.rotated(Vector3.UP, rotation.y)
 		# Setting the basis property will affect the rotation of the node.
 		$Pivot.basis = Basis.looking_at(direction)
 
