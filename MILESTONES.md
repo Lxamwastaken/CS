@@ -12,7 +12,7 @@ Work top to bottom. Don't start a milestone until the one before it is committed
 | # | Milestone | Target | Status |
 |---|---|---|---|
 | [M0](#m0-setup) | Setup | 1 evening | Done |
-| [M1](#m1-movement-and-camera) | Movement and camera | Weekend 1 | Not started |
+| [M1](#m1-movement-and-camera) | Movement and camera | Weekend 1 | Done |
 | [M2](#m2-enemies) | Enemies | Weekend 2 | Not started |
 | [M3](#m3-combat) | Combat | Weekend 3 | Not started |
 | [M4](#m4-xp-and-level-up) | XP and level-up | Weekend 4 | Not started |
@@ -34,11 +34,11 @@ Work top to bottom. Don't start a milestone until the one before it is committed
 
 *Target: weekend 1*
 
-- [ ] Do "Your first 3D game" in the Godot docs, typed out (no copy-paste)
-- [ ] Capsule moves on a flat plane with WASD
-- [ ] Jump
-- [ ] Camera follows the player
-- [ ] Commit
+- [x] Do "Your first 3D game" in the Godot docs, typed out (no copy-paste)
+- [x] Capsule moves on a flat plane with WASD
+- [x] Jump
+- [x] Camera follows the player
+- [x] Commit
 
 ## M2: Enemies
 
