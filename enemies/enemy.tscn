@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cams2oo8ctgn2"]
 
-[ext_resource type="Script" uid="uid://cuo7drd32wnn7" path="res://enemy.gd" id="1_7k104"]
+[ext_resource type="Script" uid="uid://cuo7drd32wnn7" path="res://enemies/enemy.gd" id="1_7k104"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_stuq3"]
 

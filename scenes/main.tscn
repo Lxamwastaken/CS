@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://tq12n0u3jd55"]
 
-[ext_resource type="PackedScene" uid="uid://b7qvckpqe22a0" path="res://player.tscn" id="1_ig7tw"]
-[ext_resource type="PackedScene" uid="uid://cams2oo8ctgn2" path="res://enemy.tscn" id="2_0xm2m"]
-[ext_resource type="Script" uid="uid://ck8x7bph3eh67" path="res://spawner.gd" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://b7qvckpqe22a0" path="res://player/player.tscn" id="1_sugp2"]
+[ext_resource type="Script" uid="uid://ck8x7bph3eh67" path="res://systems/spawner.gd" id="2_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://cams2oo8ctgn2" path="res://enemies/enemy.tscn" id="3_tbgi4"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_stuq3"]
 size = Vector3(60, 2, 60)
@@ -25,7 +25,7 @@ mesh = SubResource("BoxMesh_stuq3")
 transform = Transform3D(1, 0, 0, 0, -0.009110185, 0.9999585, 0, -0.9999585, -0.009110185, 0, 18.683578, 0)
 shadow_enabled = true
 
-[node name="Player" parent="." unique_id=578228100 instance=ExtResource("1_ig7tw")]
+[node name="Player" parent="." unique_id=578228100 instance=ExtResource("1_sugp2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24914932, 0.7686424, 4.1082077)
 
 [node name="CameraPivot" type="Marker3D" parent="Player" unique_id=1881481451]
@@ -39,8 +39,8 @@ fov = 85.0
 
 [node name="Spawner" type="Node3D" parent="." unique_id=211642860 node_paths=PackedStringArray("player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2840734, -12.995378)
-script = ExtResource("3_h2yge")
-enemy_scene = ExtResource("2_0xm2m")
+script = ExtResource("2_jyhfs")
+enemy_scene = ExtResource("3_tbgi4")
 player = NodePath("../Player")
 
 [node name="Timer" type="Timer" parent="Spawner" unique_id=1879324292]
