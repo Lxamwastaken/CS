@@ -7,7 +7,7 @@ Move, auto-attack, collect XP, pick upgrades, survive.
 
 ![Godot 4](https://img.shields.io/badge/Godot-4.x-478CBF?logo=godotengine&logoColor=white)
 ![GDScript](https://img.shields.io/badge/language-GDScript-355570)
-![Status](https://img.shields.io/badge/status-milestone%203-lightgrey)
+![Status](https://img.shields.io/badge/status-milestone%204-lightgrey)
 ![Type](https://img.shields.io/badge/type-learning%20project-blue)
 
 [Roadmap](#roadmap) · [Design decisions](#design-decisions-and-tradeoffs) · [Run it](#run-it) · [Milestones](MILESTONES.md)
@@ -37,7 +37,7 @@ This is a learning project, not a product. The goal is to build a small game fro
 | M0 | Setup: Godot, repo, typing on | Done |
 | M1 | Movement and camera | Done |
 | M2 | Enemies and spawner | Done |
-| M3 | Auto-attack and combat | Not started |
+| M3 | Auto-attack and combat | Done |
 | M4 | XP gems and level-up picks | Not started |
 | M5 | Win condition, boss, game over | Not started |
 | M6 | Polish and real art | Not started |
@@ -164,6 +164,31 @@ Each of these was a choice between real options. I wrote down what I gave up so 
 - **What I gave up:** Freedom to jump to the fun parts early. Courses come first, so this gets a few hours a week at most.
 
 </details>
+
+<details>
+<summary><b>Player walks through enemies, with a stop distance</b></summary>
+
+- **Why:** When the player collided with enemies, a crowd could trap me, and that feels unfair in a game about surviving crowds. Enemies now stop in a ring around me instead of overlapping my body.
+- **What I gave up:** Enemies can't block me or be used as walls. I also had to keep the stop distance small enough that the hurtbox still touches them.
+
+</details>
+
+## Performance notes
+
+Tested on an RTX 3060, with the enemy count printed every 0.8 s and FPS read from `Engine.get_frames_per_second()`. FPS is capped at 180 by my display, so "180" means "at least 180".
+
+| | 180 FPS until | ~60 FPS at | Collapse (under 15 FPS) |
+|---|---|---|---|
+| Before fixes | ~270 enemies | ~300 | ~315 |
+| After fixes | ~380 enemies | ~440 | ~465 |
+
+Runs vary by about 30 enemies, so treat these as ranges, not exact numbers.
+
+**What I found:** the Godot profiler showed that almost all the frame time was in the enemy script (`Enemy._physics_process`, about 19.5 ms of a 20.5 ms frame at 349 enemies, roughly 0.056 ms per enemy). The physics engine itself was only 1.2 ms. So the cost is in each enemy's own `move_and_slide()` call, not in the collision solver.
+
+**What didn't help:** turning off shadows, putting enemies on their own collision layer, and disabling the hurtbox check all made no difference. Putting player collision back on also didn't change the numbers, so collision between the player and enemies is not the cost.
+
+**What I changed:** I made three changes at once (one `move_and_slide()` call per frame, enemies on their own
 
 ---
 

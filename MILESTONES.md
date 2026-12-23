@@ -14,7 +14,7 @@ Work top to bottom. Don't start a milestone until the one before it is committed
 | [M0](#m0-setup) | Setup | 1 evening | Done |
 | [M1](#m1-movement-and-camera) | Movement and camera | Weekend 1 | Done |
 | [M2](#m2-enemies) | Enemies | Weekend 2 | Done |
-| [M3](#m3-combat) | Combat | Weekend 3 | Not started |
+| [M3](#m3-combat) | Combat | Weekend 3 | Done |
 | [M4](#m4-xp-and-level-up) | XP and level-up | Weekend 4 | Not started |
 | [M5](#m5-make-it-a-game) | Make it a game | After tripwire | Not started |
 | [M6](#m6-polish-optional) | Polish (optional) | Later | Not started |
@@ -56,12 +56,12 @@ Work top to bottom. Don't start a milestone until the one before it is committed
 
 *Target: weekend 3*
 
-- [ ] Enemies have health
-- [ ] Auto-attack on a timer hits the nearest enemy
-- [ ] Dead enemies are removed
-- [ ] Cap the enemy count and test with 100+ on screen
-- [ ] Fix any lag now, before adding more
-- [ ] Commit
+- [x] Enemies have health
+- [x] Auto-attack on a timer hits the nearest enemy
+- [x] Dead enemies are removed
+- [x] Cap the enemy count and test with 100+ on screen
+- [x] Fix any lag now, before adding more
+- [x] Commit
 
 ## M4: XP and level-up
 

@@ -31,7 +31,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	var direction: Vector3 = Vector3.ZERO
-	move_and_slide()
 	_check_contact()
 
 	if Input.is_action_pressed("move_right"):

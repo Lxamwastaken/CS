@@ -1,12 +1,15 @@
 [gd_scene format=3 uid="uid://b7qvckpqe22a0"]
 
 [ext_resource type="Script" uid="uid://cxx44ll7xu0jc" path="res://player/player.gd" id="1_onrkg"]
+[ext_resource type="Script" uid="uid://bpupw3loak1kn" path="res://player/AutoAttack.gd" id="2_g1dw6"]
+[ext_resource type="Script" uid="uid://pjmr76bryh3l" path="res://player/timer.gd" id="3_yw30f"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_stuq3"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ffxes"]
 
 [node name="Player" type="CharacterBody3D" unique_id=578228100]
+collision_layer = 4
 script = ExtResource("1_onrkg")
 
 [node name="Pivot" type="Node3D" parent="." unique_id=1857430688]
@@ -20,6 +23,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_ffxes")
 
 [node name="Hurtbox" type="Area3D" parent="." unique_id=1367395110]
+collision_layer = 0
+collision_mask = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=1318095540]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 1, 0)
@@ -28,3 +33,11 @@ shape = SubResource("CapsuleShape3D_ffxes")
 [node name="InvulnTimer" type="Timer" parent="Hurtbox" unique_id=1617004850]
 wait_time = 0.5
 one_shot = true
+
+[node name="AutoAttack" type="Node3D" parent="." unique_id=105475751]
+script = ExtResource("2_g1dw6")
+
+[node name="Timer" type="Timer" parent="AutoAttack" unique_id=1601712296]
+wait_time = 0.8
+autostart = true
+script = ExtResource("3_yw30f")
