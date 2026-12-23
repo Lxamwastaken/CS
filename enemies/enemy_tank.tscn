@@ -15,6 +15,7 @@ height = 1.8007813
 radius = 0.8876953
 
 [node name="Enemy" unique_id=578228100 instance=ExtResource("1_ltx0d")]
+speed = 2.0
 max_health = 90
 
 [node name="MeshInstance3D" parent="Pivot" parent_id_path=PackedInt32Array(1857430688) index="0" unique_id=1104117136]

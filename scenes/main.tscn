@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://dpdoojggh73fq" path="res://ui/level_up.tscn" id="5_tbgi4"]
 [ext_resource type="Resource" uid="uid://bpelekmkceulf" path="res://enemies/Tank.tres" id="6_gqmmt"]
 [ext_resource type="Script" uid="uid://xawalhn26q14" path="res://upgrades/upgrade.gd" id="6_ya4ey"]
+[ext_resource type="PackedScene" uid="uid://dvvmdst45p2gt" path="res://enemies/enemy_boss.tscn" id="7_0ld40"]
 [ext_resource type="Resource" uid="uid://bw3axlvaw4hj2" path="res://upgrades/Magnet.tres" id="7_eb6dy"]
 [ext_resource type="Resource" uid="uid://c38e6u4b2p6dc" path="res://upgrades/Quick_Strikes.tres" id="8_trceg"]
 [ext_resource type="Resource" uid="uid://kvjc58eungpx" path="res://upgrades/Sharper_Hits.tres" id="9_a8y0u"]
@@ -56,7 +57,9 @@ fov = 85.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2840734, -12.995378)
 script = ExtResource("2_jyhfs")
 player = NodePath("../Player")
+start_wait = 1.8
 entries = Array[ExtResource("4_dp3eg")]([ExtResource("5_gqmmt"), ExtResource("5_0ld40"), ExtResource("6_gqmmt")])
+boss_scene = ExtResource("7_0ld40")
 
 [node name="Timer" type="Timer" parent="Spawner" unique_id=1879324292]
 autostart = true

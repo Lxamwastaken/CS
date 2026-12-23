@@ -6,6 +6,6 @@
 [resource]
 script = ExtResource("1_iif5k")
 scene = ExtResource("1_xgv6d")
-unlock_time = 120.0
+unlock_time = 180.0
 weight = 0.4
 metadata/_custom_type_script = "uid://dkdbkkisrn677"

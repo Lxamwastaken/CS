@@ -7,6 +7,7 @@ class_name Enemy
 @export var stop_distance: float = 0.9
 @export var max_health: int = 30
 @export var gem_scene: PackedScene
+@export var xp_value: int = 1
 var health: int
 
 func _physics_process(_delta: float) -> void:
@@ -26,21 +27,23 @@ func _physics_process(_delta: float) -> void:
 	if not is_on_floor():
 		velocity.y -= fall_acceleration * _delta
 
-
-
-
 func _ready() -> void:
 	health = max_health
 	add_to_group("enemies")
 
+signal died
 
 func take_damage(amount: int) -> void:
-	health = maxi(0, health - amount)            # subtract, never below 0
+	if health <= 0:
+		return                        # already dead, ignore extra hits this frame
+	health = maxi(0, health - amount)
 	if health == 0:
+		died.emit()
 		_drop_gem()
-		queue_free()                 # remove this enemy from the scene
+		queue_free()
 
 func _drop_gem() -> void:
 	var gem: Gem = gem_scene.instantiate()
+	gem.xp_value = xp_value
 	get_tree().current_scene.add_child(gem)
 	gem.global_position = global_position + Vector3(0.0, 1.0, 0.0)
