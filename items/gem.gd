@@ -19,5 +19,5 @@ func _physics_process(delta: float) -> void:
 
 func _on_body_entered(body: Node3D) -> void:
 	if body is Player:
-		print("collected ", xp_value, " xp")    # temporary
+		(body as Player).add_xp(xp_value)
 		queue_free()                                 # remove the gem

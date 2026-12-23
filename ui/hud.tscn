@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bnjg7sdvf0xce"]
+
+[ext_resource type="Script" uid="uid://cnq5f4ywebpvi" path="res://ui/hud.gd" id="1_rbyyf"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=2076733623]
+script = ExtResource("1_rbyyf")
+
+[node name="XpBar" type="ProgressBar" parent="." unique_id=129434492]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 27.0
+grow_horizontal = 2
+show_percentage = false
+
+[node name="LevelLabel" type="Label" parent="." unique_id=2014006174]
+offset_left = 519.0
+offset_top = 27.0
+offset_right = 559.0
+offset_bottom = 50.0

@@ -84,3 +84,20 @@ func take_damage(amount: int) -> void:
 	if health == 0:
 		died.emit()
 		get_tree().reload_current_scene()          # reload the current scene
+
+signal xp_changed(current: int, needed: int, level: int)
+signal leveled_up(level: int)
+
+var xp: int = 0
+var level: int = 1
+var xp_needed: int = 5
+
+
+func add_xp(amount: int) -> void:
+	xp += amount
+	while xp >= xp_needed:
+		xp -= xp_needed                # spend the XP this level cost
+		level += 1
+		xp_needed = 5 + level * 3        # your XP curve: the next level costs more
+		leveled_up.emit(level)
+	xp_changed.emit(xp, xp_needed, level)
