@@ -15,7 +15,7 @@ Work top to bottom. Don't start a milestone until the one before it is committed
 | [M1](#m1-movement-and-camera) | Movement and camera | Weekend 1 | Done |
 | [M2](#m2-enemies) | Enemies | Weekend 2 | Done |
 | [M3](#m3-combat) | Combat | Weekend 3 | Done |
-| [M4](#m4-xp-and-level-up) | XP and level-up | Weekend 4 | Not started |
+| [M4](#m4-xp-and-level-up) | XP and level-up | Weekend 4 | Done |
 | [M5](#m5-make-it-a-game) | Make it a game | After tripwire | Not started |
 | [M6](#m6-polish-optional) | Polish (optional) | Later | Not started |
 
