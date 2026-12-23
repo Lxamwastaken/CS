@@ -1,4 +1,6 @@
+class_name AutoAttack
 extends Node3D
+
 
 @export var damage: int = 10
 @export var attack_range: float = 8.0

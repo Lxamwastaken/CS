@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://ck8x7bph3eh67" path="res://systems/spawner.gd" id="2_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://bnjg7sdvf0xce" path="res://ui/hud.tscn" id="2_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://cams2oo8ctgn2" path="res://enemies/enemy.tscn" id="3_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://dpdoojggh73fq" path="res://ui/level_up.tscn" id="5_tbgi4"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_stuq3"]
 size = Vector3(60, 2, 60)
@@ -47,4 +48,7 @@ player = NodePath("../Player")
 [node name="Timer" type="Timer" parent="Spawner" unique_id=1879324292]
 autostart = true
 
-[node name="CanvasLayer" parent="." unique_id=2076733623 instance=ExtResource("2_tbgi4")]
+[node name="hud" parent="." unique_id=2076733623 instance=ExtResource("2_tbgi4")]
+
+[node name="level_up" parent="." unique_id=1105048587 instance=ExtResource("5_tbgi4")]
+choices = 3

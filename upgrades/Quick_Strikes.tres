@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://c38e6u4b2p6dc"]
+
+[ext_resource type="Script" uid="uid://xawalhn26q14" path="res://upgrades/upgrade.gd" id="1_ho5cy"]
+
+[resource]
+script = ExtResource("1_ho5cy")
+display_name = "Quick Strikes"
+stat = 1
+mode = 1
+amount = 0.9
+metadata/_custom_type_script = "uid://xawalhn26q14"

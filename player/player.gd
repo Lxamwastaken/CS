@@ -11,7 +11,6 @@ extends CharacterBody3D
 @export var sensitivity: float = 0.003
 @export var max_health: int = 100
 @export var contact_damage: int = 10
-
 @onready var health: int = max_health
 @onready var hurtbox: Area3D = $Hurtbox
 @onready var invuln_timer: Timer = $Hurtbox/InvulnTimer
@@ -101,3 +100,30 @@ func add_xp(amount: int) -> void:
 		xp_needed = 5 + level * 3        # your XP curve: the next level costs more
 		leveled_up.emit(level)
 	xp_changed.emit(xp, xp_needed, level)
+
+@onready var auto_attack: AutoAttack = $AutoAttack
+
+
+func _apply_to(current: float, upgrade: Upgrade) -> float:
+	if upgrade.mode == Upgrade.Mode.ADD:
+		return current + upgrade.amount
+	return current * upgrade.amount                          # the multiply case
+
+
+func apply_upgrade(upgrade: Upgrade) -> void:
+	match upgrade.stat:
+		Upgrade.Stat.DAMAGE:
+			auto_attack.damage = int(_apply_to(auto_attack.damage, upgrade))
+		Upgrade.Stat.ATTACK_SPEED:
+			auto_attack.timer.wait_time = _apply_to(auto_attack.timer.wait_time, upgrade)
+		Upgrade.Stat.MOVE_SPEED:
+			speed = _apply_to(speed, upgrade)
+		Upgrade.Stat.MAX_HEALTH:
+			var old_max: int = max_health
+			max_health = int(_apply_to(max_health, upgrade))
+			health += max_health - old_max
+			health_changed.emit(health, max_health)
+		Upgrade.Stat.PICKUP_RANGE:
+			pickup_range = _apply_to(pickup_range, upgrade)                         # same pattern as move speed
+		Upgrade.Stat.ATTACK_RANGE:
+			auto_attack.attack_range = _apply_to(auto_attack.attack_range, upgrade)  

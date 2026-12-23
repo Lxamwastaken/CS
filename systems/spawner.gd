@@ -4,7 +4,7 @@ extends Node3D
 @export var player: Node3D
 @export var spawn_radius: float = 15.0
 @export var min_wait: float = 0.2
-@export var ramp: float = 1.2   # each spawn multiplies the wait time by this
+@export var ramp: float = 1   # each spawn multiplies the wait time by this
 @export var max_enemies: int = 250
 
 @onready var timer: Timer = $Timer

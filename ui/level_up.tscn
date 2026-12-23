@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dpdoojggh73fq"]
+
+[ext_resource type="Script" uid="uid://c4fukkyt2ntmi" path="res://ui/level_up.gd" id="1_m7xbl"]
+[ext_resource type="Resource" uid="uid://qscsfutp2op2" path="res://upgrades/Long_Arm.tres" id="2_4d05f"]
+[ext_resource type="Resource" uid="uid://bw3axlvaw4hj2" path="res://upgrades/Magnet.tres" id="3_jd07s"]
+[ext_resource type="Resource" uid="uid://c38e6u4b2p6dc" path="res://upgrades/Quick_Strikes.tres" id="4_mmdc3"]
+[ext_resource type="Resource" uid="uid://kvjc58eungpx" path="res://upgrades/Sharper_Hits.tres" id="5_kef8f"]
+[ext_resource type="Resource" uid="uid://cgahno55tnh2d" path="res://upgrades/Swift_Feet.tres" id="6_dsysc"]
+[ext_resource type="Resource" uid="uid://0x6g4vm6143o" path="res://upgrades/Tough_Skin.tres" id="7_rd747"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1105048587]
+process_mode = 3
+script = ExtResource("1_m7xbl")
+pool = Array[Object]([ExtResource("3_jd07s"), ExtResource("4_mmdc3"), ExtResource("5_kef8f"), ExtResource("6_dsysc"), ExtResource("7_rd747"), ExtResource("2_4d05f")])
+choices = 6
+
+[node name="Center" type="CenterContainer" parent="." unique_id=753786571]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Buttons" type="VBoxContainer" parent="Center" unique_id=506999847]
+layout_mode = 2
