@@ -3,7 +3,7 @@ extends CharacterBody3D
 
 
 # How fast the player moves in meters per second.
-@export var speed: float = 14.0
+@export var speed: float = 9.0
 # The downward acceleration when in the air, in meters per second squared.
 @export var fall_acceleration: float = 75.0
 # Vertical impulse applied to the character upon jumping in meters per second.
@@ -127,3 +127,5 @@ func apply_upgrade(upgrade: Upgrade) -> void:
 			pickup_range = _apply_to(pickup_range, upgrade)                         # same pattern as move speed
 		Upgrade.Stat.ATTACK_RANGE:
 			auto_attack.attack_range = _apply_to(auto_attack.attack_range, upgrade)  
+		Upgrade.Stat.TARGET:
+			auto_attack.targets = int(_apply_to(auto_attack.targets, upgrade))

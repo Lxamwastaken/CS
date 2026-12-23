@@ -5,6 +5,13 @@
 [ext_resource type="PackedScene" uid="uid://bnjg7sdvf0xce" path="res://ui/hud.tscn" id="2_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://cams2oo8ctgn2" path="res://enemies/enemy.tscn" id="3_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://dpdoojggh73fq" path="res://ui/level_up.tscn" id="5_tbgi4"]
+[ext_resource type="Resource" uid="uid://bw3axlvaw4hj2" path="res://upgrades/Magnet.tres" id="7_eb6dy"]
+[ext_resource type="Resource" uid="uid://c38e6u4b2p6dc" path="res://upgrades/Quick_Strikes.tres" id="8_trceg"]
+[ext_resource type="Resource" uid="uid://kvjc58eungpx" path="res://upgrades/Sharper_Hits.tres" id="9_a8y0u"]
+[ext_resource type="Resource" uid="uid://cgahno55tnh2d" path="res://upgrades/Swift_Feet.tres" id="10_jkv2x"]
+[ext_resource type="Resource" uid="uid://qscsfutp2op2" path="res://upgrades/Long_Arm.tres" id="11_eb6dy"]
+[ext_resource type="Resource" uid="uid://0x6g4vm6143o" path="res://upgrades/Tough_Skin.tres" id="11_jbj1t"]
+[ext_resource type="Resource" uid="uid://b2hmtagyjdkbp" path="res://upgrades/Sweep.tres" id="12_trceg"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_stuq3"]
 size = Vector3(60, 2, 60)
@@ -51,4 +58,5 @@ autostart = true
 [node name="hud" parent="." unique_id=2076733623 instance=ExtResource("2_tbgi4")]
 
 [node name="level_up" parent="." unique_id=1105048587 instance=ExtResource("5_tbgi4")]
+pool = Array[Object]([ExtResource("7_eb6dy"), ExtResource("8_trceg"), ExtResource("9_a8y0u"), ExtResource("10_jkv2x"), ExtResource("11_jbj1t"), ExtResource("11_eb6dy"), ExtResource("12_trceg")])
 choices = 3

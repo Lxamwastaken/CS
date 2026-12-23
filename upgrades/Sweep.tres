@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://b2hmtagyjdkbp"]
+
+[ext_resource type="Script" uid="uid://xawalhn26q14" path="res://upgrades/upgrade.gd" id="1_6wcyq"]
+
+[resource]
+script = ExtResource("1_6wcyq")
+display_name = "Sweep"
+stat = 6
+amount = 1.0
+metadata/_custom_type_script = "uid://xawalhn26q14"

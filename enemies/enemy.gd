@@ -1,7 +1,7 @@
 extends CharacterBody3D
 class_name Enemy
 
-@export var speed: float = 3.0
+@export var speed: float = 4.0
 @export var target: Node3D
 @export var fall_acceleration: float = 75.0
 @export var stop_distance: float = 0.9

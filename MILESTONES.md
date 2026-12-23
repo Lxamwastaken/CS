@@ -67,13 +67,13 @@ Work top to bottom. Don't start a milestone until the one before it is committed
 
 *Target: weekend 4*
 
-- [ ] Enemies drop XP gems
-- [ ] Gems get pulled toward the player when in range
-- [ ] XP bar and level counter (basic UI)
-- [ ] Level-up pauses the game and shows 3 random picks
-- [ ] Picks are defined as data (Resource or dictionary), not `if` chains
-- [ ] First 5 picks: damage, attack speed, move speed, max HP, pickup range
-- [ ] Commit
+- [x] Enemies drop XP gems
+- [x] Gems get pulled toward the player when in range
+- [x] XP bar and level counter (basic UI)
+- [x] Level-up pauses the game and shows 3 random picks
+- [x] Picks are defined as data (Resource)
+- [x] First 5 picks: damage, attack speed, move speed, max HP, pickup range
+- [x] Commit
 
 > [!IMPORTANT]
 > **Tripwire check:** is this playable and fun with capsules? If not after 4 weekends, switch to 2D.
