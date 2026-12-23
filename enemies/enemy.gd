@@ -6,6 +6,7 @@ class_name Enemy
 @export var fall_acceleration: float = 75.0
 @export var stop_distance: float = 0.9
 @export var max_health: int = 30
+@export var gem_scene: PackedScene
 var health: int
 
 func _physics_process(_delta: float) -> void:
@@ -36,4 +37,10 @@ func _ready() -> void:
 func take_damage(amount: int) -> void:
 	health = maxi(0, health - amount)            # subtract, never below 0
 	if health == 0:
+		_drop_gem()
 		queue_free()                 # remove this enemy from the scene
+
+func _drop_gem() -> void:
+	var gem: Gem = gem_scene.instantiate()
+	get_tree().current_scene.add_child(gem)
+	gem.global_position = global_position

@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cfjkelpbltmdd"]
+
+[ext_resource type="Script" uid="uid://caqq1smqm2wki" path="res://items/gem.gd" id="1_7ih8j"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xirno"]
+albedo_color = Color(0.49803922, 0.9019608, 0.85490197, 0.1764706)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bpqk8"]
+metallic = 1.0
+metallic_specular = 0.0
+refraction_enabled = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_ffxes"]
+material = SubResource("StandardMaterial3D_bpqk8")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_stuq3"]
+radius = 0.25
+
+[node name="Area3D" type="Area3D" unique_id=2073828204]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_7ih8j")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=845573823]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_xirno")
+mesh = SubResource("SphereMesh_ffxes")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1672974464]
+shape = SubResource("SphereShape3D_stuq3")

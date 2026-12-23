@@ -1,4 +1,6 @@
+class_name Player
 extends CharacterBody3D
+
 
 # How fast the player moves in meters per second.
 @export var speed: float = 14.0

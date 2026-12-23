@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cams2oo8ctgn2"]
 
 [ext_resource type="Script" uid="uid://cuo7drd32wnn7" path="res://enemies/enemy.gd" id="1_7k104"]
+[ext_resource type="PackedScene" uid="uid://cfjkelpbltmdd" path="res://items/gem.tscn" id="2_7frlh"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_stuq3"]
 
@@ -13,6 +14,7 @@ albedo_color = Color(1, 0, 0, 1)
 collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_7k104")
+gem_scene = ExtResource("2_7frlh")
 
 [node name="Pivot" type="Node3D" parent="." unique_id=1857430688]
 
