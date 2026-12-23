@@ -16,12 +16,15 @@ extends CharacterBody3D
 @onready var hurtbox: Area3D = $Hurtbox
 @onready var invuln_timer: Timer = $Hurtbox/InvulnTimer
 
+@export var pickup_range: float = 6.0
+
 signal health_changed(current: int, maximum: int)
 signal died
 
 var target_velocity: Vector3 = Vector3.ZERO
 
 func _ready() -> void:
+	add_to_group("player")
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _unhandled_input(event: InputEvent) -> void:

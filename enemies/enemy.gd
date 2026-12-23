@@ -43,4 +43,4 @@ func take_damage(amount: int) -> void:
 func _drop_gem() -> void:
 	var gem: Gem = gem_scene.instantiate()
 	get_tree().current_scene.add_child(gem)
-	gem.global_position = global_position
+	gem.global_position = global_position + Vector3(0.0, 1.0, 0.0)
