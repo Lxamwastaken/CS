@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SpawnEntry" format=3 uid="uid://rtjwas2ohq5b"]
+
+[ext_resource type="PackedScene" uid="uid://dp4a06dujnnvg" path="res://enemies/enemy_fast.tscn" id="1_8yttp"]
+[ext_resource type="Script" uid="uid://dkdbkkisrn677" path="res://systems/spawn_entry.gd" id="1_j0bhd"]
+
+[resource]
+script = ExtResource("1_j0bhd")
+scene = ExtResource("1_8yttp")
+unlock_time = 30.0
+weight = 0.6
+metadata/_custom_type_script = "uid://dkdbkkisrn677"

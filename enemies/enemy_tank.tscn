@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cnpfxlcq1yy0v"]
+
+[ext_resource type="PackedScene" uid="uid://cams2oo8ctgn2" path="res://enemies/enemy.tscn" id="1_ltx0d"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_abwgk"]
+top_radius = 0.805
+bottom_radius = 0.46
+height = 1.805
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_igyik"]
+albedo_color = Color(0.82136285, 0.49632907, 0, 1)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_8cyoe"]
+height = 1.8007813
+radius = 0.8876953
+
+[node name="Enemy" unique_id=578228100 instance=ExtResource("1_ltx0d")]
+max_health = 90
+
+[node name="MeshInstance3D" parent="Pivot" parent_id_path=PackedInt32Array(1857430688) index="0" unique_id=1104117136]
+mesh = SubResource("CylinderMesh_abwgk")
+surface_material_override/0 = SubResource("StandardMaterial3D_igyik")
+
+[node name="CollisionShape3D" parent="." index="1" unique_id=1673018317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0996094, 0)
+shape = SubResource("CylinderShape3D_8cyoe")

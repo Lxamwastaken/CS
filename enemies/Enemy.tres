@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpawnEntry" format=3 uid="uid://kdm6hgscmloi"]
+
+[ext_resource type="PackedScene" uid="uid://cams2oo8ctgn2" path="res://enemies/enemy.tscn" id="1_63g8p"]
+[ext_resource type="Script" uid="uid://dkdbkkisrn677" path="res://systems/spawn_entry.gd" id="1_abwgk"]
+
+[resource]
+script = ExtResource("1_abwgk")
+scene = ExtResource("1_63g8p")
+metadata/_custom_type_script = "uid://dkdbkkisrn677"

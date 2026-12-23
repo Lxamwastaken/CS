@@ -9,6 +9,7 @@
 albedo_color = Color(1, 0, 0, 1)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ffxes"]
+radius = 0.55
 
 [node name="Enemy" type="CharacterBody3D" unique_id=578228100]
 collision_layer = 6
