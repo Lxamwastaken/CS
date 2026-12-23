@@ -12,6 +12,8 @@
 [ext_resource type="Resource" uid="uid://qscsfutp2op2" path="res://upgrades/Long_Arm.tres" id="11_eb6dy"]
 [ext_resource type="Resource" uid="uid://0x6g4vm6143o" path="res://upgrades/Tough_Skin.tres" id="11_jbj1t"]
 [ext_resource type="Resource" uid="uid://b2hmtagyjdkbp" path="res://upgrades/Sweep.tres" id="12_trceg"]
+[ext_resource type="Script" uid="uid://diwlr7ym1842o" path="res://scenes/run_manager.gd" id="13_trceg"]
+[ext_resource type="PackedScene" uid="uid://b5mco48ktluvp" path="res://ui/end_screen.tscn" id="14_a8y0u"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_stuq3"]
 size = Vector3(60, 2, 60)
@@ -60,3 +62,8 @@ autostart = true
 [node name="level_up" parent="." unique_id=1105048587 instance=ExtResource("5_tbgi4")]
 pool = Array[Object]([ExtResource("7_eb6dy"), ExtResource("8_trceg"), ExtResource("9_a8y0u"), ExtResource("10_jkv2x"), ExtResource("11_jbj1t"), ExtResource("11_eb6dy"), ExtResource("12_trceg")])
 choices = 3
+
+[node name="RunManager" type="Node" parent="." unique_id=537335402]
+script = ExtResource("13_trceg")
+
+[node name="CanvasLayer" parent="." unique_id=314437912 instance=ExtResource("14_a8y0u")]

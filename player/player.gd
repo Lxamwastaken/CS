@@ -23,8 +23,10 @@ signal died
 var target_velocity: Vector3 = Vector3.ZERO
 
 func _ready() -> void:
-	add_to_group("player")
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _enter_tree() -> void:
+	add_to_group("player")
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
@@ -82,7 +84,7 @@ func take_damage(amount: int) -> void:
 	invuln_timer.start()        # begin the cooldown
 	if health == 0:
 		died.emit()
-		get_tree().reload_current_scene()          # reload the current scene
+
 
 signal xp_changed(current: int, needed: int, level: int)
 signal leveled_up(level: int)

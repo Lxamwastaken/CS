@@ -11,7 +11,7 @@ albedo_color = Color(1, 0, 0, 1)
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ffxes"]
 
 [node name="Enemy" type="CharacterBody3D" unique_id=578228100]
-collision_layer = 4
+collision_layer = 6
 collision_mask = 5
 script = ExtResource("1_7k104")
 gem_scene = ExtResource("2_7frlh")

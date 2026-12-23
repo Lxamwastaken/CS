@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://b5mco48ktluvp"]
+
+[ext_resource type="Script" uid="uid://bn74pa1djyyjy" path="res://ui/end_screen.gd" id="1_70k24"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=314437912]
+process_mode = 3
+script = ExtResource("1_70k24")
+
+[node name="Center" type="CenterContainer" parent="." unique_id=94584054]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.5
+offset_top = -29.0
+offset_right = 32.5
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Box" type="VBoxContainer" parent="Center" unique_id=1320128045]
+layout_mode = 2
+alignment = 1
+
+[node name="Message" type="Label" parent="Center/Box" unique_id=29789244]
+layout_mode = 2
+
+[node name="RestartButton" type="Button" parent="Center/Box" unique_id=820066943]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Restart"
