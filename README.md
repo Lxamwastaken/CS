@@ -14,11 +14,9 @@ Move, auto-attack, collect XP, pick upgrades, survive.
 
 </div>
 
-<!--
-Add a screenshot or GIF here as soon as M1 runs:
-<p align="center"><img src="docs/screenshot.gif" width="640" alt="Gameplay"></p>
--->
-
+<p align="center">
+<img width="1145" height="634" alt="Completetion" src="https://github.com/user-attachments/assets/506ce3d9-fdfe-48cc-8c99-839c0f4ced1f" />
+</p>
 ---
 
 ## About
@@ -39,7 +37,7 @@ This is a learning project, not a product. The goal is to build a small game fro
 | M2 | Enemies and spawner | Done |
 | M3 | Auto-attack and combat | Done |
 | M4 | XP gems and level-up picks | Done |
-| M5 | Win condition, boss, game over | Not started |
+| M5 | Win condition, boss, game over | Done |
 | M6 | Polish and real art | Not started |
 
 Full task lists are in [MILESTONES.md](MILESTONES.md).
