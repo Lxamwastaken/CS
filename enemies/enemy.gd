@@ -9,9 +9,14 @@ class_name Enemy
 @export var gem_scene: PackedScene
 @export var xp_value: int = 1
 @export var xp_levels: int = 0        # above 0 means: drop enough XP for this many levels
+@export var kill_y: float = -10.0
+@export var respawn_if_fallen: bool = false
 var health: int
 
 func _physics_process(_delta: float) -> void:
+	if global_position.y < kill_y:
+		_fell_off()
+		return
 	if target == null or not target.is_inside_tree():
 		return
 	var direction: Vector3 = target.global_position - global_position # arrow pointing from this enemy to the target
@@ -53,3 +58,10 @@ func _drop_gem() -> void:
 		gem.xp_value = xp_value
 	get_tree().current_scene.add_child(gem)
 	gem.global_position = global_position + Vector3(0.0, 1.0, 0.0)
+
+func _fell_off() -> void:
+	if respawn_if_fallen and target != null:
+		global_position = target.global_position + Vector3(10.0, 1.0, 0.0)
+		velocity = Vector3.ZERO
+	else:
+		queue_free()

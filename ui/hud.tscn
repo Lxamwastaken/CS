@@ -17,3 +17,14 @@ offset_left = 519.0
 offset_top = 27.0
 offset_right = 559.0
 offset_bottom = 50.0
+
+[node name="RemainingLabel" type="Label" parent="." unique_id=61577872]
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 0.042000003
+anchor_right = 1.0
+anchor_bottom = 0.042000003
+offset_left = -40.0
+offset_top = -0.21600151
+offset_bottom = 26.783998
+grow_horizontal = 0

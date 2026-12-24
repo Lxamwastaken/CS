@@ -12,7 +12,8 @@ extends Node3D
 @export var boss_scene: PackedScene
 @export var frenzy_wait: float = 0.1
 @export var frenzy_batch: int = 3
-
+@export var arena_half_size: float = 28.0       # a little inside the 30 m edge
+@export var frenzy_ramp_seconds: float = 60.0     # how long the frenzy speed-up takes
 var boss_spawned: bool = false
 
 @onready var run: RunManager = get_tree().get_first_node_in_group("run_manager") as RunManager
@@ -37,7 +38,7 @@ func _spawn_boss() -> void:
 	boss.target = player
 	boss.died.connect(run.start_frenzy)
 	add_child(boss)
-	boss.global_position = player.global_position + Vector3(spawn_radius, 0.0, 0.0)
+	boss.global_position = _spawn_position()
 
 func _pick_entry() -> SpawnEntry:
 	var available: Array[SpawnEntry] = []
@@ -64,24 +65,35 @@ func _on_timer_timeout() -> void:
 		_spawn_one()
 		
 func _spawn_one() -> void:
-	if get_tree().get_nodes_in_group("enemies").size() >= max_enemies:
+	if run.frenzy and run.frenzy_spawned >= run.frenzy_total:
 		return
-	var angle: float = randf() * TAU
-	var offset := Vector3(cos(angle), 0.0, sin(angle)) * spawn_radius
+	if get_tree().get_node_count_in_group("enemies") >= max_enemies:
+		return
 	var entry: SpawnEntry = _pick_entry()
 	var enemy: Enemy = entry.scene.instantiate()
-	enemy.add_to_group("kind_" + entry.id)
 	var minutes: float = run.elapsed / 60.0
-	var pressure: float = 1.0
-	if run.frenzy:
-		pressure = 1.0 + run.frenzy_elapsed / 15.0
-	enemy.target = player
-	enemy.max_health = int(enemy.max_health * (1.0 + minutes * health_growth_per_minute) * pressure)
 	var speed_t: float = clampf(run.elapsed / ramp_seconds, 0.0, 1.0)
+	var pressure: float = 1.0
 	var frenzy_speed: float = 1.0
 	if run.frenzy:
-		frenzy_speed = 1.0 + run.frenzy_elapsed / run.frenzy_duration
+		pressure = 1.0 + run.frenzy_elapsed / 15.0
+		frenzy_speed = 1.0 + run.frenzy_elapsed / frenzy_ramp_seconds
+	enemy.target = player
+	enemy.max_health = int(enemy.max_health * (1.0 + minutes * health_growth_per_minute) * pressure)
 	enemy.speed = enemy.speed * (1.0 + speed_t * speed_growth) * frenzy_speed
 	add_child(enemy)
 	enemy.add_to_group("kind_" + entry.id)
-	enemy.global_position = player.global_position + offset
+	enemy.global_position = _spawn_position()
+	if run.frenzy:
+		run.frenzy_spawned += 1
+	
+func _spawn_position() -> Vector3:
+	var pos: Vector3 = player.global_position
+	for i in 10:
+		var angle: float = randf() * TAU
+		pos = player.global_position + Vector3(cos(angle), 0.0, sin(angle)) * spawn_radius
+		if absf(pos.x) <= arena_half_size and absf(pos.z) <= arena_half_size:
+			return pos
+	pos.x = clampf(pos.x, -arena_half_size, arena_half_size)
+	pos.z = clampf(pos.z, -arena_half_size, arena_half_size)
+	return pos

@@ -16,7 +16,7 @@ Work top to bottom. Don't start a milestone until the one before it is committed
 | [M2](#m2-enemies) | Enemies | Weekend 2 | Done |
 | [M3](#m3-combat) | Combat | Weekend 3 | Done |
 | [M4](#m4-xp-and-level-up) | XP and level-up | Weekend 4 | Done |
-| [M5](#m5-make-it-a-game) | Make it a game | After tripwire | Not started |
+| [M5](#m5-make-it-a-game) | Make it a game | After tripwire | In progress |
 | [M6](#m6-polish-optional) | Polish (optional) | Later | Not started |
 
 ---
@@ -80,12 +80,13 @@ Work top to bottom. Don't start a milestone until the one before it is committed
 
 ## M5: Make it a game
 
-- [ ] Run timer and win condition (survive 10 minutes)
+- [x] Run timer and win condition (survive 10 minutes)
 - [ ] Second weapon type
-- [ ] Enemy variety (fast, tanky)
-- [ ] One boss
-- [ ] Game over screen with restart
-- [ ] Commit
+- [x] Enemy variety (fast, tanky)
+- [x] One boss
+- [x] Game over screen with restart
+- [x] Rebalance
+- [x] Commit
 
 ## M6: Polish (optional)
 
