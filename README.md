@@ -26,8 +26,6 @@ You move around an arena, your character attacks on its own, and enemies keep sp
 
 This is a learning project, not a product. The goal is to build a small game from start to finish and get better at programming along the way. It is not meant to be sold.
 
-> [!NOTE]
-> The game is at the very start. Nothing is playable yet. The [roadmap](#roadmap) shows where it is.
 
 ## Roadmap
 
