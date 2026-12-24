@@ -7,7 +7,7 @@ Move, auto-attack, collect XP, pick upgrades, survive.
 
 ![Godot 4](https://img.shields.io/badge/Godot-4.x-478CBF?logo=godotengine&logoColor=white)
 ![GDScript](https://img.shields.io/badge/language-GDScript-355570)
-![Status](https://img.shields.io/badge/status-milestone%206-lightgrey)
+![Status](https://img.shields.io/badge/status-milestone%205-lightgrey)
 ![Type](https://img.shields.io/badge/type-learning%20project-blue)
 
 [Roadmap](#roadmap) · [Design decisions](#design-decisions-and-tradeoffs) · [Run it](#run-it) · [Milestones](MILESTONES.md)
@@ -17,7 +17,8 @@ Move, auto-attack, collect XP, pick upgrades, survive.
 <p align="center">
 <img width="1145" height="634" alt="Completetion" src="https://github.com/user-attachments/assets/506ce3d9-fdfe-48cc-8c99-839c0f4ced1f" />
 </p>
----
+[Download for Windows](https://github.com/Lxamwastaken/CS/releases) 
+
 
 ## About
 
