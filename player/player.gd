@@ -131,3 +131,9 @@ func apply_upgrade(upgrade: Upgrade) -> void:
 			auto_attack.attack_range = _apply_to(auto_attack.attack_range, upgrade)  
 		Upgrade.Stat.TARGET:
 			auto_attack.targets = int(_apply_to(auto_attack.targets, upgrade))
+
+func xp_for_levels(count: int) -> int:
+	var total: int = xp_needed - xp
+	for k in range(1, count):
+		total += 5 + (level + k) * 3
+	return total

@@ -8,6 +8,7 @@ class_name Enemy
 @export var max_health: int = 30
 @export var gem_scene: PackedScene
 @export var xp_value: int = 1
+@export var xp_levels: int = 0        # above 0 means: drop enough XP for this many levels
 var health: int
 
 func _physics_process(_delta: float) -> void:
@@ -44,6 +45,11 @@ func take_damage(amount: int) -> void:
 
 func _drop_gem() -> void:
 	var gem: Gem = gem_scene.instantiate()
-	gem.xp_value = xp_value
+	if xp_levels > 0:
+		var p: Player = get_tree().get_first_node_in_group("player") as Player
+		gem.xp_value = p.xp_for_levels(xp_levels)
+		gem.always_pull = true
+	else:
+		gem.xp_value = xp_value
 	get_tree().current_scene.add_child(gem)
 	gem.global_position = global_position + Vector3(0.0, 1.0, 0.0)

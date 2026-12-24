@@ -43,12 +43,17 @@ func _pick_entry() -> SpawnEntry:
 	var available: Array[SpawnEntry] = []
 	var total: float = 0.0
 	for entry in entries:
-		if run.elapsed >= entry.unlock_time:               # only entries already unlocked
-			available.append(entry)
-			total += entry.weight
+		if run.elapsed < entry.unlock_time:
+			continue
+		if entry.max_alive > 0 and get_tree().get_node_count_in_group("kind_" + entry.id) >= entry.max_alive:
+			continue
+		available.append(entry)
+		total += entry.weight
+	if available.is_empty():
+		return entries[0]
 	var roll: float = randf() * total
 	for entry in available:
-		roll -= entry.weight                          # weighted pick
+		roll -= entry.weight
 		if roll <= 0.0:
 			return entry
 	return available[0]
@@ -65,6 +70,7 @@ func _spawn_one() -> void:
 	var offset := Vector3(cos(angle), 0.0, sin(angle)) * spawn_radius
 	var entry: SpawnEntry = _pick_entry()
 	var enemy: Enemy = entry.scene.instantiate()
+	enemy.add_to_group("kind_" + entry.id)
 	var minutes: float = run.elapsed / 60.0
 	var pressure: float = 1.0
 	if run.frenzy:
@@ -77,4 +83,5 @@ func _spawn_one() -> void:
 		frenzy_speed = 1.0 + run.frenzy_elapsed / run.frenzy_duration
 	enemy.speed = enemy.speed * (1.0 + speed_t * speed_growth) * frenzy_speed
 	add_child(enemy)
+	enemy.add_to_group("kind_" + entry.id)
 	enemy.global_position = player.global_position + offset

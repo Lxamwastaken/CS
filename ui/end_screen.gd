@@ -1,19 +1,21 @@
 extends CanvasLayer
-
+var run: RunManager
+var player: Player
 @onready var message: Label = $Center/Box/Message
 @onready var restart_button: Button = $Center/Box/RestartButton
 
 
 func _ready() -> void:
 	visible = false
-	var player: Player = get_tree().get_first_node_in_group("player") as Player
+	player = get_tree().get_first_node_in_group("player") as Player
 	player.died.connect(_on_died)
-	var run: RunManager = get_tree().get_first_node_in_group("run_manager") as RunManager
+	run = get_tree().get_first_node_in_group("run_manager") as RunManager
 	run.run_won.connect(_on_won)
 	restart_button.pressed.connect(_on_restart)
 
 
 func _on_died() -> void:
+	print("died at ", snappedf(run.elapsed, 1.0), "s, level ", player.level, ", enemies ", get_tree().get_nodes_in_group("enemies").size())
 	_show("You died")
 
 

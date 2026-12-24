@@ -16,6 +16,7 @@ radius = 1.485892
 speed = 1.5
 max_health = 600
 xp_value = 250
+xp_levels = 5
 
 [node name="MeshInstance3D" parent="Pivot" parent_id_path=PackedInt32Array(1857430688) index="0" unique_id=1104117136]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1, 0)

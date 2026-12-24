@@ -8,4 +8,5 @@ script = ExtResource("1_j0bhd")
 scene = ExtResource("1_8yttp")
 unlock_time = 120.0
 weight = 0.6
+id = "Fast"
 metadata/_custom_type_script = "uid://dkdbkkisrn677"

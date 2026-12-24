@@ -15,6 +15,7 @@ height = 1.4920508
 [node name="Enemy" unique_id=578228100 instance=ExtResource("1_igyik")]
 speed = 6.0
 max_health = 20
+xp_value = 2
 
 [node name="MeshInstance3D" parent="Pivot" parent_id_path=PackedInt32Array(1857430688) index="0" unique_id=1104117136]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7145996, 0)
