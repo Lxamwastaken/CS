@@ -26,6 +26,9 @@ size = Vector3(60, 2, 60)
 [sub_resource type="BoxMesh" id="BoxMesh_stuq3"]
 size = Vector3(60, 2, 60)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_ffxes"]
+size = Vector3(62, 10, 1)
+
 [node name="Main" type="Node3D" unique_id=1583717570]
 
 [node name="Ground" type="StaticBody3D" parent="." unique_id=2021128773]
@@ -74,3 +77,21 @@ choices = 3
 script = ExtResource("13_trceg")
 
 [node name="CanvasLayer" parent="." unique_id=314437912 instance=ExtResource("14_a8y0u")]
+
+[node name="ArenaWalls" type="StaticBody3D" parent="." unique_id=1917232876]
+
+[node name="NorthWall" type="CollisionShape3D" parent="ArenaWalls" unique_id=837818449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -30.5)
+shape = SubResource("BoxShape3D_ffxes")
+
+[node name="SouthWall" type="CollisionShape3D" parent="ArenaWalls" unique_id=321489923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 30.5)
+shape = SubResource("BoxShape3D_ffxes")
+
+[node name="EastWall" type="CollisionShape3D" parent="ArenaWalls" unique_id=1082807820]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 30.5, 4, 0)
+shape = SubResource("BoxShape3D_ffxes")
+
+[node name="WestWall" type="CollisionShape3D" parent="ArenaWalls" unique_id=1020411457]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -30.5, 4, 0)
+shape = SubResource("BoxShape3D_ffxes")
