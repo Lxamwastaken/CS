@@ -7,7 +7,7 @@ Move, auto-attack, collect XP, pick upgrades, survive.
 
 ![Godot 4](https://img.shields.io/badge/Godot-4.x-478CBF?logo=godotengine&logoColor=white)
 ![GDScript](https://img.shields.io/badge/language-GDScript-355570)
-![Status](https://img.shields.io/badge/status-milestone%206-lightgrey)
+![Status](https://img.shields.io/badge/status-milestone%205-lightgrey)
 ![Type](https://img.shields.io/badge/type-learning%20project-blue)
 
 [Roadmap](#roadmap) · [Design decisions](#design-decisions-and-tradeoffs) · [Run it](#run-it) · [Milestones](MILESTONES.md)
@@ -17,7 +17,8 @@ Move, auto-attack, collect XP, pick upgrades, survive.
 <p align="center">
 <img width="1145" height="634" alt="Completetion" src="https://github.com/user-attachments/assets/506ce3d9-fdfe-48cc-8c99-839c0f4ced1f" />
 </p>
----
+[Download for Windows](https://github.com/Lxamwastaken/CS/releases) 
+
 
 ## About
 
@@ -25,8 +26,6 @@ You move around an arena, your character attacks on its own, and enemies keep sp
 
 This is a learning project, not a product. The goal is to build a small game from start to finish and get better at programming along the way. It is not meant to be sold.
 
-> [!NOTE]
-> The game is at the very start. Nothing is playable yet. The [roadmap](#roadmap) shows where it is.
 
 ## Roadmap
 
@@ -196,4 +195,4 @@ Free low-poly assets will be listed here when they are added (planned: Kenney, Q
 
 ## License
 
-Not decided yet.
+all rights reserved
