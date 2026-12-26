@@ -6,5 +6,5 @@
 script = ExtResource("1_6wcyq")
 display_name = "Sweep"
 stat = 6
-amount = 20.0
+amount = 1.0
 metadata/_custom_type_script = "uid://xawalhn26q14"

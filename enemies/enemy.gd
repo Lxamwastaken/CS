@@ -11,6 +11,8 @@ class_name Enemy
 @export var xp_levels: int = 0        # above 0 means: drop enough XP for this many levels
 @export var kill_y: float = -10.0
 @export var respawn_if_fallen: bool = false
+@export var damage_number_scene: PackedScene
+
 var health: int
 
 func _physics_process(_delta: float) -> void:
@@ -43,6 +45,7 @@ func take_damage(amount: int) -> void:
 	if health <= 0:
 		return                        # already dead, ignore extra hits this frame
 	health = maxi(0, health - amount)
+	_show_damage(amount)
 	if health == 0:
 		died.emit()
 		_drop_gem()
@@ -65,3 +68,9 @@ func _fell_off() -> void:
 		velocity = Vector3.ZERO
 	else:
 		queue_free()
+
+func _show_damage(amount: int) -> void:
+	var number: DamageNumber = damage_number_scene.instantiate()
+	get_tree().current_scene.add_child(number)
+	number.global_position = global_position + Vector3(0.0, 2.0, 0.0)
+	number.play(amount)

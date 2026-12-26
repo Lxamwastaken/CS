@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bojdbocxvwiqg"]
+
+[ext_resource type="Script" uid="uid://dqy7suk3tkl" path="res://ui/damage_number.gd" id="1_k1ckd"]
+
+[node name="DamageNumber" type="Label3D" unique_id=155717273]
+pixel_size = 0.002
+billboard = 1
+fixed_size = true
+text = "10"
+outline_size = 6
+script = ExtResource("1_k1ckd")
