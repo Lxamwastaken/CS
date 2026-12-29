@@ -8,11 +8,20 @@
 [ext_resource type="Resource" uid="uid://cgahno55tnh2d" path="res://upgrades/Swift_Feet.tres" id="6_dsysc"]
 [ext_resource type="Resource" uid="uid://0x6g4vm6143o" path="res://upgrades/Tough_Skin.tres" id="7_rd747"]
 
+[ext_resource type="FontFile" path="res://ui/type/Fraunces_700Bold.ttf" id="8_serif"]
+[ext_resource type="Texture2D" path="res://ui/ink/bough.svg" id="9_leaf"]
+
 [node name="CanvasLayer" type="CanvasLayer" unique_id=1105048587]
 process_mode = 3
 script = ExtResource("1_m7xbl")
 pool = Array[Object]([ExtResource("3_jd07s"), ExtResource("4_mmdc3"), ExtResource("5_kef8f"), ExtResource("6_dsysc"), ExtResource("7_rd747"), ExtResource("2_4d05f")])
-choices = 6
+layer = 2
+
+[node name="Shade" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.024, 0.092, 0.112, 0.78)
 
 [node name="Center" type="CenterContainer" parent="." unique_id=753786571]
 anchors_preset = 15
@@ -21,5 +30,45 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Buttons" type="VBoxContainer" parent="Center" unique_id=506999847]
+[node name="Box" type="VBoxContainer" parent="Center"]
 layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Header" type="HBoxContainer" parent="Center/Box"]
+layout_mode = 2
+theme_override_constants/separation = 21
+alignment = 1
+
+[node name="Left" type="TextureRect" parent="Center/Box/Header"]
+custom_minimum_size = Vector2(180, 30)
+layout_mode = 2
+texture = ExtResource("9_leaf")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Level" type="Label" parent="Center/Box/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.45, 1)
+theme_override_font_sizes/font_size = 27
+text = "LEVEL  2"
+
+[node name="Right" type="TextureRect" parent="Center/Box/Header"]
+custom_minimum_size = Vector2(180, 30)
+layout_mode = 2
+texture = ExtResource("9_leaf")
+expand_mode = 1
+stretch_mode = 5
+flip_h = true
+
+[node name="Title" type="Label" parent="Center/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.81, 1)
+theme_override_fonts/font = ExtResource("8_serif")
+theme_override_font_sizes/font_size = 72
+text = "Choose a charm"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Center/Box" unique_id=506999847]
+layout_mode = 2
+theme_override_constants/separation = 38
+alignment = 1

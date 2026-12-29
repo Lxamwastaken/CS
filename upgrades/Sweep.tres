@@ -1,9 +1,12 @@
 [gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://b2hmtagyjdkbp"]
 
 [ext_resource type="Script" uid="uid://xawalhn26q14" path="res://upgrades/upgrade.gd" id="1_6wcyq"]
+[ext_resource type="Texture2D" path="res://ui/ink/sweep.svg" id="2_ink"]
 
 [resource]
 script = ExtResource("1_6wcyq")
+illustration = ExtResource("2_ink")
+description = "Targets per throw"
 display_name = "Sweep"
 stat = 6
 amount = 1.0
