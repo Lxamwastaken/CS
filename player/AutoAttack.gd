@@ -24,5 +24,6 @@ func _attack() -> void:
 	for i in hit_count:
 		in_range[i].take_damage(damage)
 	if hit_count > 0:
+		$ThrowingKnives.call("land", in_range, hit_count)
 		hit_sound.pitch_scale = randf_range(0.90,1.15)
 		hit_sound.play()
