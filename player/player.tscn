@@ -3,10 +3,11 @@
 [ext_resource type="Script" uid="uid://cxx44ll7xu0jc" path="res://player/player.gd" id="1_onrkg"]
 [ext_resource type="Script" uid="uid://bpupw3loak1kn" path="res://player/AutoAttack.gd" id="2_g1dw6"]
 [ext_resource type="PackedScene" uid="uid://dt8iuvydj0nnq" path="res://player/Vessel_Connected.tscn" id="2_qjkh3"]
-[ext_resource type="PackedScene" uid="uid://dhjkyst7h6r85" path="res://player/Thief/Thief.tscn" id="3_boad6"]
+[ext_resource type="PackedScene" path="res://player/Thief/Thief.tscn" id="3_boad6"]
 [ext_resource type="Script" uid="uid://pjmr76bryh3l" path="res://player/timer.gd" id="3_yw30f"]
 [ext_resource type="AudioStream" uid="uid://ceqjc54sk1ato" path="res://audio/hit.ogg" id="4_yw30f"]
 [ext_resource type="PackedScene" uid="uid://bx7nl86rjbejs" path="res://player/Thief/VesselAttack.tscn" id="7_boad6"]
+[ext_resource type="PackedScene" uid="uid://c7u70x0biavva" path="res://ThrowingKnives/ThrowingKnives.tscn" id="8_kunai"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_stuq3"]
 
@@ -58,3 +59,5 @@ stream = ExtResource("4_yw30f")
 volume_db = -15.0
 
 [node name="VesselAttack" parent="AutoAttack" unique_id=990367094 instance=ExtResource("7_boad6")]
+
+[node name="ThrowingKnives" parent="AutoAttack" unique_id=1230682737 instance=ExtResource("8_kunai")]
