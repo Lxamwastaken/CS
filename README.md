@@ -7,7 +7,7 @@ Move, auto-attack, collect XP, pick upgrades, survive.
 
 ![Godot 4](https://img.shields.io/badge/Godot-4.x-478CBF?logo=godotengine&logoColor=white)
 ![GDScript](https://img.shields.io/badge/language-GDScript-355570)
-![Status](https://img.shields.io/badge/status-milestone%205-lightgrey)
+![Status](https://img.shields.io/badge/status-milestone%206-green)
 ![Type](https://img.shields.io/badge/type-learning%20project-blue)
 
 [Roadmap](#roadmap) · [Design decisions](#design-decisions-and-tradeoffs) · [Run it](#run-it) · [Milestones](MILESTONES.md)
@@ -37,7 +37,7 @@ This is a learning project, not a product. The goal is to build a small game fro
 | M3 | Auto-attack and combat | Done |
 | M4 | XP gems and level-up picks | Done |
 | M5 | Win condition, boss, game over | Done |
-| M6 | Polish and real art | Not started |
+| M6 | Polish and real art | In progress |
 
 Full task lists are in [MILESTONES.md](MILESTONES.md).
 
@@ -63,7 +63,9 @@ Full task lists are in [MILESTONES.md](MILESTONES.md).
 1. Install Godot 4 from [godotengine.org](https://godotengine.org/download)
 2. Clone this repo
 3. Open Godot, click **Import**, and select `project.godot`
-4. Press **F5**
+4. Press **F5** and select **Begin run**. Use the mouse or the arrow keys and Enter.
+
+Press **Esc** to pause or resume. Leaving a run from the pause menu asks for confirmation. To test the arena directly, open `scenes/main.tscn` and press **F6**.
 
 **Controls** (may change as the game is built)
 

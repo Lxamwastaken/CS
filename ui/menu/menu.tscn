@@ -1,0 +1,198 @@
+[gd_scene format=3 uid="uid://g1tgkucna4bc"]
+
+[ext_resource type="Script" uid="uid://bhskq3ig4cxdx" path="res://ui/menu/menu.gd" id="1_menu"]
+[ext_resource type="FontFile" path="res://ui/type/Fraunces_700Bold.ttf" id="2_serif"]
+[ext_resource type="Texture2D" uid="uid://cl00i1h374758" path="res://ui/menu/ribbon.svg" id="3_ribbon"]
+[ext_resource type="Texture2D" path="res://ui/ink/bough.svg" id="4_leaf"]
+
+[sub_resource type="StyleBoxEmpty" id="Clear"]
+
+[sub_resource type="StyleBoxTexture" id="Ribbon"]
+texture = ExtResource("3_ribbon")
+
+[sub_resource type="Theme" id="Ink"]
+Button/colors/font_color = Color(0.93, 0.91, 0.76, 1)
+Button/colors/font_focus_color = Color(1, 0.97, 0.85, 1)
+Button/colors/font_pressed_color = Color(1, 0.8, 0.43, 1)
+Button/colors/font_hover_color = Color(1, 0.97, 0.85, 1)
+Button/fonts/font = ExtResource("2_serif")
+Button/font_sizes/font_size = 40
+Button/styles/normal = SubResource("Clear")
+Button/styles/hover = SubResource("Clear")
+Button/styles/pressed = SubResource("Clear")
+Button/styles/focus = SubResource("Ribbon")
+Label/colors/font_color = Color(1, 0.95, 0.81, 1)
+Label/font_sizes/font_size = 30
+VBoxContainer/constants/separation = 14
+
+[node name="Menu" type="CanvasLayer"]
+process_mode = 3
+layer = 4
+script = ExtResource("1_menu")
+
+[node name="Shade" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.02, 0.085, 0.104, 0.87)
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1110.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Ink")
+
+[node name="Box" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Header" type="HBoxContainer" parent="Center/Box"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Left" type="TextureRect" parent="Center/Box/Header"]
+custom_minimum_size = Vector2(136, 28)
+layout_mode = 2
+texture = ExtResource("4_leaf")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Location" type="Label" parent="Center/Box/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.71, 0.91, 0.79, 1)
+theme_override_font_sizes/font_size = 25
+text = "SPILLWAY GARDENS"
+
+[node name="Right" type="TextureRect" parent="Center/Box/Header"]
+custom_minimum_size = Vector2(136, 28)
+layout_mode = 2
+texture = ExtResource("4_leaf")
+expand_mode = 1
+stretch_mode = 5
+flip_h = true
+
+[node name="Heading" type="Label" parent="Center/Box"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_serif")
+theme_override_font_sizes/font_size = 86
+horizontal_alignment = 1
+text = "Paused"
+
+[node name="Home" type="VBoxContainer" parent="Center/Box"]
+layout_mode = 2
+
+[node name="Logo" type="VBoxContainer" parent="Center/Box/Home"]
+layout_mode = 2
+theme_override_constants/separation = -42
+
+[node name="Capsule" type="Label" parent="Center/Box/Home/Logo"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_serif")
+theme_override_font_sizes/font_size = 131
+text = "Capsule"
+horizontal_alignment = 1
+
+[node name="Survivors" type="Label" parent="Center/Box/Home/Logo"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_serif")
+theme_override_colors/font_color = Color(1, 0.771, 0.373, 1)
+theme_override_font_sizes/font_size = 127
+text = "Survivors"
+horizontal_alignment = 1
+
+[node name="Gap" type="Control" parent="Center/Box/Home"]
+custom_minimum_size = Vector2(0, 27)
+layout_mode = 2
+
+[node name="Start" type="Button" parent="Center/Box/Home"]
+custom_minimum_size = Vector2(480, 88)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+text = "Begin run"
+
+[node name="Help" type="Button" parent="Center/Box/Home"]
+custom_minimum_size = Vector2(480, 88)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+text = "How to play"
+
+[node name="Exit" type="Button" parent="Center/Box/Home"]
+custom_minimum_size = Vector2(480, 88)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+text = "Quit"
+
+[node name="Guide" type="VBoxContainer" parent="Center/Box"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 34
+
+[node name="Goal" type="Label" parent="Center/Box/Guide"]
+layout_mode = 2
+text = "Your kunai fly at nearby enemies.
+Collect jade to level up and pick charms.
+Defeat the boss, then clear the frenzy."
+horizontal_alignment = 1
+
+[node name="Controls" type="HBoxContainer" parent="Center/Box/Guide"]
+layout_mode = 2
+theme_override_constants/separation = 38
+alignment = 1
+
+[node name="Keys" type="Label" parent="Center/Box/Guide/Controls"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.771, 0.373, 1)
+theme_override_constants/line_spacing = 10
+text = "W A S D
+Mouse
+Space
+1 / 2 / 3
+Esc"
+horizontal_alignment = 2
+
+[node name="Actions" type="Label" parent="Center/Box/Guide/Controls"]
+layout_mode = 2
+theme_override_constants/line_spacing = 10
+text = "Move
+Look around
+Jump
+Pick a charm
+Pause or resume"
+
+[node name="Back" type="Button" parent="Center/Box/Guide"]
+custom_minimum_size = Vector2(480, 88)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+text = "Back"
+
+[node name="Confirm" type="VBoxContainer" parent="Center/Box"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 26
+
+[node name="Warning" type="Label" parent="Center/Box/Confirm"]
+layout_mode = 2
+text = "You’ll lose this run and its charms."
+horizontal_alignment = 1
+
+[node name="Cancel" type="Button" parent="Center/Box/Confirm"]
+custom_minimum_size = Vector2(480, 88)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+text = "Stay here"
+
+[node name="Leave" type="Button" parent="Center/Box/Confirm"]
+custom_minimum_size = Vector2(480, 88)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+text = "Leave run"

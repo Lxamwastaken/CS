@@ -16,6 +16,7 @@ func _ready() -> void:
 	player.died.connect(_show.bind(false))
 	run.run_won.connect(_show.bind(true))
 	restart_button.pressed.connect(_on_restart)
+	$Center/Box/MainMenu.pressed.connect(_on_main_menu)
 
 func _on_charm_picked(upgrade: Upgrade) -> void:
 	_picks[upgrade] = _picks.get(upgrade, 0) + 1
@@ -55,3 +56,7 @@ func _add_print(item: Upgrade, count: int) -> void:
 func _on_restart() -> void:
 	get_tree().paused = false
 	get_tree().reload_current_scene()
+
+func _on_main_menu() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://ui/menu/title.tscn")
