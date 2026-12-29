@@ -1,0 +1,548 @@
+[gd_scene format=4 uid="uid://k2aebfa5xrab"]
+
+[sub_resource type="GDScript" id="StoneCastLayer"]
+script/source = "extends Node3D
+## M6. A visual child of AutoAttack. This scene never deals damage or changes a timer.
+## Call fire(in_range, hit_count) once before applying damage to the sorted enemies.
+
+@export var anticipate: bool = true
+@export_range(0, 4) var extra_impacts: int = 3
+@export_range(0.5, 1.5, 0.05) var effect_scale: float = 1.0
+
+const RELEASE := 0.15
+const END := 0.42
+const FADE := 0.30
+const JADE := Color(\"0cbf9e\")
+const EDGE := Color(\"126d6a\")
+const ICE := Color(\"a0ffe7\")
+const IVORY := Color(\"fff4c5\")
+const GOLD := Color(\"ffb04d\")
+const SLATE := Color(\"43536e\")
+
+# StoneCast curves act on the current pose, so the player's AnimationTree keeps
+# running. This layer only owns the floating arms, head and upper body.
+var draw_back: float = 0.0
+var reach: float = 0.0
+var recoil: float = 0.0
+var lift: float = 0.0
+
+class CastPose extends SkeletonModifier3D:
+	var apply_pose: Callable
+	func _process_modification_with_delta(_delta: float) -> void:
+		if apply_pose.is_valid():
+			apply_pose.call()
+
+@onready var _clip: AnimationPlayer = $AnimationPlayer
+@onready var _stone: MeshInstance3D = $Shard
+@onready var _fx: MultiMeshInstance3D = $Fragments
+
+var _attack: Node3D
+var _timer: Timer
+var _rig: Skeleton3D
+var _layer: CastPose
+var _right: int
+var _left: int
+var _torso: int
+var _head: int
+var _side: float = 1.0
+var _focus: Vector3
+var _muzzle: Vector3
+var _contacts: Array[Vector3] = []
+var _preview_offset: Vector3
+var _preview: Node3D
+var _checked: bool = false
+var _primed: bool = false
+var _age: float = 1.0
+var _rate: float = 1.0
+var _particles: MultiMesh
+var _used: int = 0
+var _last_frame: int = -1
+
+func _ready() -> void:
+	_attack = get_parent() as Node3D
+	_stone.hide()
+	_fx.hide()
+	# World-space effects must stay where they hit while the player keeps moving.
+	top_level = true
+	global_transform = Transform3D.IDENTITY
+	_clip.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	_clip.play(&\"StoneCast\")
+	_clip.seek(0.0, true)
+	if _attack == null or _attack.get_parent() == null:
+		set_process(false)
+		return
+	_timer = _attack.get_node_or_null(\"Timer\") as Timer
+	var player: Node = _attack.get_parent()
+	var pivot: Node = player.get_node_or_null(\"Pivot\")
+	if pivot != null:
+		for node in pivot.find_children(\"*\", \"Skeleton3D\", true, false):
+			var candidate := node as Skeleton3D
+			if candidate.find_bone(\"Arm_R\") < 0 or candidate.find_bone(\"Arm_L\") < 0:
+				continue
+			if candidate.find_bone(\"Torso\") < 0 or candidate.find_bone(\"Head\") < 0:
+				continue
+			_rig = candidate
+			if candidate.is_visible_in_tree():
+				break
+	if _rig == null:
+		push_warning(\"VesselAttack needs Player/Pivot with the visible Vessel rig and must be placed under Player/AutoAttack.\")
+		set_process(false)
+		return
+	_right = _rig.find_bone(\"Arm_R\")
+	_left = _rig.find_bone(\"Arm_L\")
+	_torso = _rig.find_bone(\"Torso\")
+	_head = _rig.find_bone(\"Head\")
+	_layer = CastPose.new()
+	_layer.name = \"StoneCastPose\"
+	_layer.apply_pose = _pose
+	_layer.active = false
+	_rig.add_child(_layer)
+	_make_particles()
+
+func _exit_tree() -> void:
+	if is_instance_valid(_layer):
+		_layer.active = false
+		_layer.queue_free()
+
+func _aim_point(enemy: Node3D) -> Vector3:
+	# Pick the visible skinned mesh, ignoring the old hidden capsule. This also
+	# handles the raised Fast body and the Boss's different size.
+	var pivot: Node = enemy.get_node_or_null(\"Pivot\")
+	if pivot != null:
+		for node in pivot.find_children(\"*\", \"MeshInstance3D\", true, false):
+			var m := node as MeshInstance3D
+			if m.mesh != null and m.skin != null and m.is_visible_in_tree():
+				var bounds := m.mesh.get_aabb()
+				var p := bounds.get_center()
+				p.y += bounds.size.y * 0.092
+				return m.to_global(p)
+	var collider := enemy.get_node_or_null(\"CollisionShape3D\") as Node3D
+	if collider != null:
+		return collider.global_position
+	return enemy.global_position + Vector3.UP * 0.92
+
+func _choose_side() -> void:
+	var local_x: float = _rig.to_local(_focus).x
+	if absf(local_x) > 0.20:
+		_side = signf(local_x)
+
+# Snapshot positions before take_damage can queue a slain enemy for deletion.
+func fire(victims: Array, hit_count: int) -> void:
+	if not is_instance_valid(_rig) or not is_instance_valid(_layer):
+		return
+	var tick := Engine.get_process_frames()
+	if _last_frame == tick and hit_count > 0:
+		return
+	_contacts.clear()
+	for i in mini(mini(hit_count, victims.size()), 1 + extra_impacts):
+		if not is_instance_valid(victims[i]):
+			continue
+		var enemy := victims[i] as Node3D
+		if enemy != null and enemy.is_inside_tree() and not enemy.is_queued_for_deletion():
+			_contacts.append(_aim_point(enemy))
+	_preview = null
+	_primed = false
+	_checked = false
+	if _contacts.is_empty():
+		_rest()
+		_age = 1.0
+		return
+	_last_frame = tick
+	_focus = _contacts[0]
+	_choose_side()
+	_age = 0.0
+	_rate = 1.0
+	if is_instance_valid(_timer):
+		_rate = clampf(0.30 / maxf(0.04, _timer.wait_time), 1.0, 3.7)
+	_sample(RELEASE)
+	# Predict the release position in this same frame, before the skeleton update.
+	var shoulder := _rig.get_bone_global_pose(_right if _side > 0.0 else _left).origin
+	var to_hit := _rig.to_local(_focus) - shoulder
+	var d := to_hit.normalized()
+	var p := shoulder + Vector3(_side * 0.06, 0.073, 0.0) + d * minf(0.87, to_hit.length() * 0.5)
+	_muzzle = _rig.to_global(p)
+	_draw_effects()
+
+# One read-only check near the end of a slow attack interval. No damage, no
+# reordering, no attempt to trigger a shot. A real fire() call is always required.
+func _anticipation_target() -> Node3D:
+	var radius := float(_attack.get(\"attack_range\"))
+	var best := radius * radius
+	var nearest: Node3D = null
+	for member in get_tree().get_nodes_in_group(\"enemies\"):
+		var n := member as Node3D
+		if n == null or n.is_queued_for_deletion() or not n.is_inside_tree():
+			continue
+		var dist := _attack.global_position.distance_squared_to(n.global_position)
+		if dist < best:
+			best = dist
+			nearest = n
+	return nearest
+
+func _process(delta: float) -> void:
+	if not is_instance_valid(_rig) or not is_instance_valid(_layer):
+		_stone.hide()
+		_fx.hide()
+		return
+	if _age < FADE:
+		if Engine.get_process_frames() != _last_frame:
+			_age += delta * _rate
+		if _age >= FADE:
+			_rest()
+		else:
+			_sample(minf(RELEASE + _age, END))
+			_draw_effects()
+			return
+	if not anticipate or not is_instance_valid(_timer) or _timer.is_stopped() or _timer.paused or _timer.wait_time < 0.47 or int(_attack.get(\"targets\")) <= 0:
+		if _primed:
+			_rest()
+		_checked = false
+		return
+	var left := _timer.time_left
+	if left > RELEASE or left <= 0.0:
+		_checked = false
+		if _primed:
+			_rest()
+		return
+	if not _checked:
+		_checked = true
+		_preview = _anticipation_target()
+		if is_instance_valid(_preview):
+			_focus = _aim_point(_preview)
+			_preview_offset = _focus - _preview.global_position
+			_choose_side()
+			_primed = true
+	if not _primed:
+		return
+	if not is_instance_valid(_preview) or not _preview.is_inside_tree() or _preview.is_queued_for_deletion() or _attack.global_position.distance_to(_preview.global_position) >= float(_attack.get(\"attack_range\")):
+		_rest()
+		return
+	# Track movement during draw without another group scan.
+	_focus = _preview.global_position + _preview_offset
+	_sample(RELEASE - left)
+	var anchor := _rig.get_bone_global_pose(_right if _side > 0.0 else _left).origin
+	var aim := (_rig.to_local(_focus) - anchor).normalized()
+	var start := _rig.to_global(anchor + Vector3(_side * 0.085, 0.14, 0.0) + aim * (0.48 + reach * 0.4 - draw_back * 0.19))
+	var gap := start.distance_to(_focus)
+	var travel := pow(clampf(1.0 - left / 0.05, 0.0, 1.0), 2.0) * 0.93
+	var tip := start.lerp(_focus, travel)
+	_show_shard(tip, _focus - start, clampf(lift, 0.0, 1.0) * minf(1.0, gap / 1.25), 1.8 * travel)
+	_used = 0
+	if travel > 0.01 and gap > 1.0:
+		_facet(start, tip, 0.036, JADE)
+		_facet(start + Vector3.UP * 0.022, tip, 0.017, ICE)
+	_particles.visible_instance_count = _used
+	_fx.visible = _used > 0
+
+func _sample(time: float) -> void:
+	_clip.seek(time, true)
+	_layer.active = true
+
+func _rest() -> void:
+	_clip.seek(0.0, true)
+	_layer.active = false
+	_primed = false
+	_preview = null
+	_stone.hide()
+	_fx.hide()
+
+func _pose() -> void:
+	if lift < 0.0001 and recoil < 0.0001:
+		return
+	var aim_point := _rig.to_local(_focus)
+	var torso := _rig.get_bone_global_pose(_torso)
+	var aim := (aim_point - torso.origin).normalized()
+	if aim.is_zero_approx():
+		aim = Vector3.FORWARD
+	# The camera and gameplay root remain untouched even for targets behind us.
+	var yaw := _side * (0.12 * reach - 0.10 * draw_back) - aim.x * 0.14 * lift
+	torso.origin += Vector3(_side * draw_back * 0.018, 0.030 * draw_back - 0.036 * recoil, 0.0) - aim * (0.042 * draw_back + 0.080 * recoil)
+	torso.basis = Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, 0.083 * (draw_back - reach)) * torso.basis
+	_rig.set_bone_global_pose(_torso, torso)
+	var head := _rig.get_bone_global_pose(_head)
+	head.basis = Basis(Vector3.UP, -yaw * 0.62) * Basis(Vector3.RIGHT, 0.06 * (reach - draw_back)) * head.basis
+	_rig.set_bone_global_pose(_head, head)
+	var strong := _right if _side > 0.0 else _left
+	var weak := _left if _side > 0.0 else _right
+	var arm := _rig.get_bone_global_pose(strong)
+	var line := aim_point - arm.origin
+	var dir := line.normalized()
+	if dir.is_zero_approx():
+		dir = aim
+	var stretch := minf(1.0, line.length() / 1.20)
+	arm.origin += dir * stretch * (0.32 * reach - 0.22 * draw_back - 0.081 * recoil)
+	arm.origin += Vector3(_side * (0.090 * draw_back + 0.067 * reach), 0.164 * draw_back + 0.071 * reach, 0.0)
+	# The local positive Y axis runs from the floating shoulder toward its tip.
+	var point := (dir * 0.995 + Vector3.DOWN * 0.082).normalized()
+	var base := arm.basis.y.normalized()
+	var rot := Quaternion(base, point)
+	var strength := clampf(0.53 * draw_back + 0.999 * reach, 0.0, 1.0)
+	arm.basis = Basis(Quaternion.IDENTITY.slerp(rot, strength)) * arm.basis
+	_rig.set_bone_global_pose(strong, arm)
+	var other := _rig.get_bone_global_pose(weak)
+	other.origin += Vector3(-_side * 0.065 * lift, 0.052 * draw_back, 0.0) + aim * (0.10 * draw_back - 0.075 * reach)
+	other.basis = Basis(Vector3.RIGHT, 0.25 * draw_back - 0.16 * reach) * other.basis
+	_rig.set_bone_global_pose(weak, other)
+
+func _show_shard(p: Vector3, axis: Vector3, strength: float, spin: float) -> void:
+	if strength < 0.035 or axis.is_zero_approx():
+		_stone.hide()
+		return
+	var f := axis.normalized()
+	var b := Basis.looking_at(f, Vector3.UP if absf(f.y) < 0.98 else Vector3.RIGHT)
+	_stone.transform = Transform3D(b.rotated(f, spin).scaled_local(Vector3(0.87, 0.87, 1.04) * strength * effect_scale), p)
+	_stone.show()
+
+func _make_particles() -> void:
+	# One unshaded, instanced mesh for trails, chips and contact rays.
+	var s := SurfaceTool.new()
+	s.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var ring := [Vector3(1, 0, -0.36),Vector3(0, 1, -0.3),Vector3(-1, 0, -0.45),Vector3(0, -1, -0.36)]
+	for i in 4:
+		var a: Vector3 = ring[i]
+		var b: Vector3 = ring[(i+1)%4]
+		for v: Vector3 in [Vector3.ZERO, a, b, Vector3.FORWARD, b, a]:
+			s.add_vertex(v)
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.vertex_color_use_as_albedo = true
+	mat.vertex_color_is_srgb = true
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	s.set_material(mat)
+	_particles = MultiMesh.new()
+	_particles.transform_format = MultiMesh.TRANSFORM_3D
+	_particles.use_colors = true
+	_particles.mesh = s.commit()
+	_particles.instance_count = 56
+	_particles.visible_instance_count = 0
+	_fx.multimesh = _particles
+
+func _facet(a: Vector3, b: Vector3, radius: float, colour: Color) -> void:
+	var axis := b - a
+	var span := axis.length()
+	if span < 0.0005 or radius < 0.0004 or _used >= _particles.instance_count:
+		return
+	var dir := axis / span
+	var frame := Basis.looking_at(dir, Vector3.UP if absf(dir.y) < 0.98 else Vector3.RIGHT)
+	var r := radius * effect_scale
+	var basis_3d := frame.scaled_local(Vector3(r, r, span))
+	_particles.set_instance_transform(_used, Transform3D(basis_3d, a))
+	_particles.set_instance_color(_used, colour)
+	_used += 1
+
+func _draw_effects() -> void:
+	_used = 0
+	var line := _focus - _muzzle
+	var dist := line.length()
+	var dir := line.normalized() if dist > 0.001 else Vector3.FORWARD
+	var right := dir.cross(Vector3.UP if absf(dir.y) < 0.98 else Vector3.RIGHT).normalized()
+	var up := right.cross(dir).normalized()
+	var gone := clampf(_age / 0.105, 0.0, 1.0)
+	var energy := 1.0 - gone
+	if gone < 1.0 and dist > 0.40:
+		var a := _muzzle.lerp(_focus, gone * 0.88)
+		_facet(a, _focus, 0.055 * energy, JADE)
+		_facet(a + up * 0.036 * energy, _focus, 0.023 * energy, ICE)
+		_facet(a - up * 0.03 * energy, _focus - up * 0.018, 0.034 * energy, EDGE)
+		_facet(a.lerp(_focus, 0.19) + up * 0.116 * energy, a.lerp(_focus, 0.78) + up * 0.06 * energy, 0.011 * energy, JADE)
+		_facet(a.lerp(_focus, 0.25) - up * 0.1 * energy, a.lerp(_focus, 0.62) - up * 0.06 * energy, 0.009 * energy, ICE)
+	var shard_scale := clampf(1.0 - _age / 0.066, 0.0, 1.0) * clampf(dist / 1.25, 0.0, 1.0)
+	_show_shard(_focus - dir * (0.22 + 0.27 * shard_scale), dir, shard_scale, _age * 19.0)
+	if _age < 0.126:
+		var phase := _age / 0.126
+		for j in _contacts.size():
+			var primary := j == 0
+			var spokes := 10 if primary else 4
+			var center := _contacts[j] - dir * (0.24 if primary else 0.15)
+			for k in spokes:
+				var angle := float(k) * TAU / spokes + 0.26
+				var normal := (right * cos(angle) + up * sin(angle) - dir * 0.24).normalized()
+				var length := (0.68 if k%2==0 else 0.34) * (1.0 if primary else 0.54) * effect_scale
+				var tint := IVORY if k%3==0 else (ICE if k%3==1 else GOLD)
+				_facet(center + normal * phase * phase * length, center + normal * length * (0.82 + 0.32*phase), (0.079 if primary else 0.043) * (1.0-phase), tint)
+	for k in 9:
+		var lifetime := 0.19 + float(k%4) * 0.033
+		if _age >= lifetime:
+			continue
+		var angle := float(k) * 2.399
+		var speed := right * 3.3 * cos(angle) + up * 2.7 * sin(angle) + Vector3.UP * 1.24 - dir * 1.58
+		var pos := _focus - dir * 0.17 + (speed * (_age + 0.044) + Vector3.DOWN * 8.5 * _age * _age) * effect_scale
+		var q := 1.0 - _age / lifetime
+		var tint := SLATE if k%3==0 else (JADE if k%3==1 else IVORY)
+		_facet(pos, pos + speed * (0.046 * q), (0.073 if k%3==0 else 0.039) * q, tint)
+	_particles.visible_instance_count = _used
+	_fx.visible = _used > 0
+"
+
+[sub_resource type="Animation" id="Anim_RESET"]
+resource_name = "RESET"
+length = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:draw_back")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:reach")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:recoil")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:lift")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Anim_StoneCast"]
+resource_name = "StoneCast"
+length = 0.42
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:draw_back")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.025, 0.06, 0.094, 0.115, 0.14, 0.15, 0.17, 0.195, 0.227, 0.28, 0.335, 0.39, 0.42),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.1, 0.49, 1.0, 0.82, 0.19, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:reach")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.025, 0.06, 0.094, 0.115, 0.14, 0.15, 0.17, 0.195, 0.227, 0.28, 0.335, 0.39, 0.42),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0, 0.0, 0.26, 0.9, 1.0, 1.0, 0.88, 0.65, 0.38, 0.15, 0.02, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:recoil")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.025, 0.06, 0.094, 0.115, 0.14, 0.15, 0.17, 0.195, 0.227, 0.28, 0.335, 0.39, 0.42),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.3, 0.88, 1.0, 0.48, 0.14, 0.03, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:lift")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.025, 0.06, 0.094, 0.115, 0.14, 0.15, 0.17, 0.195, 0.227, 0.28, 0.335, 0.39, 0.42),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.1, 0.59, 1.0, 1.0, 1.0, 1.0, 1.0, 0.96, 0.73, 0.48, 0.15, 0.025, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="ShardLibrary"]
+_data = {
+&"RESET": SubResource("Anim_RESET"),
+&"StoneCast": SubResource("Anim_StoneCast")
+}
+
+[sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_1s728"]
+_data = PackedByteArray("AAADAAUAAAABAAAAQAAAABwAAACCAAAAUklGRnoAAABXRUJQVlA4TG0AAAAvP8AGACcgFEBjKBm0AklN20ZwjkjfuUBuPYJs2yDAJGYwjjt8/kMsVYuH/8Aokq04j4oBBhw8CXkKsvhXxXJLrhH9n4AkhySgaFgBj5M8v6ADthvDIomx7fv72T6TAEXr9Tck6YDtxvB6N78fAA==")
+size_override = Vector2(64, 28)
+keep_compressed_buffer = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_umpqk"]
+resource_name = "StoneShard_Stone"
+albedo_texture = SubResource("PortableCompressedTexture2D_1s728")
+roughness = 0.87
+texture_filter = 0
+texture_repeat = false
+
+[sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_x86lr"]
+_data = PackedByteArray("AAADAAUAAAABAAAAIAAAABwAAABOAAAAUklGRkYAAABXRUJQVlA4TDkAAAAvH8AGABcgkE38va7V0lCQtgHjvHvCJxBI/H2SmuL5j/+IATVtIzFH8ivEw/lTnSP6PwFSox/J/BEA")
+size_override = Vector2(32, 28)
+keep_compressed_buffer = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mcumq"]
+resource_name = "StoneShard_Light"
+cull_mode = 2
+albedo_texture = SubResource("PortableCompressedTexture2D_x86lr")
+roughness = 0.87
+emission_enabled = true
+emission = Color(0.067322284, 0.6654483, 0.56553763, 1)
+texture_filter = 0
+texture_repeat = false
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_m01iw"]
+_surfaces = [{
+"aabb": AABB(-0.11268977, -0.107669346, -0.388, 0.24076208, 0.22411937, 0.708),
+"attribute_data": PackedByteArray("/f9PP2Lbtj79/08/Ytu2Pv3/Tz9i27Y++//3PrFtWz/7//c+sW1bP/v/9z6xbVs/+/+/PrFtWz/7/78+sW1bP/v/vz6xbVs/+/+HPrFtWz/7/4c+sW1bP/v/hz6xbVs/9v8fPrFtWz/2/x8+sW1bP/b/Hz6xbVs/1v8/PbFtWz/W/z89sW1bP9b/Pz2xbVs//f9rP7FtGz/9/2s/sW0bP/3/az+xbRs//f9PP7FtGz/9/08/sW0bP/3/Tz+xbRs//f8zP7FtGz/9/zM/sW0bP/3/Mz+xbRs//f8XP7FtGz/9/xc/sW0bP/3/Fz+xbRs/+//3PrFtGz/7//c+sW0bP/v/9z6xbRs/+/+/PrFtGz/7/78+sW0bP/v/vz6xbRs/+/+HPrFtGz/7/4c+sW0bP/v/hz6xbRs/9v8fPrFtGz/2/x8+sW0bP/b/Hz6xbRs/1v8/PbFtGz/W/z89sW0bP9b/Pz2xbRs//f9rP2Lbtj79/2s/Ytu2Pv3/az9i27Y+1v8/PYdt2z3W/z89h23bPdb/Pz2Hbds9/f8zP2Lbtj79/zM/Ytu2Pv3/Mz9i27Y+/f8XP2Lbtj79/xc/Ytu2Pv3/Fz9i27Y++//3PmLbtj77//c+Ytu2Pvv/9z5i27Y++/+/PmLbtj77/78+Ytu2Pvv/vz5i27Y++/+HPmLbtj77/4c+Ytu2Pvv/hz5i27Y+9v8fPmLbtj72/x8+Ytu2Pvb/Hz5i27Y+1v8/PWLbtj7W/z89Ytu2Ptb/Pz1i27Y+/f9rP4dt2z39/2s/h23bPf3/az+Hbds9/f9PP4dt2z39/08/h23bPf3/Tz+Hbds9/f8zP4dt2z39/zM/h23bPf3/Mz+Hbds9/f8XP4dt2z39/xc/h23bPf3/Fz+Hbds9+//3Podt2z37//c+h23bPfv/9z6Hbds9+/+/Podt2z37/78+h23bPfv/vz6Hbds9+/+HPodt2z37/4c+h23bPfv/hz6Hbds99v8fPodt2z32/x8+h23bPfb/Hz6Hbds9"),
+"format": 34359738391,
+"material": SubResource("StandardMaterial3D_umpqk"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 96,
+"vertex_data": PackedByteArray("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")
+}, {
+"aabb": AABB(-0.112969935, -0.08683999, -0.40158, 0.22469991, 0.1826932, 0.73278),
+"attribute_data": PackedByteArray("1v+/PYdt2z3W/789h23bPdb/vz2Hbds99v+fPodt2z32/58+h23bPfb/nz6Hbds9+/8HP4dt2z37/wc/h23bPfv/Bz+Hbds9+/8/P4dt2z37/z8/h23bPfv/Pz+Hbds91v+/PWLbtj7W/789Ytu2Ptb/vz1i27Y+9v+fPmLbtj72/58+Ytu2Pvb/nz5i27Y++/8HP2Lbtj77/wc/Ytu2Pvv/Bz9i27Y++/8/P2Lbtj77/z8/Ytu2Pvv/Pz9i27Y+1v+/PbFtGz/W/789sW0bP9b/vz2xbRs/9v+fPrFtGz/2/58+sW0bP/b/nz6xbRs/+/8HP7FtGz/7/wc/sW0bP/v/Bz+xbRs/+/8/P7FtGz/7/z8/sW0bP/v/Pz+xbRs/1v+/PbFtWz/W/789sW1bP9b/vz2xbVs/9v+fPrFtWz/2/58+sW1bP/b/nz6xbVs/+/8HP7FtWz/7/wc/sW1bP/v/Bz+xbVs/+/8/P7FtWz/7/z8/sW1bP/v/Pz+xbVs/"),
+"format": 34359738391,
+"material": SubResource("StandardMaterial3D_mcumq"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 48,
+"vertex_data": PackedByteArray("UHicO8CfKLytqMa+AP5gusA/r7ytqMa+kNDPOwwykbytqMa+AP5gusA/r7ytqMa+UHicO8CfKLytqMa+oE1eu4iBGbytqMa+AP5gusA/r7ytqMa+oE1eu4iBGbytqMa+UDDhu5juhLytqMa+KoGjPUiBYT1IynW9CAuavLBOxD3g3+S8UHicO8CfKLytqMa+IEkePLiE0zwLk6k+TEaKPfoYoj1OeB4+sNLkPfC9ED3qZRA+sNLkPfC9ED3qZRA+TEaKPfoYoj1OeB4+Rp2fPZhacT1AIHi9Rp2fPZhacT1AIHi9TEaKPfoYoj1OeB4+xFwvPRJslj1gXUm9Rp2fPZhacT1AIHi9xFwvPRJslj1gXUm9MJKbO0AyLrzlm82+UIhAvMgUozwLk6k+xG/XvbJ34bx8cu89yFznvbZdAj2s8eI9yFznvbZdAj2s8eI9xG/XvbJ34bx8cu89OaK8vTAbmjwkSLS9OaK8vTAbmjwkSLS9xG/XvbJ34bx8cu89q3GVvQB7Q7yA6Km9OaK8vTAbmjwkSLS9q3GVvQB7Q7yA6Km9YHLku3iYirzlm82+aCwZPCDPVjwLk6k+jEzSPTrLDb3SOhg+PoeRPSrZsb3KiSc+PoeRPSrZsb3KiSc+jEzSPTrLDb3SOhg+oJWRPdGpJr2wleK8oJWRPdGpJr2wleK8jEzSPTrLDb3SOhg+8BuaPWA3s7vwLCS9oJWRPdGpJr2wleK88BuaPWA3s7vwLCS9sOHVO5zTlLzlm82+/v8BAAGAAYD+/wEAAYABgP7/AQABgAGA/v8BAAGAAYD+/wEAAYABgP7/AQABgAGA/v8BAAGAAYD+/wEAAYABgP7/AQABgAGA6K/95Q8YH9Tor/3lDxgf1Oiv/eUPGB/UMLUJrAJOwckwtQmsAk7ByTC1CawCTsHJuMA3wudU/NW4wDfC51T81bjAN8LnVPzVlKj43SUpKNGUqPjdJSko0ZSo+N0lKSjR5q//5QsYINTmr//lCxgg1Oav/+ULGCDU1Cz9eGel4LrULP14Z6XgutQs/XhnpeC6lA6BZ0N0rsaUDoFnQ3SuxpQOgWdDdK7G/yx1RJJdWdD/LHVEkl1Z0P8sdUSSXVnQQi0hRTheoNBCLSFFOF6g0EItIUU4XqDQbL5SZTRU1alsvlJlNFTVqWy+UmU0VNWp7dHTRlBv2qrt0dNGUG/aqu3R00ZQb9qqCe+nXhCNTrYJ76deEI1Otgnvp14QjU622+6mXbuNGLbb7qZdu40Yttvupl27jRi2")
+}]
+
+[node name="VesselAttack" type="Node3D" unique_id=1889124205]
+script = SubResource("StoneCastLayer")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1665879204]
+libraries/ = SubResource("ShardLibrary")
+
+[node name="Shard" type="MeshInstance3D" parent="." unique_id=922479334]
+visible = false
+cast_shadow = 0
+mesh = SubResource("ArrayMesh_m01iw")
+
+[node name="Fragments" type="MultiMeshInstance3D" parent="." unique_id=327348971]
+visible = false
+cast_shadow = 0

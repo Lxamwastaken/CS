@@ -20,6 +20,7 @@ func _attack() -> void:
 	in_range.sort_custom(func(a: Enemy, b: Enemy) -> bool:
 		return global_position.distance_squared_to(a.global_position) < global_position.distance_squared_to(b.global_position))
 	var hit_count: int = mini(targets, in_range.size())
+	$VesselAttack.call("fire", in_range, hit_count)
 	for i in hit_count:
 		in_range[i].take_damage(damage)
 	if hit_count > 0:

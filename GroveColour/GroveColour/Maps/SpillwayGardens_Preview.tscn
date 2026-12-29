@@ -1,0 +1,125 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="../Characters/Boss.tscn" id="K00"]
+[ext_resource type="PackedScene" path="../Characters/Enemy.tscn" id="K01"]
+[ext_resource type="PackedScene" path="../Characters/Fast.tscn" id="K02"]
+[ext_resource type="PackedScene" path="../Characters/Tank.tscn" id="K03"]
+[ext_resource type="PackedScene" path="../Characters/Vessel_Preview.tscn" id="K04"]
+[ext_resource type="PackedScene" path="SpillwayGardens.tscn" id="Stage"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyColor"]
+sky_top_color = Color(0.12, 0.44, 0.86, 1)
+sky_horizon_color = Color(0.72, 0.90, 0.99, 1)
+sky_curve = 0.24
+ground_bottom_color = Color(0.15, 0.27, 0.29, 1)
+ground_horizon_color = Color(0.72, 0.90, 0.99, 1)
+sun_angle_max = 1.4
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyColor")
+
+[sub_resource type="Environment" id="Daylight"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.70, 0.80, 0.96, 1)
+ambient_light_energy = 0.46
+ambient_light_sky_contribution = 0.0
+tonemap_mode = 0
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.33, 0.59, 0.75, 1)
+fog_light_energy = 1.0
+fog_density = 0.78
+fog_depth_begin = 32.0
+fog_depth_end = 134.0
+fog_sky_affect = 0.0
+
+
+[node name="SpillwayGardens_Preview" type="Node3D"]
+
+[node name="Stage" parent="." instance=ExtResource("Stage")]
+
+[node name="World" type="WorldEnvironment" parent="."]
+environment = SubResource("Daylight")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-46.066, -58.736, 0)
+light_color = Color(1.0, 0.847, 0.688, 1)
+light_energy = 1.12
+shadow_enabled = true
+directional_shadow_max_distance = 105.0
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(0, 3.71, 14.23)
+rotation_degrees = Vector3(-6.6, 0, 0)
+keep_aspect = 0
+fov = 78.57881
+far = 525.0
+current = true
+
+[node name="Cast" type="Node3D" parent="."]
+
+[node name="Vessel_Rigged" parent="Cast" instance=ExtResource("K04")]
+position = Vector3(0.00000, 0.00000, 6.00000)
+rotation_degrees = Vector3(0, 0.00000, 0)
+scale = Vector3(1.00000, 1.00000, 1.00000)
+
+[node name="AnimationPlayer" parent="Cast/Vessel_Rigged" index="1"]
+autoplay = "Idle"
+
+[node name="Boss" parent="Cast" instance=ExtResource("K00")]
+position = Vector3(-0.25000, 0.00000, -10.00000)
+rotation_degrees = Vector3(0, 180.00000, 0)
+scale = Vector3(1.37000, 1.37000, 1.37000)
+
+[node name="AnimationPlayer" parent="Cast/Boss" index="1"]
+autoplay = "Idle"
+
+[node name="Enemy" parent="Cast" instance=ExtResource("K01")]
+position = Vector3(-5.61000, 0.00000, -1.24000)
+rotation_degrees = Vector3(0, 202.00000, 0)
+scale = Vector3(1.12000, 1.12000, 1.12000)
+
+[node name="AnimationPlayer" parent="Cast/Enemy" index="1"]
+autoplay = "Idle"
+
+[node name="Enemy02" parent="Cast" instance=ExtResource("K01")]
+position = Vector3(5.45000, 0.00000, -7.16000)
+rotation_degrees = Vector3(0, 165.00000, 0)
+scale = Vector3(1.12000, 1.12000, 1.12000)
+
+[node name="AnimationPlayer" parent="Cast/Enemy02" index="1"]
+autoplay = "Idle"
+
+[node name="Fast" parent="Cast" instance=ExtResource("K02")]
+position = Vector3(4.99000, 1.51000, 1.24000)
+rotation_degrees = Vector3(0, 176.00000, 0)
+scale = Vector3(0.92000, 0.92000, 0.92000)
+
+[node name="AnimationPlayer" parent="Cast/Fast" index="1"]
+autoplay = "Idle"
+
+[node name="Fast02" parent="Cast" instance=ExtResource("K02")]
+position = Vector3(-3.92400, 2.04000, -9.19000)
+rotation_degrees = Vector3(0, 205.00000, 0)
+scale = Vector3(0.91000, 0.91000, 0.91000)
+
+[node name="AnimationPlayer" parent="Cast/Fast02" index="1"]
+autoplay = "Idle"
+
+[node name="Tank" parent="Cast" instance=ExtResource("K03")]
+position = Vector3(-8.65000, 0.00000, -14.76000)
+rotation_degrees = Vector3(0, 199.00000, 0)
+scale = Vector3(1.46000, 1.46000, 1.46000)
+
+[node name="AnimationPlayer" parent="Cast/Tank" index="1"]
+autoplay = "Idle"
+
+[editable path="Cast/Vessel_Rigged"]
+[editable path="Cast/Boss"]
+[editable path="Cast/Enemy"]
+[editable path="Cast/Enemy02"]
+[editable path="Cast/Fast"]
+[editable path="Cast/Fast02"]
+[editable path="Cast/Tank"]

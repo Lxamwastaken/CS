@@ -2,9 +2,11 @@
 
 [ext_resource type="Script" uid="uid://cxx44ll7xu0jc" path="res://player/player.gd" id="1_onrkg"]
 [ext_resource type="Script" uid="uid://bpupw3loak1kn" path="res://player/AutoAttack.gd" id="2_g1dw6"]
-[ext_resource type="PackedScene" uid="uid://b66nk5v1tsjo8" path="res://player/Vessel.glb" id="2_qjkh3"]
+[ext_resource type="PackedScene" uid="uid://dt8iuvydj0nnq" path="res://player/Vessel_Connected.tscn" id="2_qjkh3"]
+[ext_resource type="PackedScene" uid="uid://dhjkyst7h6r85" path="res://player/Thief/Thief.tscn" id="3_boad6"]
 [ext_resource type="Script" uid="uid://pjmr76bryh3l" path="res://player/timer.gd" id="3_yw30f"]
 [ext_resource type="AudioStream" uid="uid://ceqjc54sk1ato" path="res://audio/hit.ogg" id="4_yw30f"]
+[ext_resource type="PackedScene" uid="uid://bx7nl86rjbejs" path="res://player/Thief/VesselAttack.tscn" id="7_boad6"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_stuq3"]
 
@@ -21,7 +23,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 visible = false
 mesh = SubResource("CapsuleMesh_stuq3")
 
-[node name="Vessel" parent="Pivot" unique_id=789478360 instance=ExtResource("2_qjkh3")]
+[node name="Vessel" parent="Pivot" unique_id=76534197 instance=ExtResource("2_qjkh3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05084586, 0)
+visible = false
+
+[node name="Thief" parent="Pivot" unique_id=2131193013 instance=ExtResource("3_boad6")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1673018317]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -50,3 +56,5 @@ script = ExtResource("3_yw30f")
 [node name="HitSound" type="AudioStreamPlayer3D" parent="AutoAttack" unique_id=1103389474]
 stream = ExtResource("4_yw30f")
 volume_db = -15.0
+
+[node name="VesselAttack" parent="AutoAttack" unique_id=990367094 instance=ExtResource("7_boad6")]

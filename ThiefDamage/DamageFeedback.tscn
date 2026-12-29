@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://1mw0rsm2g2b"]
+
+[ext_resource type="Script" uid="uid://dfu8tkgsmcfp5" path="res://ThiefDamage/DamageFeedback.gd" id="1_fx"]
+[ext_resource type="AudioStream" uid="uid://gg2ji73r3tql" path="res://ThiefDamage/Thief_Hurt.wav" id="2_hit"]
+
+[sub_resource type="Shader" id="Shader_edge"]
+code = "shader_type canvas_item;
+render_mode unshaded;
+void fragment() {
+    vec2 dist = min(UV, vec2(1.0) - UV);
+    vec2 falloff = smoothstep(vec2(0.0), vec2(0.14, 0.20), dist);
+    float edge = 1.0 - falloff.x * falloff.y;
+    COLOR.a *= edge * edge;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_edge"]
+shader = SubResource("Shader_edge")
+
+[node name="DamageFeedback" type="ColorRect" unique_id=1747858179]
+process_mode = 3
+visible = false
+z_index = -1
+material = SubResource("ShaderMaterial_edge")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.91, 0.105, 0.055, 1)
+script = ExtResource("1_fx")
+
+[node name="HurtSound" type="AudioStreamPlayer" parent="." unique_id=18910777]
+stream = ExtResource("2_hit")
+volume_db = -4.0

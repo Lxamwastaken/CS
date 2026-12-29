@@ -14,6 +14,7 @@ class_name Enemy
 @export var damage_number_scene: PackedScene
 
 var health: int
+@onready var pivot: Node3D = $Pivot
 
 func _physics_process(_delta: float) -> void:
 	if global_position.y < kill_y:
@@ -23,6 +24,8 @@ func _physics_process(_delta: float) -> void:
 		return
 	var direction: Vector3 = target.global_position - global_position # arrow pointing from this enemy to the target
 	direction.y = 0.0             # stay on the ground, don't fly up at the player
+	if direction.length_squared() > 0.0001:
+		pivot.look_at(pivot.global_position + direction, Vector3.UP)
 	if direction.length() < stop_distance:    # close enough, stop moving
 		velocity.x = 0.0
 		velocity.z = 0.0

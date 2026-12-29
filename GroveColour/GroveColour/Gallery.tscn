@@ -1,0 +1,157 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="PackedScene" path="Characters/Vessel_Preview.tscn" id="R0"]
+[ext_resource type="PackedScene" path="Characters/Enemy.tscn" id="R1"]
+[ext_resource type="PackedScene" path="Characters/Fast.tscn" id="R2"]
+[ext_resource type="PackedScene" path="Characters/Tank.tscn" id="R3"]
+[ext_resource type="PackedScene" path="Characters/Boss.tscn" id="R4"]
+[ext_resource type="PackedScene" path="Ruins/Guardian.tscn" id="R5"]
+[ext_resource type="PackedScene" path="Ruins/Arch.tscn" id="R6"]
+[ext_resource type="PackedScene" path="Ruins/Pillar.tscn" id="R7"]
+[ext_resource type="PackedScene" path="Ruins/Stump.tscn" id="R8"]
+[ext_resource type="PackedScene" path="Ruins/Rubble.tscn" id="R9"]
+[ext_resource type="PackedScene" path="Ruins/Paving.tscn" id="R10"]
+
+[sub_resource type="Environment" id="CourtyardLight"]
+background_mode = 1
+background_color = Color(0.20, 0.32, 0.34, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.73, 0.83, 1.0, 1)
+ambient_light_energy = 0.65
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="Earth"]
+albedo_color = Color(0.47, 0.50, 0.41, 1)
+roughness = 1.0
+
+[sub_resource type="PlaneMesh" id="Ground"]
+material = SubResource("Earth")
+size = Vector2(60, 36)
+
+[node name="Gallery" type="Node3D"]
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("CourtyardLight")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-50, -36, 0)
+light_color = Color(1, 0.89, 0.75, 1)
+light_energy = 1.38
+shadow_enabled = true
+
+[node name="Rim" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-24, 143, 0)
+light_color = Color(0.93, 0.91, 0.78, 1)
+light_energy = 0.55
+
+[node name="Camera" type="Camera3D" parent="."]
+projection = 1
+size = 12.85
+position = Vector3(0, 9.516, 27)
+rotation_degrees = Vector3(-11.45, 0, 0)
+current = true
+
+[node name="Backdrop" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.08, 0)
+mesh = SubResource("Ground")
+
+[node name="Paving0" parent="." instance=ExtResource("R10")]
+position = Vector3(-7.5, 0, 3.1)
+rotation_degrees = Vector3(0,180,0)
+scale = Vector3(1, 1, 1)
+
+[node name="Paving1" parent="." instance=ExtResource("R10")]
+position = Vector3(-4.5, 0, 3.1)
+rotation_degrees = Vector3(0,180,0)
+scale = Vector3(1, 1, 1)
+
+[node name="Paving2" parent="." instance=ExtResource("R10")]
+position = Vector3(-1.5, 0, 3.1)
+rotation_degrees = Vector3(0,180,0)
+scale = Vector3(1, 1, 1)
+
+[node name="Paving3" parent="." instance=ExtResource("R10")]
+position = Vector3(1.5, 0, 3.1)
+rotation_degrees = Vector3(0,180,0)
+scale = Vector3(1, 1, 1)
+
+[node name="Paving4" parent="." instance=ExtResource("R10")]
+position = Vector3(4.5, 0, 3.1)
+rotation_degrees = Vector3(0,180,0)
+scale = Vector3(1, 1, 1)
+
+[node name="Paving5" parent="." instance=ExtResource("R10")]
+position = Vector3(7.5, 0, 3.1)
+rotation_degrees = Vector3(0,180,0)
+scale = Vector3(1, 1, 1)
+
+[node name="Guardian" parent="." instance=ExtResource("R5")]
+position = Vector3(-6.0, 0, -4.6)
+rotation_degrees = Vector3(0,158,0)
+scale = Vector3(0.415, 0.415, 0.415)
+
+[node name="Arch" parent="." instance=ExtResource("R6")]
+position = Vector3(0.46, 0, -4.6)
+rotation_degrees = Vector3(0,177,0)
+scale = Vector3(1.0, 1.0, 1.0)
+
+[node name="Pillar" parent="." instance=ExtResource("R7")]
+position = Vector3(4.95, 0, -5.0)
+rotation_degrees = Vector3(0,203,0)
+scale = Vector3(1, 1, 1)
+
+[node name="Stump" parent="." instance=ExtResource("R8")]
+position = Vector3(8.23, 0, -3.9)
+rotation_degrees = Vector3(0,188,0)
+scale = Vector3(1, 1, 1)
+
+[node name="Rubble" parent="." instance=ExtResource("R9")]
+position = Vector3(-0.88, 0, -2.92)
+rotation_degrees = Vector3(0,194,0)
+scale = Vector3(1, 1, 1)
+
+[node name="Vessel_Rigged" parent="." instance=ExtResource("R0")]
+position = Vector3(-7.05, 0, 3.1)
+rotation_degrees = Vector3(0,-16,0)
+scale = Vector3(1.0, 1.0, 1.0)
+
+[node name="AnimationPlayer" parent="Vessel_Rigged" index="1"]
+autoplay = "Run"
+
+[node name="Enemy" parent="." instance=ExtResource("R1")]
+position = Vector3(-4.39, 0, 3.1)
+rotation_degrees = Vector3(0,165,0)
+scale = Vector3(1.0, 1.0, 1.0)
+
+[node name="AnimationPlayer" parent="Enemy" index="1"]
+autoplay = "Advance"
+
+[node name="Fast" parent="." instance=ExtResource("R2")]
+position = Vector3(-1.52, 0, 3.1)
+rotation_degrees = Vector3(0,157,0)
+scale = Vector3(1.0, 1.0, 1.0)
+
+[node name="AnimationPlayer" parent="Fast" index="1"]
+autoplay = "Advance"
+
+[node name="Tank" parent="." instance=ExtResource("R3")]
+position = Vector3(1.81, 0, 3.1)
+rotation_degrees = Vector3(0,167,0)
+scale = Vector3(1.0, 1.0, 1.0)
+
+[node name="AnimationPlayer" parent="Tank" index="1"]
+autoplay = "Advance"
+
+[node name="Boss" parent="." instance=ExtResource("R4")]
+position = Vector3(6.037, 0, 3.1)
+rotation_degrees = Vector3(0,198,0)
+scale = Vector3(1.0, 1.0, 1.0)
+
+[node name="AnimationPlayer" parent="Boss" index="1"]
+autoplay = "Advance"
+
+[editable path="Vessel_Rigged"]
+[editable path="Enemy"]
+[editable path="Fast"]
+[editable path="Tank"]
+[editable path="Boss"]

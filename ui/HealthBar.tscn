@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://d26u56uollsdg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_track"]
+bg_color = Color(0.204, 0.235, 0.31, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.098, 0.114, 0.16, 1)
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_red"]
+bg_color = Color(0.898, 0.231, 0.164, 1)
+border_width_top = 2
+border_width_bottom = 4
+border_color = Color(0.64, 0.137, 0.106, 1)
+anti_aliasing = false
+
+[node name="HealthBar" type="ProgressBar" unique_id=1590966461]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 67.0
+offset_top = -54.0
+offset_right = 305.0
+offset_bottom = -34.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_track")
+theme_override_styles/fill = SubResource("StyleBoxFlat_red")
+value = 100.0
+show_percentage = false
+
+[node name="Scarf" type="Node2D" parent="." unique_id=1034503384]
+position = Vector2(-14, 0)
+
+[node name="KnotShadow" type="Polygon2D" parent="Scarf" unique_id=1089086648]
+color = Color(0.098, 0.114, 0.16, 1)
+polygon = PackedVector2Array(-22, 9, -4, -9, 15, 10, 6, 19, 5, 37, -3, 31, -11, 39, -12, 30, -30, 34, -25, 26, -34, 26, -16, 15)
+
+[node name="LongEnd" type="Polygon2D" parent="Scarf" unique_id=571313669]
+color = Color(0.77, 0.159, 0.126, 1)
+polygon = PackedVector2Array(-14, 17, -5, 20, -12, 27, -24, 30, -19, 23, -26, 23)
+
+[node name="ShortEnd" type="Polygon2D" parent="Scarf" unique_id=1794135499]
+color = Color(0.956, 0.29, 0.19, 1)
+polygon = PackedVector2Array(-10, 21, 3, 18, 2, 31, -3, 27, -9, 33)
+
+[node name="Fold" type="Polygon2D" parent="Scarf" unique_id=935213990]
+color = Color(0.55, 0.106, 0.09, 1)
+polygon = PackedVector2Array(-9, 20, 3, 18, -8, 29)
+
+[node name="Clasp" type="Polygon2D" parent="Scarf" unique_id=1644161707]
+color = Color(0.984, 0.791, 0.397, 1)
+polygon = PackedVector2Array(-18, 10, -4, -4, 10, 10, -4, 24)
+
+[node name="Inlay" type="Polygon2D" parent="Scarf" unique_id=1453694125]
+color = Color(0.125, 0.157, 0.212, 1)
+polygon = PackedVector2Array(-14, 10, -4, 0, 6, 10, -4, 20)
+
+[node name="Pin" type="Polygon2D" parent="Scarf" unique_id=1815115009]
+color = Color(0.954, 0.267, 0.192, 1)
+polygon = PackedVector2Array(-10, 10, -4, 4, 2, 10, -4, 16)
+
+[node name="Facet" type="Polygon2D" parent="Scarf" unique_id=364639322]
+color = Color(1, 0.54, 0.32, 1)
+polygon = PackedVector2Array(-10, 10, -4, 4, 2, 10, -4, 8)
+
+[node name="Notch" type="Polygon2D" parent="Scarf" unique_id=2082461443]
+position = Vector2(14, 0)
+color = Color(0.098, 0.114, 0.16, 1)
+polygon = PackedVector2Array(238, 0, 238, 20, 228, 10)
+
+[node name="HealthText" type="Label" parent="." unique_id=422022206]
+layout_mode = 0
+offset_left = -21.0
+offset_top = -37.0
+offset_right = 238.0
+offset_bottom = -7.0
+theme_override_colors/font_color = Color(1, 0.966, 0.862, 1)
+theme_override_colors/font_outline_color = Color(0.09, 0.098, 0.14, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "100 / 100 HP"
+vertical_alignment = 1

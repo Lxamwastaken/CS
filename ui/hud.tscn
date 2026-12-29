@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bnjg7sdvf0xce"]
 
 [ext_resource type="Script" uid="uid://cnq5f4ywebpvi" path="res://ui/hud.gd" id="1_rbyyf"]
+[ext_resource type="PackedScene" uid="uid://d26u56uollsdg" path="res://ui/HealthBar.tscn" id="2_276te"]
+[ext_resource type="PackedScene" uid="uid://1mw0rsm2g2b" path="res://ThiefDamage/DamageFeedback.tscn" id="3_546lt"]
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=2076733623]
 script = ExtResource("1_rbyyf")
@@ -13,10 +15,15 @@ grow_horizontal = 2
 show_percentage = false
 
 [node name="LevelLabel" type="Label" parent="." unique_id=2014006174]
-offset_left = 519.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
 offset_top = 27.0
-offset_right = 559.0
+offset_right = 20.0
 offset_bottom = 50.0
+grow_horizontal = 2
+size_flags_horizontal = 4
 
 [node name="RemainingLabel" type="Label" parent="." unique_id=61577872]
 anchors_preset = -1
@@ -28,3 +35,9 @@ offset_left = -40.0
 offset_top = -0.21600151
 offset_bottom = 26.783998
 grow_horizontal = 0
+
+[node name="HealthBar" parent="." unique_id=1590966461 instance=ExtResource("2_276te")]
+
+[node name="DamageFeedback" parent="." unique_id=1747858179 instance=ExtResource("3_546lt")]
+edge_strength = 0.4
+flinch_strength = 1.4

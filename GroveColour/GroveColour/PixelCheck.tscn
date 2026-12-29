@@ -1,0 +1,24 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="Maps/SunwellCourt_Preview.tscn" id="1"]
+
+[node name="PixelCheck" type="SubViewportContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_filter = 1
+stretch = true
+stretch_shrink = 2
+
+[node name="WorldView" type="SubViewport" parent="."]
+own_world_3d = true
+size = Vector2i(640, 360)
+msaa_3d = 0
+screen_space_aa = 0
+use_taa = false
+scaling_3d_scale = 1.0
+render_target_update_mode = 4
+
+[node name="Sunwell" parent="WorldView" instance=ExtResource("1")]

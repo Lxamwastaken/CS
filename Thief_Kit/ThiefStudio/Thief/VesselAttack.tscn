@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[sub_resource type="GDScript" id="GDScript_VesselAttack"]
+script/source = "extends Node3D\n## Keep this node named VesselAttack for compatibility with AutoAttack.\n@export var visual_path: NodePath = ^\"../../Pivot/Thief\"\n@export var anticipation := true\n\nfunc can_prime() -> bool:\n\tif not anticipation:\n\t\treturn false\n\tvar attack := get_parent() as Node3D\n\tif not attack or not \"attack_range\" in attack:\n\t\treturn false\n\tif \"targets\" in attack and int(attack.get(\"targets\")) <= 0:\n\t\treturn false\n\tvar distance := float(attack.get(\"attack_range\"))\n\tfor enemy in get_tree().get_nodes_in_group(\"enemies\"):\n\t\tif enemy is Node3D and not enemy.is_queued_for_deletion():\n\t\t\tif attack.global_position.distance_squared_to(enemy.global_position) < distance * distance:\n\t\t\t\treturn true\n\treturn false\n\nfunc fire(victims: Array, count: int) -> void:\n\tvar visual := get_node_or_null(visual_path)\n\tif visual and visual.has_method(\"fire\"):\n\t\tvisual.call(\"fire\",victims,count)\n\telif count > 0:\n\t\tpush_warning(\"Set VesselAttack's Visual Path to the Thief instance under Pivot.\")\n"
+
+[node name="VesselAttack" type="Node3D"]
+script = SubResource("GDScript_VesselAttack")

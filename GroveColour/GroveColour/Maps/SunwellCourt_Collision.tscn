@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+
+[sub_resource type="BoxShape3D" id="Floor"]
+size = Vector3(60, 0.5, 60)
+
+[sub_resource type="BoxShape3D" id="Edge"]
+size = Vector3(60, 5, 0.32)
+
+[node name="SunwellCourt_Collision" type="Node3D"]
+
+[node name="Floor" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.25, 0)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("Floor")
+
+[node name="West" type="StaticBody3D" parent="."]
+position = Vector3(-30.16, 2.5, 0)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="West"]
+shape = SubResource("Edge")
+
+[node name="East" type="StaticBody3D" parent="."]
+position = Vector3(30.16, 2.5, 0)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="East"]
+shape = SubResource("Edge")
+
+[node name="North" type="StaticBody3D" parent="."]
+position = Vector3(0, 2.5, -30.16)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="North"]
+shape = SubResource("Edge")
+
+[node name="South" type="StaticBody3D" parent="."]
+position = Vector3(0, 2.5, 30.16)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="South"]
+shape = SubResource("Edge")
+

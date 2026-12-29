@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="../Characters/Enemy.tscn" id="1"]
+
+[node name="EnemyVisual" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+
+[node name="AnimationPlayer" parent="Model" index="1"]
+autoplay = "Idle"
+
+[editable path="Model"]

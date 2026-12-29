@@ -1,0 +1,1625 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="../Ruins/Arch.tscn" id="K00"]
+[ext_resource type="PackedScene" path="../Nature/Boulder.tscn" id="K01"]
+[ext_resource type="PackedScene" path="../Nature/Bush.tscn" id="K02"]
+[ext_resource type="PackedScene" path="../Terrain/Cloud.tscn" id="K03"]
+[ext_resource type="PackedScene" path="../Terrain/Court.tscn" id="K04"]
+[ext_resource type="PackedScene" path="../Terrain/Crag.tscn" id="K05"]
+[ext_resource type="PackedScene" path="../Nature/Grass.tscn" id="K06"]
+[ext_resource type="PackedScene" path="../Nature/GroveTree.tscn" id="K07"]
+[ext_resource type="PackedScene" path="../Ruins/Guardian.tscn" id="K08"]
+[ext_resource type="PackedScene" path="../Nature/HangingIvy.tscn" id="K09"]
+[ext_resource type="PackedScene" path="../Nature/MossBank.tscn" id="K10"]
+[ext_resource type="PackedScene" path="../Nature/OldOak.tscn" id="K11"]
+[ext_resource type="PackedScene" path="../Ruins/Pillar.tscn" id="K12"]
+[ext_resource type="PackedScene" path="../Ruins/Rubble.tscn" id="K13"]
+[ext_resource type="PackedScene" path="../Ruins/Shrine.tscn" id="K14"]
+[ext_resource type="PackedScene" path="../Terrain/Snowpeak.tscn" id="K15"]
+[ext_resource type="PackedScene" path="../Ruins/Stump.tscn" id="K16"]
+[ext_resource type="PackedScene" path="../Nature/Wildflowers.tscn" id="K17"]
+
+[node name="SunwellCourt" type="Node3D"]
+
+[node name="Arena" type="Node3D" parent="."]
+
+[node name="Rim" type="Node3D" parent="."]
+
+[node name="Canopy" type="Node3D" parent="."]
+
+[node name="Bloom" type="Node3D" parent="."]
+
+[node name="Horizon" type="Node3D" parent="."]
+
+[node name="Sky" type="Node3D" parent="."]
+
+[node name="Court" parent="Arena" instance=ExtResource("K04")]
+position = Vector3(0.00000, 0.00000, 0.00000)
+rotation_degrees = Vector3(0, 0.00000, 0)
+scale = Vector3(1.00000, 1.00000, 1.00000)
+
+[node name="Guardian" parent="Rim" instance=ExtResource("K08")]
+position = Vector3(-20.00000, 0.00000, -42.00000)
+rotation_degrees = Vector3(0, 173.00000, 0)
+scale = Vector3(1.01100, 1.01100, 1.01100)
+
+[node name="Arch" parent="Rim" instance=ExtResource("K00")]
+position = Vector3(18.00000, 0.00000, -32.50000)
+rotation_degrees = Vector3(0, 191.00000, 0)
+scale = Vector3(1.74000, 1.74000, 1.74000)
+
+[node name="Shrine" parent="Rim" instance=ExtResource("K14")]
+position = Vector3(18.00000, 0.00000, -36.37700)
+rotation_degrees = Vector3(0, 192.00000, 0)
+scale = Vector3(1.25000, 1.25000, 1.25000)
+
+[node name="Arch02" parent="Rim" instance=ExtResource("K00")]
+position = Vector3(-9.00000, 0.00000, 33.00000)
+rotation_degrees = Vector3(0, 12.00000, 0)
+scale = Vector3(1.28000, 1.28000, 1.28000)
+
+[node name="OldOak" parent="Canopy" instance=ExtResource("K11")]
+position = Vector3(-35.00000, 0.00000, -32.00000)
+rotation_degrees = Vector3(0, 39.00000, 0)
+scale = Vector3(1.51800, 1.51800, 1.51800)
+
+[node name="OldOak02" parent="Canopy" instance=ExtResource("K11")]
+position = Vector3(-10.66000, 0.00000, -53.00000)
+rotation_degrees = Vector3(0, -36.00000, 0)
+scale = Vector3(1.22800, 1.22800, 1.22800)
+
+[node name="OldOak03" parent="Canopy" instance=ExtResource("K11")]
+position = Vector3(38.00000, 0.00000, -33.00000)
+rotation_degrees = Vector3(0, 113.00000, 0)
+scale = Vector3(1.23000, 1.23000, 1.23000)
+
+[node name="OldOak04" parent="Canopy" instance=ExtResource("K11")]
+position = Vector3(-37.00000, 0.00000, -8.00000)
+rotation_degrees = Vector3(0, 150.00000, 0)
+scale = Vector3(1.31000, 1.31000, 1.31000)
+
+[node name="OldOak05" parent="Canopy" instance=ExtResource("K11")]
+position = Vector3(37.00000, 0.00000, 2.00000)
+rotation_degrees = Vector3(0, 209.00000, 0)
+scale = Vector3(1.08700, 1.08700, 1.08700)
+
+[node name="OldOak06" parent="Canopy" instance=ExtResource("K11")]
+position = Vector3(-36.00000, 0.00000, 21.00000)
+rotation_degrees = Vector3(0, 121.00000, 0)
+scale = Vector3(1.54100, 1.54100, 1.54100)
+
+[node name="OldOak07" parent="Canopy" instance=ExtResource("K11")]
+position = Vector3(21.00000, 0.00000, 41.00000)
+rotation_degrees = Vector3(0, 328.00000, 0)
+scale = Vector3(1.42000, 1.42000, 1.42000)
+
+[node name="OldOak08" parent="Canopy" instance=ExtResource("K11")]
+position = Vector3(-24.00000, 0.00000, 45.00000)
+rotation_degrees = Vector3(0, 27.00000, 0)
+scale = Vector3(1.16600, 1.16600, 1.16600)
+
+[node name="OldOak09" parent="Canopy" instance=ExtResource("K11")]
+position = Vector3(36.00000, 0.00000, 30.00000)
+rotation_degrees = Vector3(0, 39.00000, 0)
+scale = Vector3(1.31500, 1.31500, 1.31500)
+
+[node name="HangingIvy" parent="Canopy" instance=ExtResource("K09")]
+position = Vector3(-28.20000, 22.59000, -29.00000)
+rotation_degrees = Vector3(0, 182.00000, 0)
+scale = Vector3(1.85000, 1.85000, 1.85000)
+
+[node name="HangingIvy02" parent="Canopy" instance=ExtResource("K09")]
+position = Vector3(-32.00000, 21.05000, -38.00000)
+rotation_degrees = Vector3(0, 182.00000, 0)
+scale = Vector3(1.66600, 1.66600, 1.66600)
+
+[node name="HangingIvy03" parent="Canopy" instance=ExtResource("K09")]
+position = Vector3(-14.00000, 21.39000, -38.00000)
+rotation_degrees = Vector3(0, 182.00000, 0)
+scale = Vector3(1.12900, 1.12900, 1.12900)
+
+[node name="HangingIvy04" parent="Canopy" instance=ExtResource("K09")]
+position = Vector3(-11.50000, 21.96000, -39.00000)
+rotation_degrees = Vector3(0, 182.00000, 0)
+scale = Vector3(1.62500, 1.62500, 1.62500)
+
+[node name="HangingIvy05" parent="Canopy" instance=ExtResource("K09")]
+position = Vector3(-7.70000, 26.10000, -44.00000)
+rotation_degrees = Vector3(0, 182.00000, 0)
+scale = Vector3(1.71000, 1.71000, 1.71000)
+
+[node name="HangingIvy06" parent="Canopy" instance=ExtResource("K09")]
+position = Vector3(25.20000, 17.91000, -31.00000)
+rotation_degrees = Vector3(0, 182.00000, 0)
+scale = Vector3(0.84400, 0.84400, 0.84400)
+
+[node name="HangingIvy07" parent="Canopy" instance=ExtResource("K09")]
+position = Vector3(27.50000, 19.48000, -29.00000)
+rotation_degrees = Vector3(0, 182.00000, 0)
+scale = Vector3(1.33600, 1.33600, 1.33600)
+
+[node name="Pillar" parent="Rim" instance=ExtResource("K12")]
+position = Vector3(-29.00000, 0.00000, -31.00000)
+rotation_degrees = Vector3(0, 155.00000, 0)
+scale = Vector3(1.62800, 1.62800, 1.62800)
+
+[node name="Stump" parent="Rim" instance=ExtResource("K16")]
+position = Vector3(-31.53766, 0.00000, -32.18333)
+rotation_degrees = Vector3(0, 135.00000, 0)
+scale = Vector3(1.49450, 1.49450, 1.49450)
+
+[node name="Pillar02" parent="Rim" instance=ExtResource("K12")]
+position = Vector3(-1.00000, 0.00000, -32.00000)
+rotation_degrees = Vector3(0, 159.00000, 0)
+scale = Vector3(1.33400, 1.33400, 1.33400)
+
+[node name="Stump02" parent="Rim" instance=ExtResource("K16")]
+position = Vector3(-3.61403, 0.00000, -33.00343)
+rotation_degrees = Vector3(0, 139.00000, 0)
+scale = Vector3(1.22461, 1.22461, 1.22461)
+
+[node name="Pillar03" parent="Rim" instance=ExtResource("K12")]
+position = Vector3(26.00000, 0.00000, -31.00000)
+rotation_degrees = Vector3(0, 186.00000, 0)
+scale = Vector3(1.25800, 1.25800, 1.25800)
+
+[node name="Stump03" parent="Rim" instance=ExtResource("K16")]
+position = Vector3(23.21534, 0.00000, -30.70732)
+rotation_degrees = Vector3(0, 166.00000, 0)
+scale = Vector3(1.15484, 1.15484, 1.15484)
+
+[node name="Pillar04" parent="Rim" instance=ExtResource("K12")]
+position = Vector3(-32.00000, 0.00000, -13.00000)
+rotation_degrees = Vector3(0, 87.00000, 0)
+scale = Vector3(1.36000, 1.36000, 1.36000)
+
+[node name="Stump04" parent="Rim" instance=ExtResource("K16")]
+position = Vector3(-31.85346, 0.00000, -15.79616)
+rotation_degrees = Vector3(0, 67.00000, 0)
+scale = Vector3(1.24848, 1.24848, 1.24848)
+
+[node name="Pillar05" parent="Rim" instance=ExtResource("K12")]
+position = Vector3(32.00000, 0.00000, 8.00000)
+rotation_degrees = Vector3(0, 281.00000, 0)
+scale = Vector3(1.30000, 1.30000, 1.30000)
+
+[node name="Stump05" parent="Rim" instance=ExtResource("K16")]
+position = Vector3(32.53427, 0.00000, 10.74856)
+rotation_degrees = Vector3(0, 261.00000, 0)
+scale = Vector3(1.19340, 1.19340, 1.19340)
+
+[node name="Pillar06" parent="Rim" instance=ExtResource("K12")]
+position = Vector3(-31.00000, 0.00000, 25.00000)
+rotation_degrees = Vector3(0, 70.00000, 0)
+scale = Vector3(1.12000, 1.12000, 1.12000)
+
+[node name="Stump06" parent="Rim" instance=ExtResource("K16")]
+position = Vector3(-30.04234, 0.00000, 22.36886)
+rotation_degrees = Vector3(0, 50.00000, 0)
+scale = Vector3(1.02816, 1.02816, 1.02816)
+
+[node name="Pillar07" parent="Rim" instance=ExtResource("K12")]
+position = Vector3(14.00000, 0.00000, 32.00000)
+rotation_degrees = Vector3(0, 7.00000, 0)
+scale = Vector3(1.43600, 1.43600, 1.43600)
+
+[node name="Stump07" parent="Rim" instance=ExtResource("K16")]
+position = Vector3(16.77913, 0.00000, 31.65877)
+rotation_degrees = Vector3(0, -13.00000, 0)
+scale = Vector3(1.31825, 1.31825, 1.31825)
+
+[node name="Rubble" parent="Rim" instance=ExtResource("K13")]
+position = Vector3(-32.00000, 0.00000, 6.00000)
+rotation_degrees = Vector3(0, 64.00000, 0)
+scale = Vector3(1.72100, 1.72100, 1.72100)
+
+[node name="Rubble02" parent="Rim" instance=ExtResource("K13")]
+position = Vector3(32.00000, 0.00000, -14.00000)
+rotation_degrees = Vector3(0, 288.00000, 0)
+scale = Vector3(1.72100, 1.72100, 1.72100)
+
+[node name="Rubble03" parent="Rim" instance=ExtResource("K13")]
+position = Vector3(-19.00000, 0.00000, 32.00000)
+rotation_degrees = Vector3(0, 25.00000, 0)
+scale = Vector3(1.72100, 1.72100, 1.72100)
+
+[node name="Rubble04" parent="Rim" instance=ExtResource("K13")]
+position = Vector3(3.00000, 0.00000, 33.00000)
+rotation_degrees = Vector3(0, 9.00000, 0)
+scale = Vector3(1.72100, 1.72100, 1.72100)
+
+[node name="Rubble05" parent="Rim" instance=ExtResource("K13")]
+position = Vector3(5.00000, 0.00000, -32.00000)
+rotation_degrees = Vector3(0, 188.00000, 0)
+scale = Vector3(1.72100, 1.72100, 1.72100)
+
+[node name="Wildflowers" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(23.00000, 0.14100, -29.51770)
+rotation_degrees = Vector3(0, 170.00000, 0)
+scale = Vector3(1.65228, 1.65228, 1.65228)
+
+[node name="Bush" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(24.00000, 0.03000, -32.36000)
+rotation_degrees = Vector3(0, 170.00000, 0)
+scale = Vector3(1.21394, 1.21394, 1.21394)
+
+[node name="Wildflowers02" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(24.52000, 0.14100, -29.23878)
+rotation_degrees = Vector3(0, 170.00000, 0)
+scale = Vector3(1.96772, 1.96772, 1.96772)
+
+[node name="Bush02" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(26.44000, 0.03000, -32.36000)
+rotation_degrees = Vector3(0, 170.00000, 0)
+scale = Vector3(1.05085, 1.05085, 1.05085)
+
+[node name="Wildflowers03" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(26.04000, 0.14100, -28.83940)
+rotation_degrees = Vector3(0, 170.00000, 0)
+scale = Vector3(2.01034, 2.01034, 2.01034)
+
+[node name="Bush03" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(28.88000, 0.03000, -32.36000)
+rotation_degrees = Vector3(0, 170.00000, 0)
+scale = Vector3(1.09167, 1.09167, 1.09167)
+
+[node name="Wildflowers04" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(27.56000, 0.14100, -28.83155)
+rotation_degrees = Vector3(0, 170.00000, 0)
+scale = Vector3(1.67091, 1.67091, 1.67091)
+
+[node name="Bush04" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(31.32000, 0.03000, -32.36000)
+rotation_degrees = Vector3(0, 170.00000, 0)
+scale = Vector3(0.93765, 0.93765, 0.93765)
+
+[node name="Wildflowers05" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(29.08000, 0.14100, -28.87499)
+rotation_degrees = Vector3(0, 170.00000, 0)
+scale = Vector3(2.07081, 2.07081, 2.07081)
+
+[node name="Bush05" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(33.76000, 0.03000, -32.36000)
+rotation_degrees = Vector3(0, 170.00000, 0)
+scale = Vector3(1.20362, 1.20362, 1.20362)
+
+[node name="Wildflowers06" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(30.60000, 0.14100, -29.06655)
+rotation_degrees = Vector3(0, 170.00000, 0)
+scale = Vector3(1.52683, 1.52683, 1.52683)
+
+[node name="Bush06" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(36.20000, 0.03000, -32.36000)
+rotation_degrees = Vector3(0, 170.00000, 0)
+scale = Vector3(0.95480, 0.95480, 0.95480)
+
+[node name="Wildflowers07" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(-23.00000, 0.14100, -29.01486)
+rotation_degrees = Vector3(0, 170.00000, 0)
+scale = Vector3(1.50375, 1.50375, 1.50375)
+
+[node name="Bush07" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(-24.00000, 0.03000, -32.36000)
+rotation_degrees = Vector3(0, 170.00000, 0)
+scale = Vector3(0.98132, 0.98132, 0.98132)
+
+[node name="Wildflowers08" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(-24.52000, 0.14100, -29.60287)
+rotation_degrees = Vector3(0, 170.00000, 0)
+scale = Vector3(2.06007, 2.06007, 2.06007)
+
+[node name="Bush08" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(-26.44000, 0.03000, -32.36000)
+rotation_degrees = Vector3(0, 170.00000, 0)
+scale = Vector3(0.94068, 0.94068, 0.94068)
+
+[node name="Wildflowers09" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(-26.04000, 0.14100, -29.74348)
+rotation_degrees = Vector3(0, 170.00000, 0)
+scale = Vector3(1.69557, 1.69557, 1.69557)
+
+[node name="Bush09" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(-28.88000, 0.03000, -32.36000)
+rotation_degrees = Vector3(0, 170.00000, 0)
+scale = Vector3(1.26462, 1.26462, 1.26462)
+
+[node name="Wildflowers10" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(-27.56000, 0.14100, -29.20583)
+rotation_degrees = Vector3(0, 170.00000, 0)
+scale = Vector3(2.02139, 2.02139, 2.02139)
+
+[node name="Bush10" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(-31.32000, 0.03000, -32.36000)
+rotation_degrees = Vector3(0, 170.00000, 0)
+scale = Vector3(1.19578, 1.19578, 1.19578)
+
+[node name="Wildflowers11" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(-29.08000, 0.14100, -28.91432)
+rotation_degrees = Vector3(0, 170.00000, 0)
+scale = Vector3(2.09766, 2.09766, 2.09766)
+
+[node name="Bush11" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(-33.76000, 0.03000, -32.36000)
+rotation_degrees = Vector3(0, 170.00000, 0)
+scale = Vector3(1.13322, 1.13322, 1.13322)
+
+[node name="Wildflowers12" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(-30.60000, 0.14100, -29.78456)
+rotation_degrees = Vector3(0, 170.00000, 0)
+scale = Vector3(1.55715, 1.55715, 1.55715)
+
+[node name="Bush12" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(-36.20000, 0.03000, -32.36000)
+rotation_degrees = Vector3(0, 170.00000, 0)
+scale = Vector3(1.25360, 1.25360, 1.25360)
+
+[node name="MossBank" parent="Rim" instance=ExtResource("K10")]
+position = Vector3(-30.00000, -0.48000, -37.00000)
+rotation_degrees = Vector3(0, 182.15258, 0)
+scale = Vector3(1.23600, 1.23600, 1.23600)
+
+[node name="Boulder" parent="Rim" instance=ExtResource("K01")]
+position = Vector3(-26.01747, 0.04100, -37.72025)
+rotation_degrees = Vector3(0, 201.78555, 0)
+scale = Vector3(1.39514, 1.39514, 1.39514)
+
+[node name="Boulder02" parent="Rim" instance=ExtResource("K01")]
+position = Vector3(-33.76080, 0.04100, -35.44089)
+rotation_degrees = Vector3(0, 162.96612, 0)
+scale = Vector3(1.83966, 1.83966, 1.83966)
+
+[node name="MossBank02" parent="Rim" instance=ExtResource("K10")]
+position = Vector3(-20.00000, -0.48000, -37.00000)
+rotation_degrees = Vector3(0, 174.88328, 0)
+scale = Vector3(1.23600, 1.23600, 1.23600)
+
+[node name="MossBank03" parent="Rim" instance=ExtResource("K10")]
+position = Vector3(-10.00000, -0.48000, -37.00000)
+rotation_degrees = Vector3(0, 172.90783, 0)
+scale = Vector3(1.23600, 1.23600, 1.23600)
+
+[node name="Boulder03" parent="Rim" instance=ExtResource("K01")]
+position = Vector3(-6.77639, 0.04100, -35.75506)
+rotation_degrees = Vector3(0, 169.22218, 0)
+scale = Vector3(1.52302, 1.52302, 1.52302)
+
+[node name="Boulder04" parent="Rim" instance=ExtResource("K01")]
+position = Vector3(-6.63603, 0.04100, -34.45604)
+rotation_degrees = Vector3(0, 192.94192, 0)
+scale = Vector3(1.44350, 1.44350, 1.44350)
+
+[node name="MossBank04" parent="Rim" instance=ExtResource("K10")]
+position = Vector3(0.00000, -0.48000, -37.00000)
+rotation_degrees = Vector3(0, 184.57282, 0)
+scale = Vector3(1.23600, 1.23600, 1.23600)
+
+[node name="Boulder05" parent="Rim" instance=ExtResource("K01")]
+position = Vector3(0.09211, 0.04100, -36.85452)
+rotation_degrees = Vector3(0, 190.54623, 0)
+scale = Vector3(1.56910, 1.56910, 1.56910)
+
+[node name="Boulder06" parent="Rim" instance=ExtResource("K01")]
+position = Vector3(3.73011, 0.04100, -37.98335)
+rotation_degrees = Vector3(0, 196.57774, 0)
+scale = Vector3(1.59424, 1.59424, 1.59424)
+
+[node name="MossBank05" parent="Rim" instance=ExtResource("K10")]
+position = Vector3(10.00000, -0.48000, -37.00000)
+rotation_degrees = Vector3(0, 182.03904, 0)
+scale = Vector3(1.23600, 1.23600, 1.23600)
+
+[node name="Boulder07" parent="Rim" instance=ExtResource("K01")]
+position = Vector3(8.89272, 0.04100, -36.75701)
+rotation_degrees = Vector3(0, 181.53369, 0)
+scale = Vector3(1.50988, 1.50988, 1.50988)
+
+[node name="MossBank06" parent="Rim" instance=ExtResource("K10")]
+position = Vector3(20.00000, -0.48000, -37.00000)
+rotation_degrees = Vector3(0, 198.85244, 0)
+scale = Vector3(1.23600, 1.23600, 1.23600)
+
+[node name="Bush13" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(23.65306, 0.04100, -36.38391)
+rotation_degrees = Vector3(0, 161.29195, 0)
+scale = Vector3(0.96113, 0.96113, 0.96113)
+
+[node name="MossBank07" parent="Rim" instance=ExtResource("K10")]
+position = Vector3(30.00000, -0.48000, -37.00000)
+rotation_degrees = Vector3(0, 191.20271, 0)
+scale = Vector3(1.23600, 1.23600, 1.23600)
+
+[node name="Boulder08" parent="Rim" instance=ExtResource("K01")]
+position = Vector3(32.29252, 0.04100, -35.24404)
+rotation_degrees = Vector3(0, 192.91325, 0)
+scale = Vector3(1.64230, 1.64230, 1.64230)
+
+[node name="Bush14" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(32.54708, 0.04100, -37.45116)
+rotation_degrees = Vector3(0, 160.40597, 0)
+scale = Vector3(1.75289, 1.75289, 1.75289)
+
+[node name="Wildflowers13" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(-28.73363, 0.02000, -30.67993)
+rotation_degrees = Vector3(0, 188.57307, 0)
+scale = Vector3(1.30094, 1.30094, 1.30094)
+
+[node name="Bush15" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(-28.73363, 0.00000, -30.67993)
+rotation_degrees = Vector3(0, 188.57307, 0)
+scale = Vector3(0.79207, 0.79207, 0.79207)
+
+[node name="Grass" parent="Bloom" instance=ExtResource("K06")]
+position = Vector3(-24.78979, 0.02000, -30.35483)
+rotation_degrees = Vector3(0, 174.69060, 0)
+scale = Vector3(1.57377, 1.57377, 1.57377)
+
+[node name="Wildflowers14" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(12.24592, 0.02000, -30.33500)
+rotation_degrees = Vector3(0, 174.02358, 0)
+scale = Vector3(1.53750, 1.53750, 1.53750)
+
+[node name="Bush16" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(12.24592, 0.00000, -30.33500)
+rotation_degrees = Vector3(0, 174.02358, 0)
+scale = Vector3(0.95809, 0.95809, 0.95809)
+
+[node name="Grass02" parent="Bloom" instance=ExtResource("K06")]
+position = Vector3(25.35222, 0.02000, -31.01509)
+rotation_degrees = Vector3(0, 172.58666, 0)
+scale = Vector3(1.00780, 1.00780, 1.00780)
+
+[node name="Bush17" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(25.35222, 0.00000, -31.01509)
+rotation_degrees = Vector3(0, 172.58666, 0)
+scale = Vector3(0.58216, 0.58216, 0.58216)
+
+[node name="Wildflowers15" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(30.25713, 0.02000, -31.13489)
+rotation_degrees = Vector3(0, 180.04782, 0)
+scale = Vector3(1.48077, 1.48077, 1.48077)
+
+[node name="MossBank08" parent="Rim" instance=ExtResource("K10")]
+position = Vector3(37.00000, -0.48000, -30.00000)
+rotation_degrees = Vector3(0, 277.76543, 0)
+scale = Vector3(1.23600, 1.23600, 1.23600)
+
+[node name="Bush18" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(39.60748, 0.04100, -30.19373)
+rotation_degrees = Vector3(0, 272.91732, 0)
+scale = Vector3(1.66338, 1.66338, 1.66338)
+
+[node name="Bush19" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(34.86886, 0.04100, -26.72540)
+rotation_degrees = Vector3(0, 282.33453, 0)
+scale = Vector3(1.54484, 1.54484, 1.54484)
+
+[node name="MossBank09" parent="Rim" instance=ExtResource("K10")]
+position = Vector3(37.00000, -0.48000, -20.00000)
+rotation_degrees = Vector3(0, 248.66391, 0)
+scale = Vector3(1.23600, 1.23600, 1.23600)
+
+[node name="Boulder09" parent="Rim" instance=ExtResource("K01")]
+position = Vector3(34.51080, 0.04100, -17.46695)
+rotation_degrees = Vector3(0, 276.97581, 0)
+scale = Vector3(0.90722, 0.90722, 0.90722)
+
+[node name="Boulder10" parent="Rim" instance=ExtResource("K01")]
+position = Vector3(35.81942, 0.04100, -22.77797)
+rotation_degrees = Vector3(0, 290.36520, 0)
+scale = Vector3(1.88813, 1.88813, 1.88813)
+
+[node name="MossBank10" parent="Rim" instance=ExtResource("K10")]
+position = Vector3(37.00000, -0.48000, -10.00000)
+rotation_degrees = Vector3(0, 270.95747, 0)
+scale = Vector3(1.23600, 1.23600, 1.23600)
+
+[node name="Boulder11" parent="Rim" instance=ExtResource("K01")]
+position = Vector3(36.11901, 0.04100, -9.01109)
+rotation_degrees = Vector3(0, 260.17794, 0)
+scale = Vector3(1.31571, 1.31571, 1.31571)
+
+[node name="Boulder12" parent="Rim" instance=ExtResource("K01")]
+position = Vector3(36.44383, 0.04100, -12.52388)
+rotation_degrees = Vector3(0, 288.44131, 0)
+scale = Vector3(0.97390, 0.97390, 0.97390)
+
+[node name="MossBank11" parent="Rim" instance=ExtResource("K10")]
+position = Vector3(37.00000, -0.48000, 0.00000)
+rotation_degrees = Vector3(0, 252.75387, 0)
+scale = Vector3(1.23600, 1.23600, 1.23600)
+
+[node name="Boulder13" parent="Rim" instance=ExtResource("K01")]
+position = Vector3(36.50334, 0.04100, 3.34103)
+rotation_degrees = Vector3(0, 265.98601, 0)
+scale = Vector3(1.82849, 1.82849, 1.82849)
+
+[node name="Boulder14" parent="Rim" instance=ExtResource("K01")]
+position = Vector3(36.53382, 0.04100, -1.43508)
+rotation_degrees = Vector3(0, 250.52133, 0)
+scale = Vector3(1.28192, 1.28192, 1.28192)
+
+[node name="MossBank12" parent="Rim" instance=ExtResource("K10")]
+position = Vector3(37.00000, -0.48000, 10.00000)
+rotation_degrees = Vector3(0, 271.95133, 0)
+scale = Vector3(1.23600, 1.23600, 1.23600)
+
+[node name="Bush20" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(36.00273, 0.04100, 6.05512)
+rotation_degrees = Vector3(0, 270.04432, 0)
+scale = Vector3(1.52641, 1.52641, 1.52641)
+
+[node name="Bush21" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(35.62235, 0.04100, 9.54795)
+rotation_degrees = Vector3(0, 252.68577, 0)
+scale = Vector3(1.40929, 1.40929, 1.40929)
+
+[node name="MossBank13" parent="Rim" instance=ExtResource("K10")]
+position = Vector3(37.00000, -0.48000, 20.00000)
+rotation_degrees = Vector3(0, 273.93056, 0)
+scale = Vector3(1.23600, 1.23600, 1.23600)
+
+[node name="Boulder15" parent="Rim" instance=ExtResource("K01")]
+position = Vector3(36.70408, 0.04100, 20.20867)
+rotation_degrees = Vector3(0, 289.57590, 0)
+scale = Vector3(1.34624, 1.34624, 1.34624)
+
+[node name="Bush22" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(39.33141, 0.04100, 18.36455)
+rotation_degrees = Vector3(0, 287.40972, 0)
+scale = Vector3(1.63694, 1.63694, 1.63694)
+
+[node name="MossBank14" parent="Rim" instance=ExtResource("K10")]
+position = Vector3(37.00000, -0.48000, 30.00000)
+rotation_degrees = Vector3(0, 291.17380, 0)
+scale = Vector3(1.23600, 1.23600, 1.23600)
+
+[node name="Boulder16" parent="Rim" instance=ExtResource("K01")]
+position = Vector3(39.78886, 0.04100, 30.36771)
+rotation_degrees = Vector3(0, 287.57755, 0)
+scale = Vector3(1.66175, 1.66175, 1.66175)
+
+[node name="Boulder17" parent="Rim" instance=ExtResource("K01")]
+position = Vector3(34.28195, 0.04100, 27.51109)
+rotation_degrees = Vector3(0, 290.24660, 0)
+scale = Vector3(1.10096, 1.10096, 1.10096)
+
+[node name="Grass03" parent="Bloom" instance=ExtResource("K06")]
+position = Vector3(30.55530, 0.02000, -28.37023)
+rotation_degrees = Vector3(0, 267.07740, 0)
+scale = Vector3(1.30467, 1.30467, 1.30467)
+
+[node name="Bush23" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(30.55530, 0.00000, -28.37023)
+rotation_degrees = Vector3(0, 267.07740, 0)
+scale = Vector3(0.55341, 0.55341, 0.55341)
+
+[node name="Wildflowers16" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(30.53569, 0.02000, -24.06853)
+rotation_degrees = Vector3(0, 271.15483, 0)
+scale = Vector3(1.48751, 1.48751, 1.48751)
+
+[node name="Wildflowers17" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(31.19315, 0.02000, -19.31019)
+rotation_degrees = Vector3(0, 258.27647, 0)
+scale = Vector3(1.12840, 1.12840, 1.12840)
+
+[node name="Wildflowers18" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(30.93123, 0.02000, -15.82538)
+rotation_degrees = Vector3(0, 286.41181, 0)
+scale = Vector3(1.51350, 1.51350, 1.51350)
+
+[node name="Bush24" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(30.93123, 0.00000, -15.82538)
+rotation_degrees = Vector3(0, 286.41181, 0)
+scale = Vector3(0.85731, 0.85731, 0.85731)
+
+[node name="Wildflowers19" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(30.67175, 0.02000, -10.51183)
+rotation_degrees = Vector3(0, 273.25052, 0)
+scale = Vector3(1.58473, 1.58473, 1.58473)
+
+[node name="Wildflowers20" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(30.14122, 0.02000, -7.38249)
+rotation_degrees = Vector3(0, 266.21795, 0)
+scale = Vector3(1.54440, 1.54440, 1.54440)
+
+[node name="Grass04" parent="Bloom" instance=ExtResource("K06")]
+position = Vector3(31.14806, 0.02000, -1.64989)
+rotation_degrees = Vector3(0, 268.59574, 0)
+scale = Vector3(1.15033, 1.15033, 1.15033)
+
+[node name="Bush25" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(31.14806, 0.00000, -1.64989)
+rotation_degrees = Vector3(0, 268.59574, 0)
+scale = Vector3(0.66978, 0.66978, 0.66978)
+
+[node name="Wildflowers21" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(30.90955, 0.02000, 1.87652)
+rotation_degrees = Vector3(0, 267.02930, 0)
+scale = Vector3(1.20587, 1.20587, 1.20587)
+
+[node name="Wildflowers22" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(31.01582, 0.02000, 7.18138)
+rotation_degrees = Vector3(0, 271.40025, 0)
+scale = Vector3(1.21372, 1.21372, 1.21372)
+
+[node name="Wildflowers23" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(30.71788, 0.02000, 12.44455)
+rotation_degrees = Vector3(0, 275.54807, 0)
+scale = Vector3(1.61682, 1.61682, 1.61682)
+
+[node name="Bush26" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(30.71788, 0.00000, 12.44455)
+rotation_degrees = Vector3(0, 275.54807, 0)
+scale = Vector3(0.55977, 0.55977, 0.55977)
+
+[node name="Wildflowers24" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(30.97974, 0.02000, 15.40018)
+rotation_degrees = Vector3(0, 279.12169, 0)
+scale = Vector3(1.49849, 1.49849, 1.49849)
+
+[node name="Grass05" parent="Bloom" instance=ExtResource("K06")]
+position = Vector3(30.67935, 0.02000, 20.52466)
+rotation_degrees = Vector3(0, 277.32218, 0)
+scale = Vector3(1.01408, 1.01408, 1.01408)
+
+[node name="Wildflowers25" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(30.56326, 0.02000, 24.31944)
+rotation_degrees = Vector3(0, 278.03723, 0)
+scale = Vector3(0.95926, 0.95926, 0.95926)
+
+[node name="Bush27" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(30.56326, 0.00000, 24.31944)
+rotation_degrees = Vector3(0, 278.03723, 0)
+scale = Vector3(0.59081, 0.59081, 0.59081)
+
+[node name="Wildflowers26" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(30.67798, 0.02000, 30.03268)
+rotation_degrees = Vector3(0, 252.73796, 0)
+scale = Vector3(1.14487, 1.14487, 1.14487)
+
+[node name="MossBank15" parent="Rim" instance=ExtResource("K10")]
+position = Vector3(30.00000, -0.48000, 37.00000)
+rotation_degrees = Vector3(0, 20.75286, 0)
+scale = Vector3(1.23600, 1.23600, 1.23600)
+
+[node name="Boulder18" parent="Rim" instance=ExtResource("K01")]
+position = Vector3(29.10897, 0.04100, 34.79887)
+rotation_degrees = Vector3(0, 10.30832, 0)
+scale = Vector3(1.74113, 1.74113, 1.74113)
+
+[node name="Bush28" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(29.32569, 0.04100, 36.74148)
+rotation_degrees = Vector3(0, -3.64726, 0)
+scale = Vector3(1.76241, 1.76241, 1.76241)
+
+[node name="MossBank16" parent="Rim" instance=ExtResource("K10")]
+position = Vector3(20.00000, -0.48000, 37.00000)
+rotation_degrees = Vector3(0, -4.49517, 0)
+scale = Vector3(1.23600, 1.23600, 1.23600)
+
+[node name="Boulder19" parent="Rim" instance=ExtResource("K01")]
+position = Vector3(19.99940, 0.04100, 39.57729)
+rotation_degrees = Vector3(0, -9.52803, 0)
+scale = Vector3(1.37555, 1.37555, 1.37555)
+
+[node name="Bush29" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(18.03290, 0.04100, 39.57060)
+rotation_degrees = Vector3(0, 21.01807, 0)
+scale = Vector3(1.23575, 1.23575, 1.23575)
+
+[node name="MossBank17" parent="Rim" instance=ExtResource("K10")]
+position = Vector3(10.00000, -0.48000, 37.00000)
+rotation_degrees = Vector3(0, -21.12022, 0)
+scale = Vector3(1.23600, 1.23600, 1.23600)
+
+[node name="Boulder20" parent="Rim" instance=ExtResource("K01")]
+position = Vector3(9.40425, 0.04100, 34.12165)
+rotation_degrees = Vector3(0, -6.42274, 0)
+scale = Vector3(1.22095, 1.22095, 1.22095)
+
+[node name="Bush30" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(9.79626, 0.04100, 39.90371)
+rotation_degrees = Vector3(0, 18.03563, 0)
+scale = Vector3(1.41799, 1.41799, 1.41799)
+
+[node name="MossBank18" parent="Rim" instance=ExtResource("K10")]
+position = Vector3(0.00000, -0.48000, 37.00000)
+rotation_degrees = Vector3(0, -8.72441, 0)
+scale = Vector3(1.23600, 1.23600, 1.23600)
+
+[node name="Boulder21" parent="Rim" instance=ExtResource("K01")]
+position = Vector3(1.04638, 0.04100, 39.70247)
+rotation_degrees = Vector3(0, 18.96848, 0)
+scale = Vector3(0.96812, 0.96812, 0.96812)
+
+[node name="Bush31" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(3.65153, 0.04100, 37.62937)
+rotation_degrees = Vector3(0, 1.61698, 0)
+scale = Vector3(1.17605, 1.17605, 1.17605)
+
+[node name="MossBank19" parent="Rim" instance=ExtResource("K10")]
+position = Vector3(-10.00000, -0.48000, 37.00000)
+rotation_degrees = Vector3(0, -7.22175, 0)
+scale = Vector3(1.23600, 1.23600, 1.23600)
+
+[node name="Bush32" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(-10.15280, 0.04100, 39.96297)
+rotation_degrees = Vector3(0, -8.85055, 0)
+scale = Vector3(1.47876, 1.47876, 1.47876)
+
+[node name="Bush33" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(-8.71918, 0.04100, 38.32869)
+rotation_degrees = Vector3(0, 8.73169, 0)
+scale = Vector3(1.72287, 1.72287, 1.72287)
+
+[node name="MossBank20" parent="Rim" instance=ExtResource("K10")]
+position = Vector3(-20.00000, -0.48000, 37.00000)
+rotation_degrees = Vector3(0, 5.09114, 0)
+scale = Vector3(1.23600, 1.23600, 1.23600)
+
+[node name="Boulder22" parent="Rim" instance=ExtResource("K01")]
+position = Vector3(-17.95100, 0.04100, 36.06441)
+rotation_degrees = Vector3(0, -0.48054, 0)
+scale = Vector3(1.74981, 1.74981, 1.74981)
+
+[node name="Bush34" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(-23.18423, 0.04100, 34.61210)
+rotation_degrees = Vector3(0, 8.68672, 0)
+scale = Vector3(1.62841, 1.62841, 1.62841)
+
+[node name="MossBank21" parent="Rim" instance=ExtResource("K10")]
+position = Vector3(-30.00000, -0.48000, 37.00000)
+rotation_degrees = Vector3(0, -21.05687, 0)
+scale = Vector3(1.23600, 1.23600, 1.23600)
+
+[node name="Boulder23" parent="Rim" instance=ExtResource("K01")]
+position = Vector3(-28.48826, 0.04100, 37.10964)
+rotation_degrees = Vector3(0, 16.21147, 0)
+scale = Vector3(1.24150, 1.24150, 1.24150)
+
+[node name="Bush35" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(-29.71097, 0.04100, 34.47104)
+rotation_degrees = Vector3(0, -4.39303, 0)
+scale = Vector3(1.25265, 1.25265, 1.25265)
+
+[node name="Grass06" parent="Bloom" instance=ExtResource("K06")]
+position = Vector3(28.98598, 0.02000, 30.32092)
+rotation_degrees = Vector3(0, 2.35417, 0)
+scale = Vector3(1.12351, 1.12351, 1.12351)
+
+[node name="Bush36" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(28.98598, 0.00000, 30.32092)
+rotation_degrees = Vector3(0, 2.35417, 0)
+scale = Vector3(0.88917, 0.88917, 0.88917)
+
+[node name="Wildflowers27" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(23.86156, 0.02000, 30.15410)
+rotation_degrees = Vector3(0, 4.77752, 0)
+scale = Vector3(1.65513, 1.65513, 1.65513)
+
+[node name="Wildflowers28" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(19.50495, 0.02000, 30.48394)
+rotation_degrees = Vector3(0, 16.08984, 0)
+scale = Vector3(1.32575, 1.32575, 1.32575)
+
+[node name="Wildflowers29" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(16.45972, 0.02000, 30.73631)
+rotation_degrees = Vector3(0, -12.40883, 0)
+scale = Vector3(1.61317, 1.61317, 1.61317)
+
+[node name="Bush37" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(16.45972, 0.00000, 30.73631)
+rotation_degrees = Vector3(0, -12.40883, 0)
+scale = Vector3(0.71554, 0.71554, 0.71554)
+
+[node name="Grass07" parent="Bloom" instance=ExtResource("K06")]
+position = Vector3(11.31412, 0.02000, 30.83205)
+rotation_degrees = Vector3(0, 13.96695, 0)
+scale = Vector3(1.03625, 1.03625, 1.03625)
+
+[node name="Wildflowers30" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(5.89692, 0.02000, 31.07650)
+rotation_degrees = Vector3(0, 9.18145, 0)
+scale = Vector3(1.13585, 1.13585, 1.13585)
+
+[node name="Wildflowers31" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(1.76812, 0.02000, 30.82779)
+rotation_degrees = Vector3(0, -16.35084, 0)
+scale = Vector3(1.35326, 1.35326, 1.35326)
+
+[node name="Bush38" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(1.76812, 0.00000, 30.82779)
+rotation_degrees = Vector3(0, -16.35084, 0)
+scale = Vector3(0.76877, 0.76877, 0.76877)
+
+[node name="Wildflowers32" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(-2.92421, 0.02000, 30.23363)
+rotation_degrees = Vector3(0, -9.30163, 0)
+scale = Vector3(1.36880, 1.36880, 1.36880)
+
+[node name="Wildflowers33" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(-7.08083, 0.02000, 30.33285)
+rotation_degrees = Vector3(0, -11.16186, 0)
+scale = Vector3(1.42320, 1.42320, 1.42320)
+
+[node name="Grass08" parent="Bloom" instance=ExtResource("K06")]
+position = Vector3(-11.46709, 0.02000, 30.99613)
+rotation_degrees = Vector3(0, 13.75383, 0)
+scale = Vector3(1.08467, 1.08467, 1.08467)
+
+[node name="Bush39" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(-11.46709, 0.00000, 30.99613)
+rotation_degrees = Vector3(0, 13.75383, 0)
+scale = Vector3(0.85061, 0.85061, 0.85061)
+
+[node name="Wildflowers34" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(-16.70346, 0.02000, 30.24550)
+rotation_degrees = Vector3(0, -2.87190, 0)
+scale = Vector3(1.60408, 1.60408, 1.60408)
+
+[node name="Grass09" parent="Bloom" instance=ExtResource("K06")]
+position = Vector3(-21.04434, 0.02000, 31.03943)
+rotation_degrees = Vector3(0, -4.72830, 0)
+scale = Vector3(1.15508, 1.15508, 1.15508)
+
+[node name="Grass10" parent="Bloom" instance=ExtResource("K06")]
+position = Vector3(-24.99543, 0.02000, 31.01515)
+rotation_degrees = Vector3(0, -12.17906, 0)
+scale = Vector3(1.08153, 1.08153, 1.08153)
+
+[node name="Bush40" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(-24.99543, 0.00000, 31.01515)
+rotation_degrees = Vector3(0, -12.17906, 0)
+scale = Vector3(0.53841, 0.53841, 0.53841)
+
+[node name="Wildflowers35" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(-28.74190, 0.02000, 31.21734)
+rotation_degrees = Vector3(0, 16.43748, 0)
+scale = Vector3(1.51724, 1.51724, 1.51724)
+
+[node name="MossBank22" parent="Rim" instance=ExtResource("K10")]
+position = Vector3(-37.00000, -0.48000, 30.00000)
+rotation_degrees = Vector3(0, 100.85332, 0)
+scale = Vector3(1.23600, 1.23600, 1.23600)
+
+[node name="Bush41" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(-36.61915, 0.04100, 28.89802)
+rotation_degrees = Vector3(0, 86.96843, 0)
+scale = Vector3(1.30965, 1.30965, 1.30965)
+
+[node name="Boulder24" parent="Rim" instance=ExtResource("K01")]
+position = Vector3(-39.81028, 0.04100, 32.82080)
+rotation_degrees = Vector3(0, 97.13698, 0)
+scale = Vector3(1.04819, 1.04819, 1.04819)
+
+[node name="MossBank23" parent="Rim" instance=ExtResource("K10")]
+position = Vector3(-37.00000, -0.48000, 20.00000)
+rotation_degrees = Vector3(0, 105.70880, 0)
+scale = Vector3(1.23600, 1.23600, 1.23600)
+
+[node name="Boulder25" parent="Rim" instance=ExtResource("K01")]
+position = Vector3(-39.81929, 0.04100, 19.49773)
+rotation_degrees = Vector3(0, 87.51489, 0)
+scale = Vector3(1.07660, 1.07660, 1.07660)
+
+[node name="Bush42" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(-35.17380, 0.04100, 22.13838)
+rotation_degrees = Vector3(0, 78.77371, 0)
+scale = Vector3(1.89999, 1.89999, 1.89999)
+
+[node name="MossBank24" parent="Rim" instance=ExtResource("K10")]
+position = Vector3(-37.00000, -0.48000, 10.00000)
+rotation_degrees = Vector3(0, 76.84060, 0)
+scale = Vector3(1.23600, 1.23600, 1.23600)
+
+[node name="Boulder26" parent="Rim" instance=ExtResource("K01")]
+position = Vector3(-37.98539, 0.04100, 7.47576)
+rotation_degrees = Vector3(0, 74.07838, 0)
+scale = Vector3(0.92883, 0.92883, 0.92883)
+
+[node name="Bush43" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(-39.66662, 0.04100, 6.71423)
+rotation_degrees = Vector3(0, 91.43358, 0)
+scale = Vector3(1.44502, 1.44502, 1.44502)
+
+[node name="MossBank25" parent="Rim" instance=ExtResource("K10")]
+position = Vector3(-37.00000, -0.48000, 0.00000)
+rotation_degrees = Vector3(0, 73.54935, 0)
+scale = Vector3(1.23600, 1.23600, 1.23600)
+
+[node name="Boulder27" parent="Rim" instance=ExtResource("K01")]
+position = Vector3(-37.98001, 0.04100, 1.93173)
+rotation_degrees = Vector3(0, 106.59178, 0)
+scale = Vector3(1.16448, 1.16448, 1.16448)
+
+[node name="Bush44" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(-36.27048, 0.04100, -2.86712)
+rotation_degrees = Vector3(0, 87.51043, 0)
+scale = Vector3(1.55912, 1.55912, 1.55912)
+
+[node name="MossBank26" parent="Rim" instance=ExtResource("K10")]
+position = Vector3(-37.00000, -0.48000, -10.00000)
+rotation_degrees = Vector3(0, 74.07842, 0)
+scale = Vector3(1.23600, 1.23600, 1.23600)
+
+[node name="Boulder28" parent="Rim" instance=ExtResource("K01")]
+position = Vector3(-35.22379, 0.04100, -6.12065)
+rotation_degrees = Vector3(0, 70.77335, 0)
+scale = Vector3(1.25741, 1.25741, 1.25741)
+
+[node name="Boulder29" parent="Rim" instance=ExtResource("K01")]
+position = Vector3(-37.52312, 0.04100, -7.96359)
+rotation_degrees = Vector3(0, 107.60834, 0)
+scale = Vector3(1.41442, 1.41442, 1.41442)
+
+[node name="MossBank27" parent="Rim" instance=ExtResource("K10")]
+position = Vector3(-37.00000, -0.48000, -20.00000)
+rotation_degrees = Vector3(0, 90.12623, 0)
+scale = Vector3(1.23600, 1.23600, 1.23600)
+
+[node name="Boulder30" parent="Rim" instance=ExtResource("K01")]
+position = Vector3(-38.00363, 0.04100, -22.04965)
+rotation_degrees = Vector3(0, 109.55558, 0)
+scale = Vector3(1.67134, 1.67134, 1.67134)
+
+[node name="Bush45" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(-39.08617, 0.04100, -19.62214)
+rotation_degrees = Vector3(0, 80.95457, 0)
+scale = Vector3(1.02576, 1.02576, 1.02576)
+
+[node name="MossBank28" parent="Rim" instance=ExtResource("K10")]
+position = Vector3(-37.00000, -0.48000, -30.00000)
+rotation_degrees = Vector3(0, 90.91019, 0)
+scale = Vector3(1.23600, 1.23600, 1.23600)
+
+[node name="Boulder31" parent="Rim" instance=ExtResource("K01")]
+position = Vector3(-37.90976, 0.04100, -28.29400)
+rotation_degrees = Vector3(0, 72.74337, 0)
+scale = Vector3(1.38361, 1.38361, 1.38361)
+
+[node name="Boulder32" parent="Rim" instance=ExtResource("K01")]
+position = Vector3(-38.07588, 0.04100, -27.04976)
+rotation_degrees = Vector3(0, 96.92746, 0)
+scale = Vector3(1.29269, 1.29269, 1.29269)
+
+[node name="Wildflowers36" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(-30.14463, 0.02000, 29.58205)
+rotation_degrees = Vector3(0, 76.45949, 0)
+scale = Vector3(1.27195, 1.27195, 1.27195)
+
+[node name="Bush46" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(-30.14463, 0.00000, 29.58205)
+rotation_degrees = Vector3(0, 76.45949, 0)
+scale = Vector3(0.88474, 0.88474, 0.88474)
+
+[node name="Wildflowers37" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(-30.50760, 0.02000, 24.69553)
+rotation_degrees = Vector3(0, 73.58760, 0)
+scale = Vector3(1.04347, 1.04347, 1.04347)
+
+[node name="Wildflowers38" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(-31.08094, 0.02000, 19.49067)
+rotation_degrees = Vector3(0, 81.40665, 0)
+scale = Vector3(1.29170, 1.29170, 1.29170)
+
+[node name="Wildflowers39" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(-30.50542, 0.02000, 15.31950)
+rotation_degrees = Vector3(0, 101.66833, 0)
+scale = Vector3(1.38662, 1.38662, 1.38662)
+
+[node name="Bush47" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(-30.50542, 0.00000, 15.31950)
+rotation_degrees = Vector3(0, 101.66833, 0)
+scale = Vector3(0.85815, 0.85815, 0.85815)
+
+[node name="Wildflowers40" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(-31.20873, 0.02000, 10.92425)
+rotation_degrees = Vector3(0, 102.24227, 0)
+scale = Vector3(1.23160, 1.23160, 1.23160)
+
+[node name="Wildflowers41" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(-30.74533, 0.02000, 5.86144)
+rotation_degrees = Vector3(0, 105.44235, 0)
+scale = Vector3(0.97151, 0.97151, 0.97151)
+
+[node name="Wildflowers42" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(-30.48387, 0.02000, 2.13347)
+rotation_degrees = Vector3(0, 75.27944, 0)
+scale = Vector3(1.60898, 1.60898, 1.60898)
+
+[node name="Bush48" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(-30.48387, 0.00000, 2.13347)
+rotation_degrees = Vector3(0, 75.27944, 0)
+scale = Vector3(0.94058, 0.94058, 0.94058)
+
+[node name="Wildflowers43" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(-30.37239, 0.02000, -2.47250)
+rotation_degrees = Vector3(0, 92.39827, 0)
+scale = Vector3(1.34589, 1.34589, 1.34589)
+
+[node name="Wildflowers44" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(-31.21047, 0.02000, -6.80595)
+rotation_degrees = Vector3(0, 78.80908, 0)
+scale = Vector3(1.48491, 1.48491, 1.48491)
+
+[node name="Grass11" parent="Bloom" instance=ExtResource("K06")]
+position = Vector3(-30.57098, 0.02000, -12.34041)
+rotation_degrees = Vector3(0, 76.31053, 0)
+scale = Vector3(1.20724, 1.20724, 1.20724)
+
+[node name="Bush49" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(-30.57098, 0.00000, -12.34041)
+rotation_degrees = Vector3(0, 76.31053, 0)
+scale = Vector3(0.97506, 0.97506, 0.97506)
+
+[node name="Wildflowers45" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(-30.46704, 0.02000, -16.73837)
+rotation_degrees = Vector3(0, 79.30786, 0)
+scale = Vector3(1.17066, 1.17066, 1.17066)
+
+[node name="Grass12" parent="Bloom" instance=ExtResource("K06")]
+position = Vector3(-30.80465, 0.02000, -19.97312)
+rotation_degrees = Vector3(0, 99.42856, 0)
+scale = Vector3(1.22519, 1.22519, 1.22519)
+
+[node name="Wildflowers46" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(-30.30735, 0.02000, -24.15270)
+rotation_degrees = Vector3(0, 79.70994, 0)
+scale = Vector3(1.36515, 1.36515, 1.36515)
+
+[node name="Bush50" parent="Rim" instance=ExtResource("K02")]
+position = Vector3(-30.30735, 0.00000, -24.15270)
+rotation_degrees = Vector3(0, 79.70994, 0)
+scale = Vector3(0.80724, 0.80724, 0.80724)
+
+[node name="Wildflowers47" parent="Bloom" instance=ExtResource("K17")]
+position = Vector3(-30.47600, 0.02000, -29.78060)
+rotation_degrees = Vector3(0, 106.54549, 0)
+scale = Vector3(1.62636, 1.62636, 1.62636)
+
+[node name="Crag" parent="Horizon" instance=ExtResource("K05")]
+position = Vector3(-48.02800, -3.55600, -60.00000)
+rotation_degrees = Vector3(0, 193.49911, 0)
+scale = Vector3(1.21064, 1.21064, 1.21064)
+
+[node name="GroveTree" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(-43.22520, -0.62100, -54.00000)
+rotation_degrees = Vector3(0, 134.78658, 0)
+scale = Vector3(1.60773, 1.60773, 1.60773)
+
+[node name="GroveTree02" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(-45.02800, 0.00000, -59.00000)
+rotation_degrees = Vector3(0, 148.77442, 0)
+scale = Vector3(2.13073, 2.13073, 2.13073)
+
+[node name="Crag02" parent="Horizon" instance=ExtResource("K05")]
+position = Vector3(-34.62054, -3.55600, -60.00000)
+rotation_degrees = Vector3(0, 182.43062, 0)
+scale = Vector3(1.62119, 1.62119, 1.62119)
+
+[node name="GroveTree03" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(-31.15848, -0.62100, -54.00000)
+rotation_degrees = Vector3(0, 162.28089, 0)
+scale = Vector3(2.15293, 2.15293, 2.15293)
+
+[node name="GroveTree04" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(-31.62054, 0.00000, -59.00000)
+rotation_degrees = Vector3(0, 213.30174, 0)
+scale = Vector3(2.85329, 2.85329, 2.85329)
+
+[node name="Crag03" parent="Horizon" instance=ExtResource("K05")]
+position = Vector3(-18.83068, -3.55600, -60.00000)
+rotation_degrees = Vector3(0, 166.93407, 0)
+scale = Vector3(1.00380, 1.00380, 1.00380)
+
+[node name="GroveTree05" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(-16.94761, -0.62100, -54.00000)
+rotation_degrees = Vector3(0, 210.72038, 0)
+scale = Vector3(1.33305, 1.33305, 1.33305)
+
+[node name="GroveTree06" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(-15.83068, 0.00000, -59.00000)
+rotation_degrees = Vector3(0, 147.27594, 0)
+scale = Vector3(1.76670, 1.76670, 1.76670)
+
+[node name="Crag04" parent="Horizon" instance=ExtResource("K05")]
+position = Vector3(-9.50622, -3.55600, -60.00000)
+rotation_degrees = Vector3(0, 173.20640, 0)
+scale = Vector3(1.80118, 1.80118, 1.80118)
+
+[node name="GroveTree07" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(-8.55560, -0.62100, -54.00000)
+rotation_degrees = Vector3(0, 221.11361, 0)
+scale = Vector3(2.39197, 2.39197, 2.39197)
+
+[node name="GroveTree08" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(-6.50622, 0.00000, -59.00000)
+rotation_degrees = Vector3(0, 99.93157, 0)
+scale = Vector3(3.17009, 3.17009, 3.17009)
+
+[node name="Crag05" parent="Horizon" instance=ExtResource("K05")]
+position = Vector3(5.65203, -3.55600, -60.00000)
+rotation_degrees = Vector3(0, 186.24361, 0)
+scale = Vector3(0.63824, 0.63824, 0.63824)
+
+[node name="GroveTree09" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(5.08683, -0.62100, -54.00000)
+rotation_degrees = Vector3(0, 174.49581, 0)
+scale = Vector3(0.84758, 0.84758, 0.84758)
+
+[node name="GroveTree10" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(8.65203, 0.00000, -59.00000)
+rotation_degrees = Vector3(0, 235.53885, 0)
+scale = Vector3(1.12329, 1.12329, 1.12329)
+
+[node name="Crag06" parent="Horizon" instance=ExtResource("K05")]
+position = Vector3(19.63295, -3.55600, -60.00000)
+rotation_degrees = Vector3(0, 166.45586, 0)
+scale = Vector3(0.56832, 0.56832, 0.56832)
+
+[node name="GroveTree11" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(17.66966, -0.62100, -54.00000)
+rotation_degrees = Vector3(0, 225.92771, 0)
+scale = Vector3(0.75473, 0.75473, 0.75473)
+
+[node name="GroveTree12" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(22.63295, 0.00000, -59.00000)
+rotation_degrees = Vector3(0, 145.63114, 0)
+scale = Vector3(1.00024, 1.00024, 1.00024)
+
+[node name="Crag07" parent="Horizon" instance=ExtResource("K05")]
+position = Vector3(34.76801, -3.55600, -60.00000)
+rotation_degrees = Vector3(0, 194.67022, 0)
+scale = Vector3(1.61676, 1.61676, 1.61676)
+
+[node name="GroveTree13" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(31.29121, -0.62100, -54.00000)
+rotation_degrees = Vector3(0, 93.26805, 0)
+scale = Vector3(2.14706, 2.14706, 2.14706)
+
+[node name="GroveTree14" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(37.76801, 0.00000, -59.00000)
+rotation_degrees = Vector3(0, 109.94402, 0)
+scale = Vector3(2.84550, 2.84550, 2.84550)
+
+[node name="Crag08" parent="Horizon" instance=ExtResource("K05")]
+position = Vector3(48.60834, -3.55600, -60.00000)
+rotation_degrees = Vector3(0, 188.61178, 0)
+scale = Vector3(1.12285, 1.12285, 1.12285)
+
+[node name="GroveTree15" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(43.74750, -0.62100, -54.00000)
+rotation_degrees = Vector3(0, 192.91385, 0)
+scale = Vector3(1.49115, 1.49115, 1.49115)
+
+[node name="GroveTree16" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(51.60834, 0.00000, -59.00000)
+rotation_degrees = Vector3(0, 260.99020, 0)
+scale = Vector3(1.97622, 1.97622, 1.97622)
+
+[node name="Crag09" parent="Horizon" instance=ExtResource("K05")]
+position = Vector3(59.00000, -3.55600, -45.93471)
+rotation_degrees = Vector3(0, 253.16321, 0)
+scale = Vector3(1.58647, 1.58647, 1.58647)
+
+[node name="GroveTree17" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(53.10000, -0.62100, -41.34124)
+rotation_degrees = Vector3(0, 331.52087, 0)
+scale = Vector3(2.10683, 2.10683, 2.10683)
+
+[node name="GroveTree18" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(62.00000, 0.00000, -44.93471)
+rotation_degrees = Vector3(0, 308.15002, 0)
+scale = Vector3(2.79218, 2.79218, 2.79218)
+
+[node name="Crag10" parent="Horizon" instance=ExtResource("K05")]
+position = Vector3(59.00000, -3.55600, -33.46672)
+rotation_degrees = Vector3(0, 272.50928, 0)
+scale = Vector3(1.38516, 1.38516, 1.38516)
+
+[node name="GroveTree19" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(53.10000, -0.62100, -30.12005)
+rotation_degrees = Vector3(0, 334.38628, 0)
+scale = Vector3(1.83949, 1.83949, 1.83949)
+
+[node name="GroveTree20" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(62.00000, 0.00000, -32.46672)
+rotation_degrees = Vector3(0, 275.18257, 0)
+scale = Vector3(2.43788, 2.43788, 2.43788)
+
+[node name="Crag11" parent="Horizon" instance=ExtResource("K05")]
+position = Vector3(59.00000, -3.55600, -21.51043)
+rotation_degrees = Vector3(0, 259.74960, 0)
+scale = Vector3(1.12802, 1.12802, 1.12802)
+
+[node name="GroveTree21" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(53.10000, -0.62100, -19.35938)
+rotation_degrees = Vector3(0, 283.53491, 0)
+scale = Vector3(1.49801, 1.49801, 1.49801)
+
+[node name="GroveTree22" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(62.00000, 0.00000, -20.51043)
+rotation_degrees = Vector3(0, 291.19003, 0)
+scale = Vector3(1.98531, 1.98531, 1.98531)
+
+[node name="Crag12" parent="Horizon" instance=ExtResource("K05")]
+position = Vector3(59.00000, -3.55600, -6.71032)
+rotation_degrees = Vector3(0, 259.53801, 0)
+scale = Vector3(1.32934, 1.32934, 1.32934)
+
+[node name="GroveTree23" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(53.10000, -0.62100, -6.03928)
+rotation_degrees = Vector3(0, 336.43112, 0)
+scale = Vector3(1.76536, 1.76536, 1.76536)
+
+[node name="GroveTree24" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(62.00000, 0.00000, -5.71032)
+rotation_degrees = Vector3(0, 222.45445, 0)
+scale = Vector3(2.33963, 2.33963, 2.33963)
+
+[node name="Crag13" parent="Horizon" instance=ExtResource("K05")]
+position = Vector3(59.00000, -3.55600, 8.14542)
+rotation_degrees = Vector3(0, 259.67876, 0)
+scale = Vector3(1.48529, 1.48529, 1.48529)
+
+[node name="GroveTree25" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(53.10000, -0.62100, 7.33088)
+rotation_degrees = Vector3(0, 344.96343, 0)
+scale = Vector3(1.97247, 1.97247, 1.97247)
+
+[node name="GroveTree26" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(62.00000, 0.00000, 9.14542)
+rotation_degrees = Vector3(0, 345.17482, 0)
+scale = Vector3(2.61412, 2.61412, 2.61412)
+
+[node name="Crag14" parent="Horizon" instance=ExtResource("K05")]
+position = Vector3(59.00000, -3.55600, 17.43607)
+rotation_degrees = Vector3(0, 289.01627, 0)
+scale = Vector3(1.25488, 1.25488, 1.25488)
+
+[node name="GroveTree27" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(53.10000, -0.62100, 15.69246)
+rotation_degrees = Vector3(0, 190.20599, 0)
+scale = Vector3(1.66648, 1.66648, 1.66648)
+
+[node name="GroveTree28" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(62.00000, 0.00000, 18.43607)
+rotation_degrees = Vector3(0, 218.42169, 0)
+scale = Vector3(2.20858, 2.20858, 2.20858)
+
+[node name="Crag15" parent="Horizon" instance=ExtResource("K05")]
+position = Vector3(59.00000, -3.55600, 31.59154)
+rotation_degrees = Vector3(0, 279.32852, 0)
+scale = Vector3(1.79334, 1.79334, 1.79334)
+
+[node name="GroveTree29" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(53.10000, -0.62100, 28.43239)
+rotation_degrees = Vector3(0, 294.43755, 0)
+scale = Vector3(2.38156, 2.38156, 2.38156)
+
+[node name="GroveTree30" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(62.00000, 0.00000, 32.59154)
+rotation_degrees = Vector3(0, 320.57052, 0)
+scale = Vector3(3.15628, 3.15628, 3.15628)
+
+[node name="Crag16" parent="Horizon" instance=ExtResource("K05")]
+position = Vector3(59.00000, -3.55600, 43.91288)
+rotation_degrees = Vector3(0, 284.00723, 0)
+scale = Vector3(1.74738, 1.74738, 1.74738)
+
+[node name="GroveTree31" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(53.10000, -0.62100, 39.52159)
+rotation_degrees = Vector3(0, 198.36146, 0)
+scale = Vector3(2.32052, 2.32052, 2.32052)
+
+[node name="GroveTree32" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(62.00000, 0.00000, 44.91288)
+rotation_degrees = Vector3(0, 224.03754, 0)
+scale = Vector3(3.07539, 3.07539, 3.07539)
+
+[node name="Crag17" parent="Horizon" instance=ExtResource("K05")]
+position = Vector3(-48.23151, -3.55600, 60.00000)
+rotation_degrees = Vector3(0, 15.49998, 0)
+scale = Vector3(1.58404, 1.58404, 1.58404)
+
+[node name="GroveTree33" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(-43.40836, -0.62100, 54.00000)
+rotation_degrees = Vector3(0, 40.87333, 0)
+scale = Vector3(2.10361, 2.10361, 2.10361)
+
+[node name="GroveTree34" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(-45.23151, 0.00000, 61.00000)
+rotation_degrees = Vector3(0, 44.99521, 0)
+scale = Vector3(2.78792, 2.78792, 2.78792)
+
+[node name="Crag18" parent="Horizon" instance=ExtResource("K05")]
+position = Vector3(-35.93046, -3.55600, 60.00000)
+rotation_degrees = Vector3(0, -12.52989, 0)
+scale = Vector3(1.58808, 1.58808, 1.58808)
+
+[node name="GroveTree35" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(-32.33741, -0.62100, 54.00000)
+rotation_degrees = Vector3(0, -64.43346, 0)
+scale = Vector3(2.10896, 2.10896, 2.10896)
+
+[node name="GroveTree36" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(-32.93046, 0.00000, 61.00000)
+rotation_degrees = Vector3(0, -27.58447, 0)
+scale = Vector3(2.79501, 2.79501, 2.79501)
+
+[node name="Crag19" parent="Horizon" instance=ExtResource("K05")]
+position = Vector3(-19.73216, -3.55600, 60.00000)
+rotation_degrees = Vector3(0, 4.31229, 0)
+scale = Vector3(1.43922, 1.43922, 1.43922)
+
+[node name="GroveTree37" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(-17.75895, -0.62100, 54.00000)
+rotation_degrees = Vector3(0, 23.30588, 0)
+scale = Vector3(1.91129, 1.91129, 1.91129)
+
+[node name="GroveTree38" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(-16.73216, 0.00000, 61.00000)
+rotation_degrees = Vector3(0, 4.14085, 0)
+scale = Vector3(2.53303, 2.53303, 2.53303)
+
+[node name="Crag20" parent="Horizon" instance=ExtResource("K05")]
+position = Vector3(-7.50685, -3.55600, 60.00000)
+rotation_degrees = Vector3(0, -2.06612, 0)
+scale = Vector3(0.97932, 0.97932, 0.97932)
+
+[node name="GroveTree39" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(-6.75616, -0.62100, 54.00000)
+rotation_degrees = Vector3(0, -18.62782, 0)
+scale = Vector3(1.30053, 1.30053, 1.30053)
+
+[node name="GroveTree40" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(-4.50685, 0.00000, 61.00000)
+rotation_degrees = Vector3(0, 41.00899, 0)
+scale = Vector3(1.72359, 1.72359, 1.72359)
+
+[node name="Crag21" parent="Horizon" instance=ExtResource("K05")]
+position = Vector3(8.76829, -3.55600, 60.00000)
+rotation_degrees = Vector3(0, -3.22665, 0)
+scale = Vector3(0.94829, 0.94829, 0.94829)
+
+[node name="GroveTree41" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(7.89146, -0.62100, 54.00000)
+rotation_degrees = Vector3(0, -74.52999, 0)
+scale = Vector3(1.25933, 1.25933, 1.25933)
+
+[node name="GroveTree42" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(11.76829, 0.00000, 61.00000)
+rotation_degrees = Vector3(0, -58.42495, 0)
+scale = Vector3(1.66899, 1.66899, 1.66899)
+
+[node name="Crag22" parent="Horizon" instance=ExtResource("K05")]
+position = Vector3(17.75641, -3.55600, 60.00000)
+rotation_degrees = Vector3(0, 3.52259, 0)
+scale = Vector3(1.02585, 1.02585, 1.02585)
+
+[node name="GroveTree43" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(15.98077, -0.62100, 54.00000)
+rotation_degrees = Vector3(0, -56.10163, 0)
+scale = Vector3(1.36233, 1.36233, 1.36233)
+
+[node name="GroveTree44" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(20.75641, 0.00000, 61.00000)
+rotation_degrees = Vector3(0, 46.15485, 0)
+scale = Vector3(1.80550, 1.80550, 1.80550)
+
+[node name="Crag23" parent="Horizon" instance=ExtResource("K05")]
+position = Vector3(32.86308, -3.55600, 60.00000)
+rotation_degrees = Vector3(0, 5.52394, 0)
+scale = Vector3(0.90227, 0.90227, 0.90227)
+
+[node name="GroveTree45" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(29.57677, -0.62100, 54.00000)
+rotation_degrees = Vector3(0, 83.11738, 0)
+scale = Vector3(1.19821, 1.19821, 1.19821)
+
+[node name="GroveTree46" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(35.86308, 0.00000, 61.00000)
+rotation_degrees = Vector3(0, -67.20525, 0)
+scale = Vector3(1.58799, 1.58799, 1.58799)
+
+[node name="Crag24" parent="Horizon" instance=ExtResource("K05")]
+position = Vector3(47.79738, -3.55600, 60.00000)
+rotation_degrees = Vector3(0, -8.05855, 0)
+scale = Vector3(1.57401, 1.57401, 1.57401)
+
+[node name="GroveTree47" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(43.01764, -0.62100, 54.00000)
+rotation_degrees = Vector3(0, 33.58868, 0)
+scale = Vector3(2.09028, 2.09028, 2.09028)
+
+[node name="GroveTree48" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(50.79738, 0.00000, 61.00000)
+rotation_degrees = Vector3(0, -4.07516, 0)
+scale = Vector3(2.77025, 2.77025, 2.77025)
+
+[node name="Crag25" parent="Horizon" instance=ExtResource("K05")]
+position = Vector3(-59.00000, -3.55600, -44.66921)
+rotation_degrees = Vector3(0, 104.54718, 0)
+scale = Vector3(1.48110, 1.48110, 1.48110)
+
+[node name="GroveTree49" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(-53.10000, -0.62100, -40.20229)
+rotation_degrees = Vector3(0, 73.85095, 0)
+scale = Vector3(1.96690, 1.96690, 1.96690)
+
+[node name="GroveTree50" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(-56.00000, 0.00000, -43.66921)
+rotation_degrees = Vector3(0, 75.42554, 0)
+scale = Vector3(2.60674, 2.60674, 2.60674)
+
+[node name="Crag26" parent="Horizon" instance=ExtResource("K05")]
+position = Vector3(-59.00000, -3.55600, -31.66158)
+rotation_degrees = Vector3(0, 98.84107, 0)
+scale = Vector3(1.00115, 1.00115, 1.00115)
+
+[node name="GroveTree51" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(-53.10000, -0.62100, -28.49542)
+rotation_degrees = Vector3(0, 10.02459, 0)
+scale = Vector3(1.32953, 1.32953, 1.32953)
+
+[node name="GroveTree52" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(-56.00000, 0.00000, -30.66158)
+rotation_degrees = Vector3(0, 124.90323, 0)
+scale = Vector3(1.76203, 1.76203, 1.76203)
+
+[node name="Crag27" parent="Horizon" instance=ExtResource("K05")]
+position = Vector3(-59.00000, -3.55600, -21.31364)
+rotation_degrees = Vector3(0, 82.26410, 0)
+scale = Vector3(1.02803, 1.02803, 1.02803)
+
+[node name="GroveTree53" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(-53.10000, -0.62100, -19.18227)
+rotation_degrees = Vector3(0, 143.07394, 0)
+scale = Vector3(1.36523, 1.36523, 1.36523)
+
+[node name="GroveTree54" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(-56.00000, 0.00000, -20.31364)
+rotation_degrees = Vector3(0, 158.85503, 0)
+scale = Vector3(1.80934, 1.80934, 1.80934)
+
+[node name="Crag28" parent="Horizon" instance=ExtResource("K05")]
+position = Vector3(-59.00000, -3.55600, -4.05589)
+rotation_degrees = Vector3(0, 109.15824, 0)
+scale = Vector3(1.31719, 1.31719, 1.31719)
+
+[node name="GroveTree55" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(-53.10000, -0.62100, -3.65030)
+rotation_degrees = Vector3(0, 167.72797, 0)
+scale = Vector3(1.74923, 1.74923, 1.74923)
+
+[node name="GroveTree56" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(-56.00000, 0.00000, -3.05589)
+rotation_degrees = Vector3(0, 39.10477, 0)
+scale = Vector3(2.31825, 2.31825, 2.31825)
+
+[node name="Crag29" parent="Horizon" instance=ExtResource("K05")]
+position = Vector3(-59.00000, -3.55600, 9.14499)
+rotation_degrees = Vector3(0, 69.78634, 0)
+scale = Vector3(1.61849, 1.61849, 1.61849)
+
+[node name="GroveTree57" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(-53.10000, -0.62100, 8.23049)
+rotation_degrees = Vector3(0, 146.89404, 0)
+scale = Vector3(2.14935, 2.14935, 2.14935)
+
+[node name="GroveTree58" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(-56.00000, 0.00000, 10.14499)
+rotation_degrees = Vector3(0, 92.95873, 0)
+scale = Vector3(2.84854, 2.84854, 2.84854)
+
+[node name="Crag30" parent="Horizon" instance=ExtResource("K05")]
+position = Vector3(-59.00000, -3.55600, 17.59570)
+rotation_degrees = Vector3(0, 110.01527, 0)
+scale = Vector3(1.56724, 1.56724, 1.56724)
+
+[node name="GroveTree59" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(-53.10000, -0.62100, 15.83613)
+rotation_degrees = Vector3(0, 104.20313, 0)
+scale = Vector3(2.08129, 2.08129, 2.08129)
+
+[node name="GroveTree60" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(-56.00000, 0.00000, 18.59570)
+rotation_degrees = Vector3(0, 157.21249, 0)
+scale = Vector3(2.75834, 2.75834, 2.75834)
+
+[node name="Crag31" parent="Horizon" instance=ExtResource("K05")]
+position = Vector3(-59.00000, -3.55600, 34.17872)
+rotation_degrees = Vector3(0, 74.25554, 0)
+scale = Vector3(1.80230, 1.80230, 1.80230)
+
+[node name="GroveTree61" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(-53.10000, -0.62100, 30.76085)
+rotation_degrees = Vector3(0, 94.57398, 0)
+scale = Vector3(2.39346, 2.39346, 2.39346)
+
+[node name="GroveTree62" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(-56.00000, 0.00000, 35.17872)
+rotation_degrees = Vector3(0, 110.61917, 0)
+scale = Vector3(3.17205, 3.17205, 3.17205)
+
+[node name="Crag32" parent="Horizon" instance=ExtResource("K05")]
+position = Vector3(-59.00000, -3.55600, 45.06137)
+rotation_degrees = Vector3(0, 86.32837, 0)
+scale = Vector3(1.56191, 1.56191, 1.56191)
+
+[node name="GroveTree63" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(-53.10000, -0.62100, 40.55523)
+rotation_degrees = Vector3(0, 3.95529, 0)
+scale = Vector3(2.07422, 2.07422, 2.07422)
+
+[node name="GroveTree64" parent="Horizon" instance=ExtResource("K07")]
+position = Vector3(-56.00000, 0.00000, 46.06137)
+rotation_degrees = Vector3(0, 111.93957, 0)
+scale = Vector3(2.74896, 2.74896, 2.74896)
+
+[node name="Snowpeak" parent="Horizon" instance=ExtResource("K15")]
+position = Vector3(26.00000, -7.00000, -126.00000)
+rotation_degrees = Vector3(0, -5.45806, 0)
+scale = Vector3(1.00000, 1.00000, 1.00000)
+
+[node name="Snowpeak02" parent="Horizon" instance=ExtResource("K15")]
+position = Vector3(-107.00000, -19.00000, -102.00000)
+rotation_degrees = Vector3(0, -4.50495, 0)
+scale = Vector3(1.31000, 1.31000, 1.31000)
+
+[node name="Snowpeak03" parent="Horizon" instance=ExtResource("K15")]
+position = Vector3(116.00000, -23.00000, 35.00000)
+rotation_degrees = Vector3(0, 14.71705, 0)
+scale = Vector3(1.58000, 1.58000, 1.58000)
+
+[node name="Snowpeak04" parent="Horizon" instance=ExtResource("K15")]
+position = Vector3(-55.00000, -16.00000, 129.00000)
+rotation_degrees = Vector3(0, 12.19649, 0)
+scale = Vector3(1.34000, 1.34000, 1.34000)
+
+[node name="Snowpeak05" parent="Horizon" instance=ExtResource("K15")]
+position = Vector3(-105.00000, -19.00000, 21.00000)
+rotation_degrees = Vector3(0, 0.85775, 0)
+scale = Vector3(1.26000, 1.26000, 1.26000)
+
+[node name="Cloud" parent="Sky" instance=ExtResource("K03")]
+position = Vector3(-77.00000, 28.00000, -116.00000)
+rotation_degrees = Vector3(0, 3.61596, 0)
+scale = Vector3(0.83000, 0.83000, 0.83000)
+
+[node name="Cloud02" parent="Sky" instance=ExtResource("K03")]
+position = Vector3(6.00000, 37.00000, -122.00000)
+rotation_degrees = Vector3(0, -9.34898, 0)
+scale = Vector3(0.73000, 0.73000, 0.73000)
+
+[node name="Cloud03" parent="Sky" instance=ExtResource("K03")]
+position = Vector3(12.00000, 23.00000, -119.00000)
+rotation_degrees = Vector3(0, -3.46913, 0)
+scale = Vector3(0.43000, 0.43000, 0.43000)
+
+[node name="Cloud04" parent="Sky" instance=ExtResource("K03")]
+position = Vector3(48.00000, 27.00000, -126.00000)
+rotation_degrees = Vector3(0, 16.46859, 0)
+scale = Vector3(0.75000, 0.75000, 0.75000)
+
+[node name="Cloud05" parent="Sky" instance=ExtResource("K03")]
+position = Vector3(85.00000, 37.00000, -121.00000)
+rotation_degrees = Vector3(0, -5.05603, 0)
+scale = Vector3(1.30000, 1.30000, 1.30000)
+
+[node name="Cloud06" parent="Sky" instance=ExtResource("K03")]
+position = Vector3(81.00000, 20.00000, 84.00000)
+rotation_degrees = Vector3(0, 18.51629, 0)
+scale = Vector3(0.82400, 0.82400, 0.82400)
+
+[node name="Cloud07" parent="Sky" instance=ExtResource("K03")]
+position = Vector3(-57.00000, 24.00000, 108.00000)
+rotation_degrees = Vector3(0, 15.68204, 0)
+scale = Vector3(1.13000, 1.13000, 1.13000)
+
+[node name="Cloud08" parent="Sky" instance=ExtResource("K03")]
+position = Vector3(-87.00000, 23.00000, 10.00000)
+rotation_degrees = Vector3(0, 1.44240, 0)
+scale = Vector3(0.87000, 0.87000, 0.87000)
+
