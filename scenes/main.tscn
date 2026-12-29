@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://b5mco48ktluvp" path="res://ui/end_screen.tscn" id="14_a8y0u"]
 [ext_resource type="PackedScene" uid="uid://b12uhauuep0hx" path="res://GroveColour/GroveColour/Maps/SpillwayGardens.tscn" id="20_gqmmt"]
 [ext_resource type="PackedScene" uid="uid://cf12dbwaqu6he" path="res://scenes/Spillway_Daylight.tscn" id="21_yc10j"]
+[ext_resource type="Script" path="res://scenes/garden_leaves.gd" id="22_leaves"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_stuq3"]
 size = Vector3(60, 2, 60)
@@ -102,3 +103,10 @@ shape = SubResource("BoxShape3D_ffxes")
 [node name="SpillwayGardens" parent="." unique_id=319764236 instance=ExtResource("20_gqmmt")]
 
 [node name="SpillwayDaylight" parent="SpillwayGardens" unique_id=610218897 instance=ExtResource("21_yc10j")]
+
+[node name="FallenLeaves" type="MultiMeshInstance3D" parent="."]
+cast_shadow = 0
+script = ExtResource("22_leaves")
+drifts = PackedVector2Array(-26, -25, -21, -20, -26, -12, -16, -11, -9, -14, -5, -23, 8, -26, 18, -21, 27, -9, 23, -5, 13, -3, 10, -6, 3, 0, -0.4, 2.3, -7, 6, -17, 9, -26, 13, -23, 17, -11, 22, -6, 25, 2, 16, 9, 12, 21, 18, 25, 14, 24, 25)
+
+[connection signal="charm_picked" from="level_up" to="CanvasLayer" method="_on_charm_picked"]

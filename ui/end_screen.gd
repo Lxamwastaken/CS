@@ -1,35 +1,57 @@
 extends CanvasLayer
-var run: RunManager
-var player: Player
+
 @onready var message: Label = $Center/Box/Message
+@onready var summary: Label = $Center/Box/Summary
+@onready var charms: HBoxContainer = $Center/Box/Charms
 @onready var restart_button: Button = $Center/Box/RestartButton
 
+var run: RunManager
+var player: Player
+var _picks: Dictionary[Upgrade, int] = {}
 
 func _ready() -> void:
 	visible = false
 	player = get_tree().get_first_node_in_group("player") as Player
-	player.died.connect(_on_died)
 	run = get_tree().get_first_node_in_group("run_manager") as RunManager
-	run.run_won.connect(_on_won)
+	player.died.connect(_show.bind(false))
+	run.run_won.connect(_show.bind(true))
 	restart_button.pressed.connect(_on_restart)
 
+func _on_charm_picked(upgrade: Upgrade) -> void:
+	_picks[upgrade] = _picks.get(upgrade, 0) + 1
 
-func _on_died() -> void:
-	print("died at ", snappedf(run.elapsed, 1.0), "s, level ", player.level, ", enemies ", get_tree().get_nodes_in_group("enemies").size())
-	_show("You died")
-
-
-func _on_won() -> void:
-	_show("You survived")
-
-
-func _show(text: String) -> void:
-	message.text = text
+func _show(won: bool) -> void:
+	if visible:
+		return
+	message.text = "You survived" if won else "You fell"
+	summary.text = "%s     /     Level %d" % [run.clock_text(), player.level]
+	restart_button.text = "Play again" if won else "Try again"
+	charms.visible = not _picks.is_empty()
+	for item: Upgrade in _picks:
+		_add_print(item, _picks[item])
 	visible = true
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	restart_button.grab_focus()
 
+func _add_print(item: Upgrade, count: int) -> void:
+	var entry := VBoxContainer.new()
+	var icon := TextureRect.new()
+	icon.texture = item.illustration
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.custom_minimum_size = Vector2(105, 92)
+	var label := Label.new()
+	label.text = item.display_name
+	if count > 1:
+		label.text += " ×%d" % count
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", 23)
+	label.add_theme_color_override("font_color", Color("#ffefca"))
+	charms.add_child(entry)
+	entry.add_child(icon)
+	entry.add_child(label)
 
 func _on_restart() -> void:
 	get_tree().paused = false
-	get_tree().reload_current_scene()                  # reload the scene
+	get_tree().reload_current_scene()

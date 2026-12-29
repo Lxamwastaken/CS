@@ -32,3 +32,6 @@ func _process(delta: float) -> void:
 func start_frenzy() -> void:
 	frenzy = true
 	frenzy_started.emit()
+
+func clock_text() -> String:
+	return "%02d:%02d" % [floori(elapsed / 60.0), int(elapsed) % 60]

@@ -77,13 +77,13 @@ polygon = PackedVector2Array(238, 0, 238, 20, 228, 10)
 
 [node name="HealthText" type="Label" parent="." unique_id=422022206]
 layout_mode = 0
-offset_left = -21.0
-offset_top = -37.0
-offset_right = 238.0
-offset_bottom = -7.0
+offset_left = 255.0
+offset_top = -9.0
+offset_right = 555.0
+offset_bottom = 29.0
 theme_override_colors/font_color = Color(1, 0.966, 0.862, 1)
 theme_override_colors/font_outline_color = Color(0.09, 0.098, 0.14, 1)
 theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 23
 text = "100 / 100 HP"
 vertical_alignment = 1

@@ -3,40 +3,108 @@
 [ext_resource type="Script" uid="uid://cnq5f4ywebpvi" path="res://ui/hud.gd" id="1_rbyyf"]
 [ext_resource type="PackedScene" uid="uid://d26u56uollsdg" path="res://ui/HealthBar.tscn" id="2_276te"]
 [ext_resource type="PackedScene" uid="uid://1mw0rsm2g2b" path="res://ThiefDamage/DamageFeedback.tscn" id="3_546lt"]
+[ext_resource type="Texture2D" path="res://ui/ink/jade.svg" id="4_jade"]
+[ext_resource type="Texture2D" path="res://ui/ink/clock.svg" id="5_clock"]
+[ext_resource type="FontFile" path="res://ui/type/Fraunces_700Bold.ttf" id="6_type"]
+
+[sub_resource type="StyleBoxFlat" id="Track"]
+bg_color = Color(0.13, 0.22, 0.25, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.098, 0.114, 0.16, 1)
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="Jade"]
+bg_color = Color(0.25, 0.91, 0.74, 1)
+border_width_bottom = 3
+border_color = Color(0.04, 0.56, 0.51, 1)
+anti_aliasing = false
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=2076733623]
 script = ExtResource("1_rbyyf")
 
-[node name="XpBar" type="ProgressBar" parent="." unique_id=129434492]
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 27.0
-grow_horizontal = 2
-show_percentage = false
-
-[node name="LevelLabel" type="Label" parent="." unique_id=2014006174]
+[node name="ClockFace" type="TextureRect" parent="."]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -20.0
-offset_top = 27.0
-offset_right = 20.0
-offset_bottom = 50.0
-grow_horizontal = 2
-size_flags_horizontal = 4
+offset_left = -127.0
+offset_right = 127.0
+offset_bottom = 63.0
+mouse_filter = 2
+texture = ExtResource("5_clock")
+expand_mode = 1
+
+[node name="Clock" type="Label" parent="ClockFace"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(1, 0.95, 0.81, 1)
+theme_override_fonts/font = ExtResource("6_type")
+theme_override_font_sizes/font_size = 33
+text = "00:00"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="RemainingLabel" type="Label" parent="." unique_id=61577872]
-anchors_preset = -1
-anchor_left = 1.0
-anchor_top = 0.042000003
-anchor_right = 1.0
-anchor_bottom = 0.042000003
-offset_left = -40.0
-offset_top = -0.21600151
-offset_bottom = 26.783998
-grow_horizontal = 0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -210.0
+offset_top = 70.0
+offset_right = 210.0
+offset_bottom = 113.0
+theme_override_colors/font_color = Color(1, 0.82, 0.5, 1)
+theme_override_colors/font_outline_color = Color(0.09, 0.098, 0.14, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
 
 [node name="HealthBar" parent="." unique_id=1590966461 instance=ExtResource("2_276te")]
+offset_top = -102.0
+offset_bottom = -82.0
+
+[node name="XpBar" type="ProgressBar" parent="." unique_id=129434492]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 67.0
+offset_top = -48.0
+offset_right = 305.0
+offset_bottom = -34.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("Track")
+theme_override_styles/fill = SubResource("Jade")
+show_percentage = false
+
+[node name="Stone" type="TextureRect" parent="XpBar"]
+offset_left = -38.0
+offset_top = -14.0
+offset_right = 2.0
+offset_bottom = 29.0
+pivot_offset = Vector2(20, 21)
+mouse_filter = 2
+texture = ExtResource("4_jade")
+expand_mode = 1
+
+[node name="LevelLabel" type="Label" parent="." unique_id=2014006174]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 322.0
+offset_right = 722.0
+offset_top = -60.0
+offset_bottom = -22.0
+theme_override_colors/font_color = Color(0.76, 1, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0.09, 0.098, 0.14, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 23
+vertical_alignment = 1
 
 [node name="DamageFeedback" parent="." unique_id=1747858179 instance=ExtResource("3_546lt")]
 edge_strength = 0.4
