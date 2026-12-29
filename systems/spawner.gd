@@ -1,5 +1,8 @@
 extends Node3D
 
+# First approach from the spillway, then from either flank.
+const OPENING_BEARINGS := [-1.38, -2.36, -0.63]
+
 @export var player: Node3D
 @export var spawn_radius: float = 15.0
 @export var start_wait: float = 1.2
@@ -15,6 +18,7 @@ extends Node3D
 @export var arena_half_size: float = 28.0       # a little inside the 30 m edge
 @export var frenzy_ramp_seconds: float = 60.0     # how long the frenzy speed-up takes
 var boss_spawned: bool = false
+var _arrivals := 0
 
 @onready var run: RunManager = get_tree().get_first_node_in_group("run_manager") as RunManager
 @onready var timer: Timer = $Timer
@@ -39,6 +43,7 @@ func _spawn_boss() -> void:
 	boss.died.connect(run.start_frenzy)
 	add_child(boss)
 	boss.global_position = _spawn_position()
+	boss.reset_physics_interpolation()
 
 func _pick_entry() -> SpawnEntry:
 	var available: Array[SpawnEntry] = []
@@ -71,7 +76,8 @@ func _spawn_one() -> void:
 		return
 	var entry: SpawnEntry = _pick_entry()
 	var enemy: Enemy = entry.scene.instantiate()
-	var minutes: float = run.elapsed / 60.0
+	# Keep early enemies at three hits. A single extra HP at 4s used to make it four.
+	var minutes := floorf(run.elapsed / 30.0) * 0.5
 	var speed_t: float = clampf(run.elapsed / ramp_seconds, 0.0, 1.0)
 	var pressure: float = 1.0
 	var frenzy_speed: float = 1.0
@@ -83,15 +89,20 @@ func _spawn_one() -> void:
 	enemy.speed = enemy.speed * (1.0 + speed_t * speed_growth) * frenzy_speed
 	add_child(enemy)
 	enemy.add_to_group("kind_" + entry.id)
-	enemy.global_position = _spawn_position()
+	enemy.global_position = _spawn_position(_arrivals)
+	enemy.reset_physics_interpolation()
+	_arrivals += 1
 	if run.frenzy:
 		run.frenzy_spawned += 1
 	
-func _spawn_position() -> Vector3:
+func _spawn_position(arrival: int = -1) -> Vector3:
 	var pos: Vector3 = player.global_position
 	for i in 10:
-		var angle: float = randf() * TAU
+		var angle := randf() * TAU
+		if i == 0 and arrival >= 0 and arrival < OPENING_BEARINGS.size():
+			angle = OPENING_BEARINGS[arrival]
 		pos = player.global_position + Vector3(cos(angle), 0.0, sin(angle)) * spawn_radius
+		pos.y = 0.02
 		if absf(pos.x) <= arena_half_size and absf(pos.z) <= arena_half_size:
 			return pos
 	pos.x = clampf(pos.x, -arena_half_size, arena_half_size)

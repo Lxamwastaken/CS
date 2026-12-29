@@ -7,19 +7,8 @@ script/source = "extends Node3D
 @export var anticipation := true
 
 func can_prime() -> bool:
-	if not anticipation:
-		return false
-	var attack := get_parent() as Node3D
-	if not attack or not \"attack_range\" in attack:
-		return false
-	if \"targets\" in attack and int(attack.get(\"targets\")) <= 0:
-		return false
-	var distance := float(attack.get(\"attack_range\"))
-	for enemy in get_tree().get_nodes_in_group(\"enemies\"):
-		if enemy is Node3D and not enemy.is_queued_for_deletion():
-			if attack.global_position.distance_squared_to(enemy.global_position) < distance * distance:
-				return true
-	return false
+	var attack := get_parent() as AutoAttack
+	return anticipation and attack != null and is_instance_valid(attack.focus)
 
 func fire(victims: Array, count: int) -> void:
 	var visual := get_node_or_null(visual_path)

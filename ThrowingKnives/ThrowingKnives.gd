@@ -24,8 +24,6 @@ const MAX_SHATTERS := 6
 @export_group("Kunai")
 ## Mixed changes the lead throw over time and uses both poses within Sweep.
 @export_enum("Mixed", "Horizontal", "Vertical") var throw_style: int = 0
-## Use the final part of each existing cooldown. Zero gives a contact effect only.
-@export_range(0.0, 0.2, 0.005, "suffix:s") var flight_seconds := 0.165
 @export_range(0.5, 2.0, 0.05) var knife_size := 0.65
 @export_group("Enemy reaction")
 @export_range(0.0, 0.25, 0.005, "suffix:s") var flash_seconds := 0.075
@@ -36,7 +34,7 @@ const MAX_SHATTERS := 6
 @export_range(-30.0, 6.0, 0.5, "suffix:dB") var throw_volume_db := 0.0
 @export var use_impact_sounds := true
 
-@onready var _attack := get_parent() as Node3D
+@onready var _attack := get_parent() as AutoAttack
 @onready var _timer := get_node_or_null("../Timer") as Timer
 @onready var _audio := get_node_or_null("../HitSound") as AudioStreamPlayer3D
 @onready var _air: AudioStreamPlayer3D = $ReleaseSound
@@ -66,6 +64,7 @@ var _breaks: Array[Shatter] = []
 func _ready() -> void:
 	# All descendants live in world space, even as the player moves or turns.
 	top_level = true
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	global_transform = Transform3D.IDENTITY
 	process_priority = 10
 	_relay = get_node_or_null("../VesselAttack")
@@ -169,34 +168,10 @@ func _clear_preview() -> void:
 	_marks.clear()
 	_primed = false
 
-func _nearest(count: int) -> Array[Node3D]:
-	var marks: Array[Node3D] = []
-	if count <= 0:
-		return marks
-	var radius := float(_attack.get("attack_range"))
-	var start := _attack.global_position
-	# One bounded nearest-neighbor pass for artwork. The gameplay list is never edited.
-	for node: Node in get_tree().get_nodes_in_group(&"enemies"):
-		var unit := node as Node3D
-		if not unit or unit.is_queued_for_deletion():
-			continue
-		var d := start.distance_squared_to(unit.global_position)
-		if d >= radius * radius:
-			continue
-		var slot := 0
-		while slot < marks.size() and start.distance_squared_to(marks[slot].global_position) <= d:
-			slot += 1
-		if slot < count:
-			marks.insert(slot, unit)
-			if marks.size() > count:
-				marks.pop_back()
-	return marks
-
 func _prime(duration: float) -> void:
 	_duration = duration
 	_launch = _wrist()
-	var count := mini(MAX_FLIGHTS, int(_attack.get("targets")))
-	_marks = _nearest(count)
+	_marks.assign(_attack.volley.slice(0, MAX_FLIGHTS))
 	_primed = not _marks.is_empty()
 	for unit: Node3D in _marks:
 		if is_instance_valid(_held):
@@ -221,20 +196,15 @@ func _wind_up(left: float, lead: float) -> void:
 		_winding = false
 		return
 	const RELEASE := 0.1333
-	var speed := float(_actor.call("_attack_speed", "Cast"))
-	if _timer.wait_time > 0.47:
-		speed *= 0.78
+	var speed := maxf(1.25, float(_actor.call("_attack_speed", "Cast")))
 	var elapsed := RELEASE - (left - lead) * speed
 	if elapsed < 0.0:
 		_winding = false
 		return
 	if not _winding:
-		if left <= lead or int(_attack.get("targets")) < 1 or not bool(_relay.call("can_prime")):
+		if left <= lead or not bool(_relay.call("can_prime")):
 			return
-		var nearby := _nearest(1)
-		if nearby.is_empty():
-			return
-		_aim = nearby[0]
+		_aim = _attack.focus
 		_held = _new_knife()
 		_actor.call("_layer", "Cast", elapsed, speed)
 		if not _poses.is_empty():
@@ -253,9 +223,9 @@ func _wind_up(left: float, lead: float) -> void:
 		_stow()
 
 func _process(delta: float) -> void:
-	if not _timer or not _attack or not "targets" in _attack or not "attack_range" in _attack:
+	if not _timer or not _attack:
 		return
-	var lead := minf(flight_seconds, _timer.wait_time * 0.54)
+	var lead := _attack.flight_time()
 	var left := _timer.time_left
 	if is_instance_valid(_actor) and "action" in _actor and _actor.get("action") == "Death":
 		_winding = false
@@ -275,13 +245,9 @@ func _process(delta: float) -> void:
 		if not _primed:
 			return
 	var progress := clampf(1.0 - left / maxf(_duration, 0.001), 0.0, 1.0)
-	var radius := float(_attack.get("attack_range"))
 	for i: int in _marks.size():
 		var unit := _marks[i]
 		if not is_instance_valid(unit) or unit.is_queued_for_deletion() or not unit.is_inside_tree():
-			_flights[i].hide()
-			continue
-		if _attack.global_position.distance_squared_to(unit.global_position) >= radius * radius:
 			_flights[i].hide()
 			continue
 		_flights[i].show()

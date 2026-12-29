@@ -64,6 +64,7 @@ func _drop_gem() -> void:
 		gem.xp_value = xp_value
 	get_tree().current_scene.add_child(gem)
 	gem.global_position = global_position + Vector3(0.0, 1.0, 0.0)
+	gem.reset_physics_interpolation()
 
 func _fell_off() -> void:
 	if respawn_if_fallen and target != null:
@@ -76,4 +77,5 @@ func _show_damage(amount: int) -> void:
 	var number: DamageNumber = damage_number_scene.instantiate()
 	get_tree().current_scene.add_child(number)
 	number.global_position = global_position + Vector3(0.0, 2.0, 0.0)
+	number.reset_physics_interpolation()
 	number.play(amount)

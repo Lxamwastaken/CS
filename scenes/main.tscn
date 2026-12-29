@@ -22,6 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://b12uhauuep0hx" path="res://GroveColour/GroveColour/Maps/SpillwayGardens.tscn" id="20_gqmmt"]
 [ext_resource type="PackedScene" uid="uid://cf12dbwaqu6he" path="res://scenes/Spillway_Daylight.tscn" id="21_yc10j"]
 [ext_resource type="Script" path="res://scenes/garden_leaves.gd" id="22_leaves"]
+[ext_resource type="Script" path="res://scenes/chase_camera.gd" id="23_camera"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_stuq3"]
 size = Vector3(60, 2, 60)
@@ -52,23 +53,26 @@ shadow_enabled = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24914932, 0.7686424, 4.1082077)
 
 [node name="CameraPivot" type="Marker3D" parent="Player" unique_id=1881481451]
-transform = Transform3D(1, 0, 0, 0, 0.7071067, 0.7071067, 0, -0.7071067, 0.7071067, 0.24914932, -2.7686424, -4.1082077)
+position = Vector3(0, 1.45, 0)
+rotation = Vector3(-0.401426, 0, 0)
+script = ExtResource("23_camera")
 
 [node name="Camera3D" type="Camera3D" parent="Player/CameraPivot" unique_id=251160403]
-transform = Transform3D(1, 0, 0, 0, 0.86677426, -0.49870092, 0, 0.49870092, 0.86677426, 0.3656373, -1.390285, 10.043072)
-h_offset = -0.08
-v_offset = -0.31
+position = Vector3(0, 0, 6.1)
+rotation = Vector3(0.18326, 0, 0)
+h_offset = 0.31
 fov = 85.0
 
 [node name="Spawner" type="Node3D" parent="." unique_id=211642860 node_paths=PackedStringArray("player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2840734, -12.995378)
 script = ExtResource("2_jyhfs")
 player = NodePath("../Player")
-start_wait = 1.8
+start_wait = 1.3
 entries = Array[ExtResource("4_dp3eg")]([ExtResource("5_gqmmt"), ExtResource("5_0ld40"), ExtResource("6_gqmmt")])
 boss_scene = ExtResource("7_0ld40")
 
 [node name="Timer" type="Timer" parent="Spawner" unique_id=1879324292]
+wait_time = 0.65
 autostart = true
 
 [node name="hud" parent="." unique_id=2076733623 instance=ExtResource("2_tbgi4")]
