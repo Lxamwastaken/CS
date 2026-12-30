@@ -22,6 +22,7 @@ const SLIDE_TIME := 0.35
 @onready var thief: Node3D = $Pivot/Thief
 @onready var auto_attack: AutoAttack = $AutoAttack
 @onready var pickup: AudioStreamPlayer = $Pickup
+@onready var _run := get_tree().get_first_node_in_group(&"run_manager") as RunManager
 
 signal health_changed(current: int, maximum: int)
 signal died
@@ -141,10 +142,14 @@ func _check_contact() -> void:
 
 
 func take_damage(amount: int) -> void:
+	if health <= 0 or (_run and not _run.running):
+		return
 	health = maxi(0, health - amount)                # subtract, but never go below 0 (maxi)
 	health_changed.emit(health, max_health)
 	invuln_timer.start()        # begin the cooldown
 	if health == 0:
+		if _run:
+			_run.running = false
 		died.emit()
 
 
@@ -164,6 +169,8 @@ func level_cost(from_level: int) -> int:
 	return 2 + from_level + maxi(0, from_level - 10) + 4 * maxi(0, from_level - 20)
 
 func add_xp(amount: int) -> void:
+	if health <= 0 or (_run and not _run.running):
+		return
 	pickup.pitch_scale = 1.06 + 0.24 * float(xp) / xp_needed
 	pickup.play()
 	xp += amount
@@ -205,7 +212,8 @@ func apply_upgrade(upgrade: Upgrade) -> void:
 func xp_for_levels(count: int) -> int:
 	if count <= 0:
 		return 0
-	var total: int = xp_needed - xp
+	# Award complete levels without spending progress from other drops.
+	var total: int = xp_needed
 	for k in range(1, count):
 		total += level_cost(level + k)
 	return total
