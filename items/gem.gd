@@ -6,19 +6,24 @@ extends Area3D
 
 var player: Player
 var always_pull: bool = false
+var _pulling := false
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	player = get_tree().get_first_node_in_group("player") as Player
 
 func _physics_process(delta: float) -> void:
-	if player == null:
+	if not is_instance_valid(player):
 		return
-	var to_player: Vector3 = (player.global_position + Vector3(0.0, 1.0, 0.0)) - global_position
-	if always_pull or to_player.length() < player.pickup_range:
-		global_position += to_player.normalized() * pull_speed * delta
+	var destination := player.global_position + Vector3.UP
+	# A pickup already on its way shouldn't be stranded by a slide or jump.
+	if not _pulling:
+		_pulling = always_pull or global_position.distance_squared_to(destination) < player.pickup_range ** 2
+	if _pulling:
+		var pace := maxf(pull_speed, player.velocity.length() + 6.0)
+		global_position = global_position.move_toward(destination, pace * delta)
 
 func _on_body_entered(body: Node3D) -> void:
 	if body is Player:
 		(body as Player).add_xp(xp_value)
-		queue_free()                                 # remove the gem
+		queue_free()

@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_iif5k")
 scene = ExtResource("1_xgv6d")
-unlock_time = 180.0
+unlock_time = 90.0
 weight = 0.2
 id = "Tank"
 max_alive = 30

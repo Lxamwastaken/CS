@@ -71,9 +71,16 @@ Press **Esc** to pause or resume. Leaving a run from the pause menu asks for con
 
 | Key | Action |
 |---|---|
-| WASD | Move |
-| Space | Jump |
-| (automatic) | Attack |
+| WASD | Move relative to the camera |
+| Mouse | Look around |
+| Shift while moving | Slide. You can still take contact damage. |
+| Space | Tap for a short hop or hold for a higher jump |
+| Shift, then Space | Jump out of a slide and carry the speed |
+| Click, 1–3, or arrows and Enter | Choose a charm |
+| Esc / left click | Release / recapture the mouse during play |
+| Automatic | Throw kunai at the nearest enemies |
+
+To keep moving through a crowd, jump early in the slide and steer in the air. Press Space just before landing to carry speed into the next jump.
 
 ---
 

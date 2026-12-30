@@ -1,26 +1,37 @@
 class_name Player
 extends CharacterBody3D
 
+const JUMP_BUFFER := 0.12
+const FLOOR_GRACE := 0.08
+const SLIDE_TIME := 0.35
 
-# How fast the player moves in meters per second.
 @export var speed: float = 9.0
-# The downward acceleration when in the air, in meters per second squared.
-@export var fall_acceleration: float = 75.0
-# Vertical impulse applied to the character upon jumping in meters per second.
-@export var jump_impulse: float = 20.0
+@export var fall_acceleration: float = 62.0
+@export var jump_impulse: float = 15.6
+@export var slide_multiplier: float = 1.6
 @export var sensitivity: float = 0.003
 @export var max_health: int = 100
 @export var contact_damage: int = 10
+@export var pickup_range: float = 6.0
+
 @onready var health: int = max_health
 @onready var hurtbox: Area3D = $Hurtbox
 @onready var invuln_timer: Timer = $Hurtbox/InvulnTimer
-
-@export var pickup_range: float = 6.0
+@onready var pivot: Node3D = $Pivot
+@onready var thief: Node3D = $Pivot/Thief
+@onready var auto_attack: AutoAttack = $AutoAttack
+@onready var pickup: AudioStreamPlayer = $Pickup
 
 signal health_changed(current: int, maximum: int)
 signal died
 
-var target_velocity: Vector3 = Vector3.ZERO
+var view_yaw := 0.0
+var sliding := false
+var _slide_left := 0.0
+var _slide_buffer := 0.0
+var _jump_buffer := 0.0
+var _floor_grace := 0.0
+var _slide_direction := Vector3.ZERO
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -29,50 +40,87 @@ func _enter_tree() -> void:
 	add_to_group("player")
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion:
-		var motion := event as InputEventMouseMotion
-		rotate_y(-motion.relative.x * sensitivity)
 	if event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		view_yaw = wrapf(view_yaw - event.screen_relative.x * sensitivity, -PI, PI)
 
 func _physics_process(delta: float) -> void:
-	var direction: Vector3 = Vector3.ZERO
 	_check_contact()
+	if health <= 0:
+		return
+	var axes := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	var wish := Vector3(axes.x, 0.0, axes.y).rotated(Vector3.UP, view_yaw)
+	var planar := Vector3(velocity.x, 0.0, velocity.z)
+	_jump_buffer = JUMP_BUFFER if Input.is_action_just_pressed("jump") else _jump_buffer - delta
+	_slide_buffer = JUMP_BUFFER if Input.is_action_just_pressed("slide") else _slide_buffer - delta
+	_floor_grace = FLOOR_GRACE if is_on_floor() else _floor_grace - delta
 
-	if Input.is_action_pressed("move_right"):
-		direction.x += 1
-	if Input.is_action_pressed("move_left"):
-		direction.x -= 1
-	if Input.is_action_pressed("move_back"):
-		direction.z += 1
-	if Input.is_action_pressed("move_forward"):
-		direction.z -= 1
-		
-	if direction != Vector3.ZERO:
-		direction = direction.normalized()
-		direction = direction.rotated(Vector3.UP, rotation.y)
-		# Setting the basis property will affect the rotation of the node.
+	if is_on_floor() and _slide_buffer > 0.0 and not sliding and not wish.is_zero_approx():
+		_slide_buffer = 0.0
+		_slide_left = SLIDE_TIME
+		_slide_direction = wish.normalized()
+		sliding = true
+		thief.call("dash")
 
-	# Ground Velocity
-	target_velocity.x = direction.x * speed
-	target_velocity.z = direction.z * speed
+	if sliding:
+		# A small amount of steering, with no invulnerability or stacking speed.
+		_slide_direction = _slide_direction.move_toward(wish, 2.5 * delta).normalized()
+		var drive := lerpf(1.04, slide_multiplier, _slide_left / SLIDE_TIME)
+		planar = _slide_direction * speed * drive
+		_slide_left -= delta
+		sliding = _slide_left > 0.0 and is_on_floor()
+	elif is_on_floor():
+		var acceleration := 118.0 if planar.dot(wish) >= 0.0 else 175.0
+		if _jump_buffer > 0.0 and planar.length() > speed:
+			# A well-timed landing jump keeps the previous stride.
+			planar = _steer_air(planar, wish, delta)
+		else:
+			planar = planar.move_toward(wish * speed, acceleration * delta)
+	else:
+		planar = _steer_air(planar, wish, delta)
 
-	# Vertical Velocity
-	if not is_on_floor(): # If in the air, fall towards the floor. Literally gravity
-		target_velocity.y = target_velocity.y - (fall_acceleration * delta)
-	# Jumping.
-	if is_on_floor() and Input.is_action_just_pressed("jump"):
-		target_velocity.y = jump_impulse
-		
-	# Moving the Character
-	velocity = target_velocity
+	if _jump_buffer > 0.0 and _floor_grace > 0.0:
+		_jump_buffer = 0.0
+		_floor_grace = 0.0
+		velocity.y = jump_impulse
+		sliding = false
+		if thief.get("action") == "Dash":
+			thief.set("action_time", 0.0)
+	elif not is_on_floor():
+		var rising := velocity.y > 0.0 and Input.is_action_pressed("jump")
+		velocity.y -= (43.0 if rising else fall_acceleration) * delta
+
+	velocity.x = planar.x
+	velocity.z = planar.z
 	move_and_slide()
-	
+	_face_throw(delta)
+
+func _steer_air(planar: Vector3, wish: Vector3, delta: float) -> Vector3:
+	if wish.is_zero_approx():
+		return planar.move_toward(Vector3.ZERO, 1.8 * delta)
+	var pace := maxf(speed, planar.length() - 2.4 * delta)
+	return planar.move_toward(wish * pace, 42.0 * delta)
+
+func _face_throw(delta: float) -> void:
+	# The throwing shoulder tracks a target independently of the camera.
+	var facing := view_yaw
+	var mark := auto_attack.focus
+	if sliding:
+		facing = atan2(-_slide_direction.x, -_slide_direction.z)
+	elif is_instance_valid(mark) and not mark.is_queued_for_deletion():
+		var aim := mark.global_position - global_position
+		if aim.x * aim.x + aim.z * aim.z > 0.36:
+			facing = atan2(-aim.x, -aim.z)
+	pivot.rotation.y = rotate_toward(pivot.rotation.y, facing, 17.0 * delta)
+
 func _check_contact() -> void:
 	if not invuln_timer.is_stopped():
 		return
 	for body in hurtbox.get_overlapping_bodies():
-		if body is Enemy: 
+		if body is Enemy and not body.is_queued_for_deletion():
 			take_damage(contact_damage)
 			return
 
@@ -80,7 +128,6 @@ func _check_contact() -> void:
 func take_damage(amount: int) -> void:
 	health = maxi(0, health - amount)                # subtract, but never go below 0 (maxi)
 	health_changed.emit(health, max_health)
-	print("health: ", health)     # temporary, no UI until M4
 	invuln_timer.start()        # begin the cooldown
 	if health == 0:
 		died.emit()
@@ -95,6 +142,8 @@ var xp_needed: int = 5
 
 
 func add_xp(amount: int) -> void:
+	pickup.pitch_scale = 1.06 + 0.24 * float(xp) / xp_needed
+	pickup.play()
 	xp += amount
 	while xp >= xp_needed:
 		xp -= xp_needed                # spend the XP this level cost
@@ -103,7 +152,6 @@ func add_xp(amount: int) -> void:
 		leveled_up.emit(level)
 	xp_changed.emit(xp, xp_needed, level)
 
-@onready var auto_attack: AutoAttack = $AutoAttack
 
 
 func _apply_to(current: float, upgrade: Upgrade) -> float:
