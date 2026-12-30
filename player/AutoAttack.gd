@@ -45,9 +45,13 @@ func _process(_delta: float) -> void:
 		var nearby := _nearest(1)
 		focus = null if nearby.is_empty() else nearby[0]
 
+func _can_target(enemy: Enemy) -> bool:
+	return (is_instance_valid(enemy) and enemy.is_inside_tree()
+		and not enemy.is_queued_for_deletion() and not enemy.is_spawning())
+
 # Use the arena plane so jumping does not shorten the attack radius.
 func _distance_squared(enemy: Enemy) -> float:
-	if not is_instance_valid(enemy) or enemy.is_queued_for_deletion() or not enemy.is_inside_tree():
+	if not _can_target(enemy):
 		return INF
 	var offset := enemy.global_position - global_position
 	return offset.x * offset.x + offset.z * offset.z
@@ -78,7 +82,7 @@ func _attack() -> void:
 	volley = []
 	for i in range(hits.size() - 1, -1, -1):
 		var enemy := hits[i]
-		if not is_instance_valid(enemy) or enemy.is_queued_for_deletion() or not enemy.is_inside_tree():
+		if not _can_target(enemy):
 			hits.remove_at(i)
 	if hits.is_empty():
 		focus = null

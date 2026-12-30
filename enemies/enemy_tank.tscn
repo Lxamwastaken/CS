@@ -16,6 +16,7 @@ height = 2.1408691
 radius = 1.4936523
 
 [node name="Enemy" unique_id=578228100 instance=ExtResource("1_ltx0d")]
+arrival_style = 2
 speed = 2.0
 max_health = 90
 xp_value = 4

@@ -15,15 +15,19 @@ To test a particular opening, open one of these scenes under `Pursuit/` and pres
 
 The normal run and both test scenes share the spawner in `scenes/main.tscn`. Only the practice scene enables **Solo Opening**.
 
-| Enemy | Dodge | Damage |
-| --- | --- | ---: |
-| Slipjaw | Leave the locked landing circle before the paving breaks at 0.77 s. | 25 HP |
-| Tollman | Jump the teal crest as it reaches your feet. It travels 12.7 m in 1.12 s. | 5 HP |
-| Pallbearer | Move into the 1.46 m center gap or step outside both lanes before 0.94 s. | 25 HP |
+| Enemy | Opening HP | Dodge | Damage |
+| --- | ---: | --- | ---: |
+| Slipjaw | 60 | Leave the locked landing circle before the paving breaks at 0.77 s. | 25 HP |
+| Tollman | 120 | Jump the teal crest as it reaches your feet. It travels 12.7 m in 1.12 s. | 5 HP |
+| Pallbearer | 80 | Move into the 1.46 m center gap or step outside both lanes before 0.94 s. | 25 HP |
+
+Each enemy enters through a diamond in the paving. While the tiles are moving, the enemy occupies a spawn slot, cannot hurt the player and draws no kunai fire. Attack timings in the table start at the attack warning, after the entrance.
+
+The three visitors use the higher of their opening HP and their normal scaled HP. In a one-on-one test against a stationary Thief with two Sharper Hits upgrades, each visitor still has 20 HP when its first attack connects. A player who keeps moving can still kill an enemy before it attacks.
 
 Only a damaging hit creates sparks on the Thief. The fragments have no hitboxes. Killing the attacker cancels an active strike. Only one special attack can wind up at a time.
 
-To check the menu and restart paths, combat mechanics and effect geometry, run the following from the project root after importing the game.
+The regression tests cover all seven entrances, combat, health scaling, frenzy, and both menu paths. After importing the game, run this command from the project root.
 
 ```sh
 godot --headless --fixed-fps 60 --script res://Pursuit/tests/verify.gd

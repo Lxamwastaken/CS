@@ -17,6 +17,7 @@ const MAX_XZ := 28.25
 const CLEARANCE := 0.58
 
 @export var species: Species
+@export_range(0, 500, 1, "or_greater") var opening_hp: int = 0
 @export_range(1, 100, 1, "or_greater") var attack_damage: int = 25
 @onready var anim: AnimationPlayer = $Pivot/Model/AnimationPlayer
 @onready var cue: AudioStreamPlayer3D = $Cue
@@ -33,6 +34,8 @@ var _previous_distance := 0.0
 var _duration := 0.0
 
 func _ready() -> void:
+	# The spawner already applied its growth curve. Raise only the opening floor.
+	max_health = maxi(max_health, opening_hp)
 	super._ready()
 	add_to_group(&"pursuit_visitors")
 	died.connect(_cancel)
@@ -72,6 +75,8 @@ func _physics_process(delta: float) -> void:
 		return
 	if not _deployed:
 		_deploy(player)
+	if _entering(delta):
+		return
 	var diff := player.global_position - global_position
 	diff.y = 0.0
 	if state == State.HUNT:

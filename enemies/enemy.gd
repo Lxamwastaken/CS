@@ -1,6 +1,9 @@
 extends CharacterBody3D
 class_name Enemy
 
+const Arrival := preload("res://enemies/arrival.gd")
+@export var arrival_style: Arrival.Style = Arrival.Style.GUARD
+
 @export var speed: float = 4.0
 @export var target: Node3D
 @export var fall_acceleration: float = 75.0
@@ -14,9 +17,13 @@ class_name Enemy
 @export var damage_number_scene: PackedScene
 
 var health: int
+var _arrival: Arrival
+var _active_layer: int
 @onready var pivot: Node3D = $Pivot
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	if _entering(delta):
+		return
 	if global_position.y < kill_y:
 		_fell_off()
 		return
@@ -36,17 +43,38 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 	if not is_on_floor():
-		velocity.y -= fall_acceleration * _delta
+		velocity.y -= fall_acceleration * delta
 
 func _ready() -> void:
 	health = max_health
 	add_to_group("enemies")
+	_begin_arrival()
+
+# Count arrivals toward wave and frenzy limits even before they can be hit.
+func _begin_arrival() -> void:
+	_active_layer = collision_layer
+	collision_layer = 0
+	_arrival = Arrival.new()
+	add_child(_arrival)
+	_arrival.begin(pivot, arrival_style)
+
+func is_spawning() -> bool:
+	return _arrival != null
+
+func _entering(delta: float) -> bool:
+	if _arrival == null:
+		return false
+	if _arrival.advance(delta, target):
+		_arrival.queue_free()
+		_arrival = null
+		collision_layer = _active_layer
+	return true
 
 signal died
 
 func take_damage(amount: int) -> void:
-	if health <= 0:
-		return                        # already dead, ignore extra hits this frame
+	if health <= 0 or is_spawning():
+		return
 	health = maxi(0, health - amount)
 	_show_damage(amount)
 	if health == 0:
@@ -70,6 +98,8 @@ func _fell_off() -> void:
 	if respawn_if_fallen and target != null:
 		global_position = target.global_position + Vector3(10.0, 1.0, 0.0)
 		velocity = Vector3.ZERO
+		reset_physics_interpolation()
+		_begin_arrival()
 	else:
 		queue_free()
 
