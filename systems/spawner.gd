@@ -85,6 +85,10 @@ func _spawn_one() -> void:
 	if run.frenzy:
 		pressure = 1.0 + run.frenzy_elapsed / 15.0
 		frenzy_speed = 1.0 + run.frenzy_elapsed / frenzy_ramp_seconds
+		if course:
+			# Packed slopes can use all six slide attempts against neighbours.
+			# Keep floor and wall slides, then retry the chase next physics tick.
+			enemy.max_slides = 3
 	enemy.target = player
 	enemy.max_health = int(enemy.max_health * (1.0 + minutes * health_growth_per_minute) * pressure)
 	enemy.speed = enemy.speed * (1.0 + speed_t * speed_growth) * frenzy_speed
