@@ -1,0 +1,37 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://Pursuit/visitor.gd" id="1_enemy"]
+[ext_resource type="PackedScene" path="res://Pursuit/art/Tollman.tscn" id="2_rig"]
+[ext_resource type="PackedScene" path="res://items/gem.tscn" id="3_jade"]
+[ext_resource type="PackedScene" path="res://ui/damage_number.tscn" id="4_number"]
+[ext_resource type="AudioStream" path="res://Pursuit/sfx/Tollman.wav" id="5_sound"]
+
+[sub_resource type="CapsuleShape3D" id="Shape"]
+radius = 0.46
+height = 2.23
+
+[node name="Tollman" type="CharacterBody3D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_enemy")
+species = 1
+attack_damage = 5
+max_health = 70
+speed = 3.55
+xp_value = 3
+gem_scene = ExtResource("3_jade")
+damage_number_scene = ExtResource("4_number")
+
+[node name="Pivot" type="Node3D" parent="."]
+
+[node name="Model" parent="Pivot" instance=ExtResource("2_rig")]
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.115, 0)
+shape = SubResource("Shape")
+
+[node name="Cue" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("5_sound")
+unit_size = 10.0
+max_distance = 38.0
+volume_db = -9.0
