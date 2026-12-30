@@ -53,6 +53,9 @@ func advance(delta: float, target: Node3D) -> bool:
 				_pivot.look_at(_pivot.global_position + aim, U)
 		_rest = _pivot.transform
 		basis = _rest.basis.orthonormalized()
+		var course := get_tree().get_first_node_in_group(&"course") as HighRoad
+		if course:
+			basis = course.surface_tilt(global_position) * basis
 	elapsed += delta
 	if elapsed + 0.000001 >= _duration:
 		_pivot.transform = _rest

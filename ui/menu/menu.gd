@@ -14,6 +14,8 @@ func _ready() -> void:
 	visible = not in_run
 	$Shade.visible = in_run
 	$Center/Box/Home/Logo.visible = not in_run
+	$Center/Box/Home/Trial.visible = not in_run
+	$Center/Box/Home/Trial.pressed.connect(_begin_trial)
 	if in_run:
 		$Center.offset_right = 0.0
 		start.text = "Resume"
@@ -83,6 +85,9 @@ func _resume() -> void:
 
 func _begin_run() -> void:
 	get_tree().change_scene_to_file("res://scenes/main.tscn")
+
+func _begin_trial() -> void:
+	get_tree().change_scene_to_file("res://traversal/high_road.tscn")
 
 func _leave_run() -> void:
 	get_tree().paused = false

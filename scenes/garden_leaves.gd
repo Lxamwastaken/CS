@@ -1,5 +1,5 @@
 extends MultiMeshInstance3D
-## Fallen leaves on the flat stones of the spillway. Painted together in one batch.
+## Fallen leaves on the stones of the spillway. Painted together in one batch.
 
 const FLOOR_Y := 0.028
 const COLORS := [Color("#eab553"), Color("#c97a32"), Color("#ad532a"), Color("#b2a054")]
@@ -7,6 +7,7 @@ const PER_DRIFT := 9
 
 @export var drifts: PackedVector2Array
 @onready var player := get_tree().get_first_node_in_group("player") as CharacterBody3D
+@onready var course := get_tree().get_first_node_in_group(&"course") as HighRoad
 
 var _rests: Array[Transform3D] = []
 var _airborne: Dictionary[int, bool] = {}
@@ -25,6 +26,9 @@ func _ready() -> void:
 		var spot := (center + offset).clampf(-28.8, 28.8)
 		var point := Vector3(spot.x, FLOOR_Y, spot.y)
 		var turn := Basis(Vector3.UP, _wind.randf_range(-PI, PI))
+		if course:
+			point.y = course.height_at(point) + 0.016
+			turn = course.surface_tilt(point) * turn
 		var size := _wind.randf_range(0.73, 1.25)
 		_rests.append(Transform3D(turn.scaled(Vector3.ONE * size), point))
 		multimesh.set_instance_transform(i, _rests[i])
@@ -48,9 +52,14 @@ func _scatter(i: int, foot: Vector3) -> void:
 	landing.y = FLOOR_Y
 	var height := _wind.randf_range(0.28, 0.72)
 	var spin := _wind.randf_range(-4.8, 4.8)
+	var rest := start.basis.rotated(Vector3.UP, spin)
+	if course:
+		landing.y = course.height_at(landing) + 0.016
+		var flat := course.surface_tilt(start.origin).inverse() * start.basis
+		rest = course.surface_tilt(landing) * flat.rotated(Vector3.UP, spin)
 	var flight := create_tween()
 	flight.tween_method(_flutter.bind(i, start, landing, height, spin), 0.0, 1.0, 0.52 + height * 0.42)
-	flight.tween_callback(_settle.bind(i, Transform3D(start.basis.rotated(Vector3.UP, spin), landing)))
+	flight.tween_callback(_settle.bind(i, Transform3D(rest, landing)))
 
 func _flutter(t: float, i: int, start: Transform3D, landing: Vector3, height: float, spin: float) -> void:
 	var arc := 4.0 * t * (1.0 - t)
@@ -62,6 +71,7 @@ func _flutter(t: float, i: int, start: Transform3D, landing: Vector3, height: fl
 
 func _settle(i: int, rest: Transform3D) -> void:
 	_rests[i] = rest
+	multimesh.set_instance_transform(i, rest)
 	_airborne.erase(i)
 
 func _folded_leaf() -> ArrayMesh:

@@ -20,6 +20,7 @@ var health: int
 var _arrival: Arrival
 var _active_layer: int
 @onready var pivot: Node3D = $Pivot
+@onready var course := get_tree().get_first_node_in_group(&"course") as HighRoad
 
 func _physics_process(delta: float) -> void:
 	if _entering(delta):
@@ -46,6 +47,12 @@ func _physics_process(delta: float) -> void:
 		velocity.y -= fall_acceleration * delta
 
 func _ready() -> void:
+	if course:
+		# The steep broken faces stop a running player but remain climbable
+		# for pursuers. Travel speed is measured along the surface.
+		floor_max_angle = deg_to_rad(77.0)
+		floor_constant_speed = true
+		floor_snap_length = 0.45
 	health = max_health
 	add_to_group("enemies")
 	_begin_arrival()

@@ -7,6 +7,7 @@ extends Area3D
 var player: Player
 var always_pull: bool = false
 var _pulling := false
+@onready var course := get_tree().get_first_node_in_group(&"course") as HighRoad
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
@@ -22,6 +23,8 @@ func _physics_process(delta: float) -> void:
 	if _pulling:
 		var pace := maxf(pull_speed, player.velocity.length() + 6.0)
 		global_position = global_position.move_toward(destination, pace * delta)
+		if course:
+			global_position.y = maxf(global_position.y, course.height_at(global_position) + 0.34)
 
 func _on_body_entered(body: Node3D) -> void:
 	if body is Player:

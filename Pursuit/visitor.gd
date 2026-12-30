@@ -56,7 +56,7 @@ func _deploy(player: Player) -> void:
 		for angle: float in [turn, -turn, 0.0, 0.66, -0.66]:
 			var spot := player.global_position + forward.rotated(Vector3.UP, angle) * 11.3
 			if absf(spot.x) <= MAX_XZ and absf(spot.z) <= MAX_XZ:
-				spot.y = 0.02
+				spot.y = 0.02 + (course.height_at(spot) if course else 0.0)
 				global_position = spot
 				reset_physics_interpolation()
 				break
@@ -133,6 +133,8 @@ func _start_attack(player: Player) -> void:
 	_mark.top_level = true
 	var centre := aim if species == Species.SLIPJAW else origin
 	_mark.global_transform = Transform3D(pivot.global_basis, Vector3(centre.x, 0.058, centre.z))
+	if course:
+		_mark.global_position.y += course.height_at(centre)
 	_mark.reset_physics_interpolation()
 	_mark.draw_warning(species, 0.0, IMPACT[species])
 	_fx = Impact.new()
@@ -153,6 +155,8 @@ func _attack_tick(player: Player, delta: float) -> void:
 		var f := smoothstep(TAKEOFF, beat, age)
 		# The animation supplies the height. Only move the body across the floor.
 		global_position = origin.lerp(aim, f)
+		if course:
+			global_position.y = course.height_at(global_position) + 0.02
 	_mark.draw_warning(species, age, beat)
 	var pos := player.global_position
 	pos.y = origin.y
@@ -189,7 +193,8 @@ func _attack_tick(player: Player, delta: float) -> void:
 		age = maxf(0.0, age - _duration) if species == Species.TOLLMAN else 0.0
 
 func _hit_if_grounded(player: Player) -> void:
-	if player.health > 0 and player.invuln_timer.is_stopped() and player.global_position.y - origin.y < CLEARANCE:
+	var ground := course.height_at(player.global_position) if course else origin.y
+	if player.health > 0 and player.invuln_timer.is_stopped() and player.global_position.y - ground < CLEARANCE:
 		_fx.connect_hit(player.global_position, age - IMPACT[species])
 		player.take_damage(attack_damage)
 

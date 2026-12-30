@@ -17,6 +17,7 @@ const SEGMENTS := 42
 
 var _geometry := ImmediateMesh.new()
 var _pigment := StandardMaterial3D.new()
+@onready var _course := get_tree().get_first_node_in_group(&"course") as HighRoad
 
 static func wave_radius(seconds: float) -> float:
 	return WAVE_REACH * clampf(seconds / WAVE_TIME, 0.0, 1.0)
@@ -34,6 +35,10 @@ func _ready() -> void:
 	_pigment.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 
 func _tri(a: Vector3, b: Vector3, c: Vector3, paint: Color) -> void:
+	if _course:
+		a = _course.drape(global_transform, a)
+		b = _course.drape(global_transform, b)
+		c = _course.drape(global_transform, c)
 	_geometry.surface_set_color(paint)
 	_geometry.surface_add_vertex(a)
 	_geometry.surface_add_vertex(b)
@@ -45,8 +50,9 @@ func _quad(a: Vector3, b: Vector3, c: Vector3, d: Vector3, paint: Color) -> void
 
 func _ring(inside: float, outside: float, paint: Color, y: float, broken := false) -> void:
 	var edge := Vector3.FORWARD
-	for j in SEGMENTS:
-		var angle := TAU * (j + 1) / SEGMENTS
+	var segments := SEGMENTS * 3 if _course and outside > 5.0 else SEGMENTS
+	for j in segments:
+		var angle := TAU * (j + 1) / segments
 		var next := Vector3(sin(angle), 0, -cos(angle))
 		if not broken or j % 14 != 0:
 			var lift := Vector3.UP * y
@@ -54,7 +60,11 @@ func _ring(inside: float, outside: float, paint: Color, y: float, broken := fals
 		edge = next
 
 func _strip(x1: float, x2: float, z1: float, z2: float, paint: Color, y: float) -> void:
-	_quad(Vector3(x1,y,-z1),Vector3(x2,y,-z1),Vector3(x2,y,-z2),Vector3(x1,y,-z2),paint)
+	var steps := maxi(1, ceili((z2 - z1) * 2.0)) if _course else 1
+	for i in steps:
+		var a := -lerpf(z1, z2, float(i) / steps)
+		var b := -lerpf(z1, z2, float(i + 1) / steps)
+		_quad(Vector3(x1,y,a),Vector3(x2,y,a),Vector3(x2,y,b),Vector3(x1,y,b),paint)
 
 func _pounce(progress: float, landed: bool) -> void:
 	_ring(0.0, LANDING, Color(0.47,0.08,0.03,0.37), 0.0)

@@ -1,10 +1,6 @@
 # Pursuit
 
-Use your existing CS project settings. If a fresh checkout is missing the root `project.godot`, you can recover its last tracked copy locally by running the following from the repository root. Skip this step if you already have a project file.
-
-```sh
-git restore --source=be07cb3a --worktree -- project.godot
-```
+Import the root `project.godot` in Godot 4.7 or later.
 
 Press **F5** and select **Begin run** to face Slipjaw, Tollman and Pallbearer alongside regular enemies. **Try again** starts a new mixed run. The first special spawn is Slipjaw, followed by Tollman and Pallbearer as slots open.
 
