@@ -10,6 +10,10 @@
 position = Vector3(-3, 5.35, 22)
 floor_snap_length = 0.38
 floor_constant_speed = true
+quick_start = true
+
+[node name="Spawner" parent="."]
+start_wait = 1.05
 
 [node name="Course" type="StaticBody3D" parent="." groups=["course"]]
 script = ExtResource("2_course")

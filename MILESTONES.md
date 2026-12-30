@@ -17,7 +17,8 @@ Work top to bottom. Don't start a milestone until the one before it is committed
 | [M3](#m3-combat) | Combat | Weekend 3 | Done |
 | [M4](#m4-xp-and-level-up) | XP and level-up | Weekend 4 | Done |
 | [M5](#m5-make-it-a-game) | Make it a game | After tripwire | In progress |
-| [M6](#m6-polish-optional) | Polish (optional) | Later | Not started |
+| [M6](#m6-polish-optional) | Polish (optional) | Later | In progress |
+| [M7](#m7-high-road) | High Road | Playtest | In progress |
 
 ---
 
@@ -95,6 +96,13 @@ Work top to bottom. Don't start a milestone until the one before it is committed
 - [x] Main menu
 - [ ] Export a build
 - [ ] Add screenshots to the README
+
+## M7 High Road
+
+- [x] M7.1 Build a raised route with a slide-jump, a recovery lane and interrupted outer laps.
+- [x] M7.2 Speed up early picks, throwing and arrivals while keeping the original flat run available.
+- [ ] M7.3 Give players a reason to leave a safe route for an optional reward.
+- [ ] Playtest the first five minutes. Record the first pick, when the build starts working and which detours feel worthwhile.
 
 ---
 

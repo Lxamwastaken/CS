@@ -31,14 +31,25 @@ func _on_leveled_up(level: int) -> void:
 		_choosing_level = level
 		_show_choices()
 
+func _roll_choices(for_level: int) -> Array[Upgrade]:
+	var options: Array[Upgrade] = pool.duplicate()
+	options.shuffle()
+	# A first hand of utility alone can leave the starting knife behind the
+	# faster waves. Keep a random damage or Sweep option for the first picks.
+	if player.quick_start and for_level <= 4 and choices > 0:
+		for i in options.size():
+			if options[i].stat in [Upgrade.Stat.DAMAGE, Upgrade.Stat.TARGET]:
+				if i >= choices:
+					options[choices - 1] = options[i]
+				break
+	return options.slice(0, choices)
+
 func _show_choices() -> void:
 	for child in buttons.get_children():
 		buttons.remove_child(child)
 		child.queue_free()
-	var options: Array[Upgrade] = pool.duplicate()
-	options.shuffle()
-	for i in mini(choices, options.size()):
-		_add_button(options[i])
+	for option in _roll_choices(_choosing_level):
+		_add_button(option)
 	heading.text = "LEVEL  %d" % _choosing_level
 	visible = true
 	get_tree().paused = true

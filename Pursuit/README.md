@@ -19,7 +19,9 @@ The normal run and both test scenes share the spawner in `scenes/main.tscn`. Onl
 
 Each enemy enters through a diamond in the paving. While the tiles are moving, the enemy occupies a spawn slot, cannot hurt the player and draws no kunai fire. Attack timings in the table start at the attack warning, after the entrance.
 
-The three visitors use the higher of their opening HP and their normal scaled HP. In a one-on-one test against a stationary Thief with two Sharper Hits upgrades, each visitor still has 20 HP when its first attack connects. A player who keeps moving can still kill an enemy before it attacks.
+The three visitors use the higher of their opening HP and their normal scaled HP. On the flat court, in a one-on-one test against a stationary Thief with two Sharper Hits upgrades, each visitor still has 20 HP when its first attack connects. A player who keeps moving can still kill an enemy before it attacks.
+
+High Road adds 10 HP to each opening minimum to account for the faster starting throws. The later health scaling and warning timings stay the same.
 
 Only a damaging hit creates sparks on the Thief. The fragments have no hitboxes. Killing the attacker cancels an active strike. Only one special attack can wind up at a time.
 

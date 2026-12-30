@@ -13,6 +13,7 @@ const SLIDE_TIME := 0.35
 @export var max_health: int = 100
 @export var contact_damage: int = 10
 @export var pickup_range: float = 6.0
+@export var quick_start := false
 
 @onready var health: int = max_health
 @onready var hurtbox: Area3D = $Hurtbox
@@ -35,6 +36,9 @@ var _slide_direction := Vector3.ZERO
 var _bank_speed := 0.0
 
 func _ready() -> void:
+	xp_needed = level_cost(level)
+	if quick_start:
+		auto_attack.timer.wait_time = 0.40
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _enter_tree() -> void:
@@ -152,6 +156,13 @@ var level: int = 1
 var xp_needed: int = 5
 
 
+func level_cost(from_level: int) -> int:
+	if not quick_start:
+		return 5 if from_level == 1 else 5 + 3 * from_level
+	# First picks cost 3, 4 and 5 jade. Slow down as the build comes online
+	# so the dense late waves don't interrupt play every few seconds.
+	return 2 + from_level + maxi(0, from_level - 10) + 4 * maxi(0, from_level - 20)
+
 func add_xp(amount: int) -> void:
 	pickup.pitch_scale = 1.06 + 0.24 * float(xp) / xp_needed
 	pickup.play()
@@ -159,7 +170,7 @@ func add_xp(amount: int) -> void:
 	while xp >= xp_needed:
 		xp -= xp_needed                # spend the XP this level cost
 		level += 1
-		xp_needed = 5 + level * 3        # your XP curve: the next level costs more
+		xp_needed = level_cost(level)
 		leveled_up.emit(level)
 	xp_changed.emit(xp, xp_needed, level)
 
@@ -192,7 +203,9 @@ func apply_upgrade(upgrade: Upgrade) -> void:
 			auto_attack.targets = int(_apply_to(auto_attack.targets, upgrade))
 
 func xp_for_levels(count: int) -> int:
+	if count <= 0:
+		return 0
 	var total: int = xp_needed - xp
 	for k in range(1, count):
-		total += 5 + (level + k) * 3
+		total += level_cost(level + k)
 	return total
