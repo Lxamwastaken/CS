@@ -6,12 +6,14 @@ Use your existing CS project settings. If a fresh checkout is missing the root `
 git restore --source=be07cb3a --worktree -- project.godot
 ```
 
-Open the CS project in Godot and press **F6** with one of these scenes open.
+Press **F5** and select **Begin run** to face Slipjaw, Tollman and Pallbearer alongside regular enemies. **Try again** starts a new mixed run. The first special spawn is Slipjaw, followed by Tollman and Pallbearer as slots open.
+
+To test a particular opening, open one of these scenes under `Pursuit/` and press **F6**.
 
 - `MixedWaves.tscn` puts the three attackers among the regular enemies from the start.
 - `Playtest.tscn` introduces each move separately before regular waves begin.
 
-Both scenes inherit `scenes/main.tscn` and override its spawner. The title screen and the usual run stay unchanged.
+The normal run and both test scenes share the spawner in `scenes/main.tscn`. Only the practice scene enables **Solo Opening**.
 
 | Enemy | Dodge | Damage |
 | --- | --- | ---: |
@@ -21,7 +23,7 @@ Both scenes inherit `scenes/main.tscn` and override its spawner. The title scree
 
 Only a damaging hit creates sparks on the Thief. The fragments have no hitboxes. Killing the attacker cancels an active strike. Only one special attack can wind up at a time.
 
-To check the mechanics and effect geometry, run the following from the project root after importing the game.
+To check the menu and restart paths, combat mechanics and effect geometry, run the following from the project root after importing the game.
 
 ```sh
 godot --headless --fixed-fps 60 --script res://Pursuit/tests/verify.gd

@@ -174,6 +174,54 @@ func _spawned(child: Node) -> void:
 func _count_defeat() -> void:
 	breaks += 1
 
+# Exercise the real menu and restart path, independently of the solo test scene.
+func _check_normal_run() -> void:
+	seed(42)
+	var title := preload("res://ui/menu/title.tscn").instantiate()
+	root.add_child(title)
+	current_scene = title
+	await process_frame
+	var begin := title.get_node("Menu/Center/Box/Home/Start") as Button
+	begin.pressed.emit()
+	await scene_changed
+	run = current_scene
+	var clock := run.get_node("RunManager") as RunManager
+	var arrivals: Dictionary = {}
+	var mixed := false
+	for frame in 780:
+		await physics_frame
+		if paused:
+			var menu := run.get_node("level_up") as CanvasLayer
+			if not menu.visible:
+				break
+			var choice := menu.get_node("Center/Box/Buttons").get_child(0) as BaseButton
+			choice.pressed.emit()
+		var visitors := get_nodes_in_group(&"pursuit_visitors")
+		for enemy: Node in visitors:
+			var unit := enemy as Unit
+			if not arrivals.has(unit.species):
+				arrivals[unit.species] = snappedf(clock.elapsed, 0.01)
+		if not visitors.is_empty() and get_node_count_in_group(&"enemies") > visitors.size():
+			mixed = true
+		if mixed and arrivals.size() == Spawn.CAST.size():
+			break
+	print("Begin run arrivals ",arrivals," mixed ",mixed)
+	_check(mixed,"Begin run mixes ordinary and Pursuit enemies")
+	_check(arrivals.has_all([0,1,2]),"Begin run introduces all three visitors")
+	var thief := run.get_node("Player") as Player
+	if thief.health > 0:
+		thief.take_damage(thief.health)
+	var restart := run.get_node("CanvasLayer/Center/Box/RestartButton") as Button
+	restart.pressed.emit()
+	await scene_changed
+	run = current_scene
+	for frame in 150:
+		await physics_frame
+		if has_group(&"pursuit_visitors"):
+			break
+	_check(has_group(&"pursuit_visitors"),"Try again restarts with a visitor")
+	await _clear()
+
 func _test() -> void:
 	seed(42)
 	_start()
@@ -252,5 +300,6 @@ func _test() -> void:
 	_check(max_busy == 1,"only one special in the live encounter")
 	_check(breaks >= 1 and player.level >= 2 and choices > 0,"live attack, kill, pickup and level selection")
 	await _clear()
+	await _check_normal_run()
 	print("Pursuit checks: %d passed, %d failed" % [checks-fails,fails])
 	quit(1 if fails else 0)
