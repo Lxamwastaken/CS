@@ -127,3 +127,16 @@ theme_override_styles/pressed = SubResource("Red")
 theme_override_styles/hover = SubResource("Lit")
 theme_override_styles/focus = SubResource("Edge")
 text = "Try again"
+
+[node name="MainMenu" type="Button" parent="Center/Box"]
+custom_minimum_size = Vector2(294, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.67, 0.94, 0.83, 1)
+theme_override_colors/font_focus_color = Color(1, 0.95, 0.81, 1)
+theme_override_fonts/font = ExtResource("2_serif")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/focus = SubResource("Edge")
+flat = true
+text = "Main menu"

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://tq12n0u3jd55"]
 
 [ext_resource type="PackedScene" uid="uid://b7qvckpqe22a0" path="res://player/player.tscn" id="1_sugp2"]
+[ext_resource type="PackedScene" uid="uid://g1tgkucna4bc" path="res://ui/menu/menu.tscn" id="23_menu"]
 [ext_resource type="Script" uid="uid://ck8x7bph3eh67" path="res://systems/spawner.gd" id="2_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://bnjg7sdvf0xce" path="res://ui/hud.tscn" id="2_tbgi4"]
 [ext_resource type="Script" uid="uid://dkdbkkisrn677" path="res://systems/spawn_entry.gd" id="4_dp3eg"]
@@ -77,6 +78,9 @@ choices = 3
 script = ExtResource("13_trceg")
 
 [node name="CanvasLayer" parent="." unique_id=314437912 instance=ExtResource("14_a8y0u")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("23_menu")]
+in_run = true
 
 [node name="ArenaWalls" type="StaticBody3D" parent="." unique_id=1917232876]
 

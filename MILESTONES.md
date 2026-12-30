@@ -91,8 +91,8 @@ Work top to bottom. Don't start a milestone until the one before it is committed
 ## M6: Polish (optional)
 
 - [ ] Swap capsules for free low-poly assets (Kenney, Quaternius)
-- [ ] Hit sounds and damage numbers
-- [ ] Main menu
+- [x] Hit sounds and damage numbers
+- [x] Main menu
 - [ ] Export a build
 - [ ] Add screenshots to the README
 
