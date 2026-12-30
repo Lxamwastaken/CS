@@ -8,6 +8,7 @@ extends Node3D
 @onready var timer: Timer = $Timer
 @onready var hit_sound: AudioStreamPlayer3D = $HitSound
 const OPENER := 0.19
+var bonus_targets := 0
 var focus: Enemy
 var volley: Array[Enemy] = []
 
@@ -35,7 +36,7 @@ func _process(_delta: float) -> void:
 	var left := timer.time_left
 	if left <= flight_time():
 		# Once released, each blade follows the same enemy through impact.
-		volley = _nearest(targets)
+		volley = _nearest(targets + bonus_targets)
 		if volley.is_empty():
 			focus = null
 			timer.stop()
@@ -78,7 +79,7 @@ func _nearest(count: int) -> Array[Enemy]:
 
 func _attack() -> void:
 	# Very short cooldowns may pass the entire flight window in one frame.
-	var hits := _nearest(targets) if volley.is_empty() else volley
+	var hits := _nearest(targets + bonus_targets) if volley.is_empty() else volley
 	volley = []
 	for i in range(hits.size() - 1, -1, -1):
 		var enemy := hits[i]
