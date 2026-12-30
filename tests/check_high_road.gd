@@ -51,7 +51,11 @@ func _run() -> void:
 			break
 	_check(has_group(&"pursuit_visitors"), "Real run must spawn a visitor")
 	current_scene.queue_free()
-	await create_timer(0.8).timeout
+	await process_frame
+	# The audio mixer runs in real time even under --fixed-fps. Allow the
+	# last landing sound to detach before tearing down the headless server.
+	OS.delay_msec(150)
+	await process_frame
 	print("High Road failures: ", failed)
 	quit(1 if failed else 0)
 

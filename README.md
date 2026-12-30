@@ -75,6 +75,8 @@ Choose **High Road** on the title screen to try the raised causeway with the sam
 2. Release Space in flight and press it again just before landing to carry your speed into the next jump.
 3. If you fall short, jump up the broken face or turn out to either shoulder and run up the slope. The outer walls can also be jumped or skirted.
 
+![High Road routes and level 1 jump paths measured in Godot](tests/High-Road.png)
+
 Try both routes with a pack on your heels before level 20. If repeating the same lap still feels safest every time, the layout needs another pass.
 
 After importing the project, run `godot --headless --fixed-fps 60 --script res://tests/check_high_road.gd` from the project root to check traversal, pursuit, pickups and retry.
