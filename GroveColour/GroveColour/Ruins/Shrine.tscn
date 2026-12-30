@@ -19,12 +19,12 @@ keep_compressed_buffer = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oyn35"]
 resource_name = "Shrine_Light"
-albedo_color = Color(0.25909218, 0.9391579, 0.70773304, 1)
+albedo_color = Color(0.34, 0.63, 0.59, 1)
 albedo_texture = SubResource("PortableCompressedTexture2D_pkn6y")
 roughness = 0.4
 emission_enabled = true
 emission = Color(0.27831453, 1, 0.75441206, 1)
-emission_energy_multiplier = 1.4914731
+emission_energy_multiplier = 0.18
 texture_filter = 0
 texture_repeat = false
 
