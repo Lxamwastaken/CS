@@ -45,21 +45,24 @@ func _layouts() -> void:
 	print(seen.size(), " sites in ", layouts.size(), " distinct layouts across 1024 rolls")
 	_check(seen.size() == 18 and layouts.size() > 400, "All sites reachable with varying combinations")
 
+func _key(code: Key, down: bool) -> void:
+	var event := InputEventKey.new()
+	event.physical_keycode = code
+	event.keycode = code
+	event.pressed = down
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+
 func _tap(code: Key) -> void:
 	for down in [true, false]:
-		var event := InputEventKey.new()
-		event.physical_keycode = code
-		event.keycode = code
-		event.pressed = down
-		Input.parse_input_event(event)
-		Input.flush_buffered_events()
+		_key(code, down)
 		await physics_frame
 		await physics_frame
 
 func _click() -> void:
 	for down in [true, false]:
 		var event := InputEventMouseButton.new()
-		event.position = root.get_visible_rect().get_center()
+		event.position = Vector2(root.size) * 0.5
 		event.button_index = MOUSE_BUTTON_LEFT
 		event.pressed = down
 		Input.parse_input_event(event)
@@ -78,6 +81,7 @@ func _test() -> void:
 	_check(hint.get_minimum_size().x <= 1080, "Opening hint fits")
 	var menu := loot.choices
 	var fx := menu.reveal
+	var normal_tint := menu.shade.self_modulate.a
 	for i in 5:
 		if i > 0:
 			loot.run.elapsed = 60 + i * 90
@@ -97,7 +101,8 @@ func _test() -> void:
 		_check(paused and fx.is_visible_in_tree() and not menu.buttons.is_visible_in_tree(), "Pause behind reveal")
 		var stage := fx._stage
 		_check(stage.body.mesh == body and stage.lid.mesh == cover, "Open the field meshes without enemy scripts")
-		_check(stage.world_3d != loot.get_world_3d() and stage.eye.is_current(), "Isolate the close-up camera")
+		_check(stage.find_world_3d() != loot.get_world_3d() and stage.eye.is_current(), "Isolate the close-up camera")
+		_check(stage.transparent_bg and menu.shade.self_modulate.a < normal_tint, "Arena visible behind opening")
 		_check(fx._icons.size() == 3, "Three relics in flight")
 		var hand := menu.buttons.get_children()
 		for j in fx._icons.size():
@@ -105,7 +110,10 @@ func _test() -> void:
 		var clock := loot.run.elapsed
 		match i:
 			0:
-				for tick in 65:
+				for tick in 43:
+					await process_frame
+				_check(stage.fire.light_energy > 4 and stage.rim.light_energy > 0, "Light the lid as it opens")
+				for tick in 22:
 					await process_frame
 				_check(stage.lid.basis.y.dot(Vector3.UP) < 0.1, "Lid opens during pause")
 				for tick in 70:
@@ -125,20 +133,27 @@ func _test() -> void:
 		_check(paused and clock == loot.run.elapsed and not fx.visible, "No time spent opening")
 		_check(not is_instance_valid(stage), "Free the close-up when the cards appear")
 		_check(menu.choosing_relic and menu.buttons.is_visible_in_tree() and hand == menu.buttons.get_children(), "Same three cards, no automatic choice")
-		_check(hand[0].has_focus(), "First card ready")
-		if i == 3:
+		if i == 2:
+			_check(hand[1].has_focus(), "Skip click hovers the middle card without picking it")
+		else:
+			_check(hand[0].has_focus(), "First card ready")
+		_check(menu.shade.self_modulate.a < normal_tint, "Keep the arena visible through the choices")
+		var expected := Chests.Relic.NAMES.find(hand[1].title)
+		var rank := loot.effects.ranks[expected]
+		if i == 0:
+			_key(KEY_2, true)
+			_check(not paused and not menu.visible and loot.effects.ranks[expected] == rank + 1, "Equip and resume on the selection event")
+			_key(KEY_2, false)
+			await physics_frame
+			_check(loot.run.elapsed > clock, "Clock advances on the next tick")
+		elif i == 2:
+			await _click()
+			_check(loot.effects.ranks[expected] == rank + 1, "Second click equips the hovered card")
+		elif i == 3:
 			await _tap(KEY_ENTER)
 		else:
 			await _tap(KEY_2)
-		if i == 0:
-			_check(paused and fx.visible and not menu.choosing_relic, "Show the equipped relic during pause")
-			_check(fx._icons.size() == 1 and fx._icons[0].region == hand[1].badge.region, "Show the chosen icon")
-			_check(loot.effects.ranks[fx._chosen] == 1 and fx._rank == 1, "Award before showing the rank")
-			for tick in 80:
-				await process_frame
-		else:
-			_check(not fx.visible, "Skipping the opening also skips the finish")
-		_check(not paused and not menu.visible, "One pick resumes combat")
+		_check(not paused and not menu.visible and not fx.visible, "One pick resumes combat without another animation")
 		_check(loot.effects.ranks.reduce(func(a, b): return a + b) == i + 1, "One rank per chest")
 	paused = false
 	await _max_rank()
@@ -161,12 +176,12 @@ func _max_rank() -> void:
 	menu.offer_relics([Chests.Relic.FEATHER, storm, Chests.Relic.ORBIT], loot.effects.ranks)
 	for tick in 135:
 		await process_frame
-	await _tap(KEY_2)
-	_check(paused and fx.visible and fx._rank == 3 and loot.effects.ranks[storm] == 3, "Celebrate rank III")
 	loot.player.add_xp(loot.player.xp_for_levels(5))
-	_check(menu.pending == 5 and not menu.buttons.is_visible_in_tree(), "Boss choices wait for the finish")
-	await _tap(KEY_1)
-	_check(not fx.visible and menu.pending == 5 and menu.buttons.is_visible_in_tree(), "Skip does not spend a pick")
+	_check(menu.pending == 5 and menu.choosing_relic, "Boss choices wait behind the hand")
+	await _tap(KEY_2)
+	_check(paused and not fx.visible and loot.effects.ranks[storm] == 3, "Equip rank III without an intermission")
+	_check(menu.pending == 5 and not menu.choosing_relic and menu.buttons.is_visible_in_tree(), "Go straight to the first boss choice")
+	_check(menu.shade.self_modulate.a == 1.0, "Restore normal charm tint")
 	for i in 5:
 		await _tap(KEY_1)
 	_check(not paused and loot.effects.ranks[storm] == 3, "Five picks resume play without another award")
@@ -174,7 +189,8 @@ func _max_rank() -> void:
 	for tick in 135:
 		await process_frame
 	await _tap(KEY_1)
+	_check(not paused and not fx.visible, "No delay after a new relic")
 	loot.player.take_damage(loot.player.health)
 	for tick in 80:
 		await process_frame
-	_check(paused and not fx.visible and not menu.visible, "Death cancels the finish and keeps results paused")
+	_check(paused and not fx.visible and not menu.visible, "No delayed callback reopens play after death")

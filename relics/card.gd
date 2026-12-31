@@ -18,9 +18,6 @@ func setup_relic(id: int, rank: int, index: int) -> void:
 	rank_text = "RANK  " + Relic.RANKS[rank - 1]
 	accessibility_name = "%d. %s. %s. %s" % [key, title, rank_text, detail]
 
-func icon_center() -> Vector2:
-	return global_position + Vector2(200, 227 - 22 * _lift)
-
 func _draw() -> void:
 	# Keep the existing tag hitboxes, focus lift and number keys.
 	var offset := Vector2.DOWN * (30 - 22 * _lift)

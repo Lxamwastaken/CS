@@ -11,6 +11,7 @@ const RelicCard := preload("res://relics/card.gd")
 @export var choices: int = 3
 
 @onready var reveal: Reveal = $Reveal
+@onready var shade: ColorRect = $Shade
 @onready var buttons: HBoxContainer = $Center/Box/Buttons
 @onready var heading: Label = $Center/Box/Header/Level
 @onready var title: Label = $Center/Box/Title
@@ -24,7 +25,6 @@ func _ready() -> void:
 	visible = false
 	player = get_tree().get_first_node_in_group("player") as Player
 	reveal.finished.connect(_present)
-	reveal.claim_finished.connect(_continue)
 	player.leveled_up.connect(_on_leveled_up)
 	player.died.connect(_cancel_choices)
 	var run := get_tree().get_first_node_in_group(&"run_manager") as RunManager
@@ -47,7 +47,7 @@ func _on_leveled_up(level: int) -> void:
 	pending += 1
 	if pending == 1:
 		_choosing_level = level
-		if not choosing_relic and not reveal.visible:
+		if not choosing_relic:
 			_show_choices()
 
 func _roll_choices(for_level: int) -> Array[Upgrade]:
@@ -74,7 +74,7 @@ func offer_relics(options: Array[int], ranks: Array[int]) -> void:
 	for id in options:
 		var card := RelicCard.new()
 		card.setup_relic(id, ranks[id] + 1, buttons.get_child_count())
-		card.pressed.connect(_pick_relic.bind(id, ranks[id] + 1, card))
+		card.pressed.connect(_pick_relic.bind(id))
 		buttons.add_child(card)
 	heading.text = "PALLBEARER"
 	title.text = "Choose a relic"
@@ -82,17 +82,12 @@ func offer_relics(options: Array[int], ranks: Array[int]) -> void:
 	reveal.play(options)
 	_open()
 
-func _pick_relic(id: int, rank: int, card: RelicCard) -> void:
+func _pick_relic(id: int) -> void:
 	if not choosing_relic or reveal.visible:
 		return
 	choosing_relic = false
 	relic_picked.emit(id)
-	if reveal.skipped:
-		_continue()
-	else:
-		var origin := card.icon_center()
-		$Center.hide()
-		reveal.claim(id, rank, origin)
+	_continue()
 
 func _show_choices() -> void:
 	_clear_buttons()
@@ -103,6 +98,15 @@ func _show_choices() -> void:
 	_open()
 
 func _open() -> void:
+	# Keep the paused arena visible through the opening and the hand.
+	shade.self_modulate.a = 0.4 if choosing_relic else 1.0
+	for label: Label in [heading, title]:
+		if choosing_relic:
+			label.add_theme_constant_override("outline_size", 8)
+			label.add_theme_color_override("font_outline_color", Color("#10232a"))
+		else:
+			label.remove_theme_constant_override("outline_size")
+			label.remove_theme_color_override("font_outline_color")
 	visible = true
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

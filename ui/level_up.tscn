@@ -89,7 +89,7 @@ script = ExtResource("10_reveal")
 [node name="Burst" type="AudioStreamPlayer" parent="Reveal"]
 stream = ExtResource("11_burst")
 volume_db = -10.0
-pitch_scale = 1.1
+pitch_scale = 0.64
 
 [node name="Impact" type="AudioStreamPlayer" parent="Reveal"]
 stream = ExtResource("12_hit")
