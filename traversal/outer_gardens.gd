@@ -31,3 +31,51 @@ func _tile(x: int, z: int) -> Color:
 	if edge + along < 3:
 		return VERDIGRIS
 	return SAND.darkened(posmod(floori(x / 3.0) * 3 + floori(z / 2.0) * 7, 5) * 0.022)
+
+func _ready() -> void:
+	super._ready()
+	var art := preload("res://traversal/terrace_art.gd").new()
+	var fangs := art.fangs()
+	var bell := art.bell()
+	fangs.name = "SlipjawFangs"
+	bell.name = "TollmanBell"
+	$"../SpillwayGardens/Rim/Arch02".add_child(fangs)
+	$"../SpillwayGardens/Rim/Arch03".add_child(bell)
+
+func _inlays(stone: SurfaceTool) -> void:
+	super._inlays(stone)
+	# The long terraces are flat here. Bake both routes into the existing floor
+	# mesh. Offset towards the water to clear the player silhouette.
+	for side in [-1, 1]:
+		_sign(stone, Vector2(-3 + side * 8, -38.25), side * PI / 2)
+		_sign(stone, Vector2(side * 8, 38.25), side * PI / 2)
+		_sign(stone, Vector2(side * 38.25, -13), PI)
+		_sign(stone, Vector2(side * 38.25, 13), 0)
+
+func _sign(stone: SurfaceTool, centre: Vector2, angle: float) -> void:
+	var frame := Transform2D(angle, Vector2(1, 1.45), 0, centre)
+	var floor_y := height_at(Vector3(centre.x, 0, centre.y)) + 0.018
+	var accent := GOLD if centre.x > 0 else Color("#56dbc2")
+	_mosaic(stone, frame, floor_y, INK, [
+		Vector2(-1.6,-1.2), Vector2(0,-1.8), Vector2(1.6,-1.2),
+		Vector2(1.3,1.3), Vector2(0,1.6), Vector2(-1.3,1.3)])
+	_mosaic(stone, frame, floor_y, INK, [
+		Vector2(-1.55,-1.5), Vector2(0,-2.65), Vector2(1.55,-1.5), Vector2(0,-2.0)])
+	var top := floor_y + 0.012
+	if centre.x < 0:
+		for side in [-1, 1]:
+			_mosaic(stone, frame, top, accent, [
+				Vector2(0.25*side,-0.9), Vector2(1.14*side,-0.9),
+				Vector2(0.95*side,0.3), Vector2(0.18*side,1.05), Vector2(0.45*side,0.14)])
+	else:
+		_mosaic(stone, frame, top, accent, [
+			Vector2(-1.15,0.54), Vector2(-0.76,0.12), Vector2(-0.61,-0.69),
+			Vector2(0,-1.1), Vector2(0.61,-0.69), Vector2(0.76,0.12), Vector2(1.15,0.54)])
+		_mosaic(stone, frame, top, accent, [Vector2(-0.35,0.68), Vector2(0.35,0.68), Vector2(0,1.12)])
+
+func _mosaic(stone: SurfaceTool, frame: Transform2D, y: float, tint: Color, shape: PackedVector2Array) -> void:
+	var points := frame * shape
+	stone.set_color(tint)
+	stone.set_normal(Vector3.UP)
+	for i in Geometry2D.triangulate_polygon(points):
+		stone.add_vertex(Vector3(points[i].x, y, points[i].y))

@@ -27,7 +27,7 @@ scale = Vector3(1.6, 1.6, 1.6)
 script = ExtResource("2_terraces")
 
 [node name="Runup" parent="Hint"]
-text = "Gold chest ahead. Follow the jade path to either shrine."
+text = "Gold ahead. Jade fangs for Slipjaw. Bell for Tollman."
 
 [node name="Shrines" parent="."]
 altar_sites = PackedVector2Array(37, 0, -37, 0)

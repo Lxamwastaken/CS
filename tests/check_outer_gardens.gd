@@ -8,6 +8,7 @@ var player: Player
 var routes: Routes
 var loot: Chests
 var failures := 0
+var west_guided := false
 
 func _initialize() -> void:
 	_test.call_deferred()
@@ -37,6 +38,9 @@ func _walk(code: Key, axis: int, target: float) -> void:
 	_key(code, true)
 	for tick in 650:
 		await physics_frame
+		if routes.prompt.visible and routes.prompt.text.contains("Slipjaw") and player.position.x < 0:
+			if player.position.distance_to(routes.altars[1].position) > 20:
+				west_guided = true
 		if paused or (target - player.position[axis]) * sign_before <= 0:
 			break
 	_key(code, false)
@@ -57,6 +61,14 @@ func _test() -> void:
 	player = routes.player
 	loot = current_scene.get_node("Relics") as Chests
 	routes.spawner.timer.stop()
+	# Even at the wall the chase camera must stay in front of the new art.
+	var lens := player.get_node("CameraPivot/Camera3D") as Camera3D
+	var reach := routes.course.half_extent + lens.position.length() + absf(lens.h_offset)
+	var rim := current_scene.get_node("SpillwayGardens/Rim")
+	var west := rim.get_node("Arch02/SlipjawFangs") as MeshInstance3D
+	var east := rim.get_node("Arch03/TollmanBell") as MeshInstance3D
+	_check(west.is_visible_in_tree() and (west.global_transform * west.get_aabb()).end.x < -reach, "Fangs clear the camera")
+	_check(east.is_visible_in_tree() and (east.global_transform * east.get_aabb()).position.x > reach, "Bell clears the camera")
 	player.pickup_range = 0.0
 	loot._rng.seed = 42
 	for tick in 15:
@@ -91,9 +103,10 @@ func _test() -> void:
 	_key(KEY_S, true)
 	await _walk(KEY_A, Vector3.AXIS_X, -37)
 	_key(KEY_S, false)
+	_check(west_guided, "Identify Slipjaw while still more than 20 m away")
 	await _challenge(1, Visitor.Species.SLIPJAW)
 	await _walk(KEY_D, Vector3.AXIS_X, 37)
-	_check(routes.prompt.visible and routes.prompt.text.begins_with("Optional shrine"), "Guide at the east bend")
+	_check(routes.prompt.visible and routes.prompt.text.contains("Tollman"), "Identify Tollman at the east bend")
 	await _challenge(0, Visitor.Species.TOLLMAN)
 	_check(routes.spent == [true, true] and player.level == 3, "One choice per detour")
 	_check(routes.player.auto_attack.bonus_targets == 2, "Twin jade still applies")
@@ -119,6 +132,13 @@ func _test() -> void:
 func _challenge(index: int, species: int) -> void:
 	await _walk(KEY_S if index == 1 else KEY_W, Vector3.AXIS_Z, 0)
 	_check(routes.prompt.visible and routes.active == -1, "Walk onto shrine without starting it")
+	var limit := routes.spawner.max_enemies
+	routes.spawner.max_enemies = 0
+	await _tap(KEY_E)
+	var name_at_gate := "Tollman" if index == 0 else "Slipjaw"
+	_check(routes.active == -1 and routes.prompt.text.contains(name_at_gate), "Blocked challenge still names the keeper")
+	routes.spawner.max_enemies = limit
+	await physics_frame
 	print(routes.prompt.text, " at ", player.position, " after ", routes.run.elapsed, " s")
 	await _tap(KEY_E)
 	if not is_instance_valid(routes.keeper):
