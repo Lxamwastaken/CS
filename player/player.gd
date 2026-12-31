@@ -4,6 +4,7 @@ extends CharacterBody3D
 const JUMP_BUFFER := 0.12
 const FLOOR_GRACE := 0.08
 const SLIDE_TIME := 0.35
+const SlidePose := preload("res://player/slide_pose.gd")
 
 @export var speed: float = 9.0
 @export var fall_acceleration: float = 62.0
@@ -37,6 +38,7 @@ var _slide_direction := Vector3.ZERO
 var _bank_speed := 0.0
 
 func _ready() -> void:
+	add_child(SlidePose.new())
 	xp_needed = level_cost(level)
 	if quick_start:
 		auto_attack.timer.wait_time = 0.40
@@ -72,7 +74,6 @@ func _physics_process(delta: float) -> void:
 		_bank_speed = maxf(0.0, planar.dot(wish)) if carve else 0.0
 		_slide_direction = wish.normalized()
 		sliding = true
-		thief.call("dash")
 
 	if sliding:
 		# A small amount of steering, with no invulnerability or stacking speed.
@@ -103,8 +104,6 @@ func _physics_process(delta: float) -> void:
 		_floor_grace = 0.0
 		velocity.y = jump_impulse
 		sliding = false
-		if thief.get("action") == "Dash":
-			thief.set("action_time", 0.0)
 	elif not is_on_floor():
 		var rising := velocity.y > 0.0 and Input.is_action_pressed("jump")
 		velocity.y -= (43.0 if rising else fall_acceleration) * delta
