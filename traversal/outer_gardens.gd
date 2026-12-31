@@ -23,7 +23,7 @@ func _tile(x: int, z: int) -> Color:
 	var edge := absf(across - 37) if along <= 24 else absf(across + along - 61) * 0.7
 	if is_equal_approx(edge, 3.5):
 		return GOLD if int(along) % 8 == 0 else VERDIGRIS
-	# Offset the north medallion to line up with the launch and first chest.
+	# The north medallion lines up with the jump even when the chest moves.
 	if z < -30 and absi(x) < 10:
 		along = absf(x + 3.5)
 	if edge + along == 3 or (edge == 0.5 and along < 1):

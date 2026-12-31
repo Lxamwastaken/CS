@@ -10,8 +10,9 @@ const SITES := [Vector2(-3, 22), Vector2(16, -1), Vector2(-16, -20),
 const ELITE_TIMES := [120, 300]
 const REACH := 2.7
 
-## World X/Z. An opening chest consumes the first of the six timed slots.
-@export var sites := PackedVector2Array(SITES)
+## One position per region per run. The first region supplies the opening chest.
+## The original courts fall back to their six fixed sites.
+@export var regions: Array[PackedVector2Array] = []
 @export var opening_chest := false
 
 @onready var shrines := get_node_or_null("../Shrines") as Shrines
@@ -24,6 +25,7 @@ const REACH := 2.7
 @onready var inventory: HBoxContainer = $Guide/Inventory
 var chests: Array[MeshInstance3D] = []
 var _sites: Array[Vector2] = []
+var _due := 60.0
 var _drops := 0
 var _rng := RandomNumberGenerator.new()
 
@@ -31,16 +33,28 @@ func _ready() -> void:
 	choices.relic_picked.connect(_equip)
 	run.run_won.connect(prompt.hide)
 	player.died.connect(prompt.hide)
-	_sites.assign(sites)
+	_sites = _layout(RandomNumberGenerator.new())
 	if opening_chest and not _sites.is_empty():
-		var first: Vector2 = _sites.pop_front()
-		_spawn(Vector3(first.x, 0, first.y))
+		_place(0)
+
+func _layout(rng: RandomNumberGenerator) -> Array[Vector2]:
+	var points: Array[Vector2] = []
+	if regions.is_empty():
+		points.assign(SITES)
+	else:
+		for region in regions:
+			points.append(region[rng.randi_range(0, region.size() - 1)])
+	return points
+
+func _place(index: int) -> void:
+	var spot: Vector2 = _sites.pop_at(index)
+	_due += 90.0
+	_spawn(Vector3(spot.x, 0, spot.y))
 
 func _physics_process(_delta: float) -> void:
 	if not run.running or get_tree().paused:
 		return
-	var due := 60 + (sites.size() - _sites.size()) * 90
-	if not run.frenzy and not _sites.is_empty() and run.elapsed >= due:
+	if not run.frenzy and not _sites.is_empty() and run.elapsed >= _due:
 		# Keep site and reward rolls independent of enemy spawns and charm hands.
 		var options: Array[int] = []
 		for i in _sites.size():
@@ -48,8 +62,7 @@ func _physics_process(_delta: float) -> void:
 			if site.distance_to(Vector2(player.position.x, player.position.z)) >= 10.0:
 				options.append(i)
 		var index := 0 if options.is_empty() else options[_rng.randi_range(0, options.size() - 1)]
-		var spot: Vector2 = _sites.pop_at(index)
-		_spawn(Vector3(spot.x, 0, spot.y))
+		_place(index)
 	if chests.is_empty():
 		return
 	var nearest := chests[0]
@@ -123,11 +136,7 @@ func _open(chest: MeshInstance3D) -> void:
 		hand.append(pool.pop_at(_rng.randi_range(0, pool.size() - 1)))
 	chests.erase(chest)
 	prompt.hide()
-	var open := chest.create_tween()
-	open.tween_property(chest.get_node("Lid"), "rotation:x", -1.83, 0.34)
-	open.tween_interval(0.5)
-	open.tween_callback(chest.queue_free)
-	$Chime.play()
+	chest.queue_free()
 	choices.offer_relics(hand, effects.ranks)
 
 func _equip(id: int) -> void:

@@ -4,11 +4,13 @@ signal charm_picked(upgrade: Upgrade)
 signal relic_picked(id: int)
 
 const Charm := preload("res://ui/charm.gd")
+const Reveal := preload("res://relics/reveal.gd")
 const RelicCard := preload("res://relics/card.gd")
 
 @export var pool: Array[Upgrade] = []
 @export var choices: int = 3
 
+@onready var reveal: Reveal = $Reveal
 @onready var buttons: HBoxContainer = $Center/Box/Buttons
 @onready var heading: Label = $Center/Box/Header/Level
 @onready var title: Label = $Center/Box/Title
@@ -21,6 +23,7 @@ var choosing_relic := false
 func _ready() -> void:
 	visible = false
 	player = get_tree().get_first_node_in_group("player") as Player
+	reveal.finished.connect(_present)
 	player.leveled_up.connect(_on_leveled_up)
 	player.died.connect(_cancel_choices)
 	var run := get_tree().get_first_node_in_group(&"run_manager") as RunManager
@@ -28,6 +31,7 @@ func _ready() -> void:
 		run.run_won.connect(_cancel_choices)
 
 func _cancel_choices() -> void:
+	reveal.cancel()
 	pending = 0
 	choosing_relic = false
 	hide()
@@ -73,10 +77,12 @@ func offer_relics(options: Array[int], ranks: Array[int]) -> void:
 		buttons.add_child(card)
 	heading.text = "ANCIENT CHEST"
 	title.text = "Choose a relic"
+	$Center.hide()
+	reveal.play(options)
 	_open()
 
 func _pick_relic(id: int) -> void:
-	if not choosing_relic:
+	if not choosing_relic or reveal.visible:
 		return
 	choosing_relic = false
 	relic_picked.emit(id)
@@ -94,11 +100,16 @@ func _open() -> void:
 	visible = true
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if not reveal.visible:
+		_present()
+
+func _present() -> void:
+	$Center.show()
 	(buttons.get_child(0) as Control).grab_focus()
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	var input := event as InputEventKey
-	if not visible or not input or not input.pressed or input.echo:
+	if not visible or reveal.visible or not input or not input.pressed or input.echo:
 		return
 	var slot := int(input.keycode) - KEY_1
 	if slot >= 0 and slot < buttons.get_child_count():

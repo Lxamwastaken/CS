@@ -85,13 +85,15 @@ After importing the project, run `godot --headless --fixed-fps 60 --script res:/
 
 Choose **Outer Gardens** to try a 96 × 96 m course around the High Road jump. **Begin run** and **High Road** still use the 60 × 60 m court.
 
-1. Take the jump or go around it. Continue straight north to the gold beam and press **E**. This uses the first of six chest slots early. The next timed chest arrives at 2:30.
+1. Take the jump or go around it. Look for the gold beam along the north terrace and press **E**. Each run picks one of three spots in each of six regions. The north chest uses the first slot early. The next timed chest arrives at 2:30.
 2. Follow the **jade fangs** west for the Crowned Slipjaw or the **gold bell** east for the Crowned Tollman. Match the paving to the arch across the water. Press **E** at the small shrine on the terrace to start the fight. If both pursuer slots are full, clear one first.
 3. Keep moving while the waves continue. Beat the keeper and follow the jade chest cue south for a charm and 18 seconds of Twin jade. You can pass either shrine without starting a fight.
 
 Compare a lap around the terraces with a shortcut through the centre. Check whether the shrines are easy to spot in a crowd and whether the corners make it too easy to outrun enemies.
 
-Run `godot --headless --fixed-fps 60 --script res://tests/check_outer_gardens.gd` to exercise the jump, chest, both encounters and retry.
+On all three maps, opening a gold chest pauses combat. Watch the three relics fly out or press **Space** or click to skip. Then press **1**, **2** or **3** or click a card to take that relic. Skipping keeps the same choices.
+
+Run `godot --headless --fixed-fps 60 --script res://tests/check_outer_gardens.gd` to exercise the jump, chest, both encounters and retry. Use `res://tests/check_chest_reveal.gd` for the layout and opening sequence.
 
 ### High Road pacing
 

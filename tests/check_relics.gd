@@ -120,6 +120,8 @@ func _chests() -> void:
 		if i == 0:
 			player.add_xp(player.xp_for_levels(5))
 			_check(menu.choosing_relic and menu.pending == 5, "Boss XP waits behind a relic")
+		await _tap(KEY_SPACE)
+		_check(paused and menu.choosing_relic and not menu.reveal.visible, "Skip without picking a relic")
 		await _tap(KEY_2)
 		if i == 0:
 			for pick in 5:
