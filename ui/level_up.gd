@@ -24,6 +24,7 @@ func _ready() -> void:
 	visible = false
 	player = get_tree().get_first_node_in_group("player") as Player
 	reveal.finished.connect(_present)
+	reveal.claim_finished.connect(_continue)
 	player.leveled_up.connect(_on_leveled_up)
 	player.died.connect(_cancel_choices)
 	var run := get_tree().get_first_node_in_group(&"run_manager") as RunManager
@@ -46,7 +47,7 @@ func _on_leveled_up(level: int) -> void:
 	pending += 1
 	if pending == 1:
 		_choosing_level = level
-		if not choosing_relic:
+		if not choosing_relic and not reveal.visible:
 			_show_choices()
 
 func _roll_choices(for_level: int) -> Array[Upgrade]:
@@ -73,7 +74,7 @@ func offer_relics(options: Array[int], ranks: Array[int]) -> void:
 	for id in options:
 		var card := RelicCard.new()
 		card.setup_relic(id, ranks[id] + 1, buttons.get_child_count())
-		card.pressed.connect(_pick_relic.bind(id))
+		card.pressed.connect(_pick_relic.bind(id, ranks[id] + 1, card))
 		buttons.add_child(card)
 	heading.text = "ANCIENT CHEST"
 	title.text = "Choose a relic"
@@ -81,12 +82,17 @@ func offer_relics(options: Array[int], ranks: Array[int]) -> void:
 	reveal.play(options)
 	_open()
 
-func _pick_relic(id: int) -> void:
+func _pick_relic(id: int, rank: int, card: Control) -> void:
 	if not choosing_relic or reveal.visible:
 		return
 	choosing_relic = false
 	relic_picked.emit(id)
-	_continue()
+	if reveal.skipped:
+		_continue()
+	else:
+		var origin := card.get_global_rect().get_center() + Vector2.UP * 78
+		$Center.hide()
+		reveal.claim(id, rank, origin)
 
 func _show_choices() -> void:
 	_clear_buttons()
