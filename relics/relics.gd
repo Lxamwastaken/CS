@@ -10,6 +10,11 @@ const SITES := [Vector2(-3, 22), Vector2(16, -1), Vector2(-16, -20),
 const ELITE_TIMES := [120, 300]
 const REACH := 2.7
 
+## World X/Z. An opening chest consumes the first of the six timed slots.
+@export var sites := PackedVector2Array(SITES)
+@export var opening_chest := false
+
+@onready var shrines := get_node_or_null("../Shrines") as Shrines
 @onready var run: RunManager = $"../RunManager"
 @onready var player: Player = $"../Player"
 @onready var choices: Choices = $"../level_up"
@@ -18,7 +23,7 @@ const REACH := 2.7
 @onready var prompt: Label = $Guide/Nearest
 @onready var inventory: HBoxContainer = $Guide/Inventory
 var chests: Array[MeshInstance3D] = []
-var _sites := SITES.duplicate()
+var _sites: Array[Vector2] = []
 var _drops := 0
 var _rng := RandomNumberGenerator.new()
 
@@ -26,11 +31,15 @@ func _ready() -> void:
 	choices.relic_picked.connect(_equip)
 	run.run_won.connect(prompt.hide)
 	player.died.connect(prompt.hide)
+	_sites.assign(sites)
+	if opening_chest and not _sites.is_empty():
+		var first: Vector2 = _sites.pop_front()
+		_spawn(Vector3(first.x, 0, first.y))
 
 func _physics_process(_delta: float) -> void:
 	if not run.running or get_tree().paused:
 		return
-	var due := 60 + (SITES.size() - _sites.size()) * 90
+	var due := 60 + (sites.size() - _sites.size()) * 90
 	if not run.frenzy and not _sites.is_empty() and run.elapsed >= due:
 		# Keep site and reward rolls independent of enemy spawns and charm hands.
 		var options: Array[int] = []
@@ -91,8 +100,8 @@ func on_enemy_defeated(enemy: Enemy) -> void:
 		return
 	var spot := Vector2(enemy.global_position.x, enemy.global_position.z)
 	# Do not let the shared E key offer two different rewards at one location.
-	if course:
-		for point: Vector2 in Shrines.ALTARS + Shrines.CACHES:
+	if shrines:
+		for point: Vector2 in shrines.altar_sites + shrines.cache_sites:
 			if spot.distance_to(point) < 7.0:
 				return
 	for point: Vector2 in _sites:
