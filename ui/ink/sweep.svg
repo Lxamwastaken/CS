@@ -1,16 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="440" viewBox="0 0 256 220">
   <defs>
-    <g id="kunai" stroke="#102f36" stroke-linejoin="round" stroke-width="9">
-      <path fill="#ffbd40" d="M-9-12H9V21H-9Z"/>
-      <path fill="#fff5d6" d="M0-135L33-57L0-8L-33-57Z"/>
-      <path fill="#49bfab" stroke="none" d="M0-122L28-57L0-16Z"/>
+    <g id="kunai">
+      <path fill="#322635" d="M-7 30L-11-37L-31-69L0-144L28-64L10-37L8 30Z"/>
+      <path fill="#9bbcb4" d="M0-144L-31-69L-11-37L0-49Z"/>
+      <path fill="#fcf1d5" d="M0-144L-31-69L-11-37L-22-68Z"/>
+      <path fill="#4b6371" d="M0-144L28-64L10-37L0-49Z"/>
+      <path fill="#1b2d3b" d="M0-144L18-65L0-49Z"/>
+      <path fill="#a9532c" d="M-16-39H14V-24H-16Z"/>
+      <path fill="#f9b462" d="M-16-39H-3V-24H-16Z"/>
     </g>
   </defs>
-  <g transform="translate(128 167)">
-    <use xlink:href="#kunai" transform="rotate(-51) scale(.9)"/>
-    <use xlink:href="#kunai" transform="rotate(51) scale(.9)"/>
-    <use xlink:href="#kunai" y="-15"/>
-    <circle r="24" fill="#ef532e" stroke="#102f36" stroke-width="9"/>
-    <circle r="9" fill="#102f36"/>
+  <g transform="translate(128 158)">
+    <use xlink:href="#kunai" transform="rotate(-53) scale(.92)"/>
+    <use xlink:href="#kunai" transform="rotate(53) scale(.92)"/>
+    <use xlink:href="#kunai"/>
+    <path fill="#743329" d="M-29-17H27L19 37L-6 51L-24 24Z"/>
+    <path fill="#cb6335" d="M-29-17L27-11L23 2L-24-5ZM-25 4L24 11L20 25L-22 14Z"/>
+    <path fill="#f0bc7b" d="M-29-17L-17-16L-10 34L-24 24Z"/>
   </g>
 </svg>

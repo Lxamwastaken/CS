@@ -4,11 +4,7 @@ const SUN := Color("#ffce50")
 const ARC := Color("#75fff6")
 
 func chest() -> MeshInstance3D:
-	var body := coffer()
-	var cover := lid()
-	cover.name = "Lid"
-	body.add_child(cover)
-	cover.position = Vector3(0, 0.72, -0.55)
+	var body := preload("res://relics/coffin.gd").build()
 	_begin()
 	_block(Vector3.ZERO, Vector3(0.08, 0.37, 0.08), GOLD, 6.0)
 	_block(Vector3.UP * 0.37, Vector3(0.48, 0.43, 0.48), SUN, 0.04)

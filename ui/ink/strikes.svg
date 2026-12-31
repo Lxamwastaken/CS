@@ -1,8 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="440" viewBox="0 0 256 220">
-  <g fill="#ee532d" stroke="#102f36" stroke-width="9" stroke-linejoin="round">
-    <path d="M14 116L73 31H114L35 116Z"/>
-    <path d="M47 154L130 35H175L74 154Z"/>
-    <path d="M84 187L189 38H236L117 187Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="440" viewBox="0 0 256 220">
+  <defs>
+    <g id="talon">
+      <path fill="#7f573b" d="M0 0L33-14L52 3L47 78L24 149L7 71Z"/>
+      <path fill="#ceb087" d="M0 0L33-14L28 66L24 149L7 71Z"/>
+      <path fill="#fff2ce" d="M0 0L13-5L15 69L24 149L7 71Z"/>
+      <path fill="#392f3b" d="M5 2L-3-31L42-42L57-13L52 17L2 20Z"/>
+      <path fill="#635061" d="M-3-31L42-42L57-13L12-6Z"/>
+      <path fill="#b46539" d="M1 7L55 0L53 17L2 20Z"/>
+      <path fill="#ffbd71" d="M1 7L14 6L14 19L2 20Z"/>
+    </g>
+  </defs>
+  <g transform="translate(146 77) rotate(32)">
+    <use xlink:href="#talon" transform="translate(-85 6) scale(.77)"/>
+    <use xlink:href="#talon" x="-29"/>
+    <use xlink:href="#talon" transform="translate(32 -9) scale(.84)"/>
   </g>
-  <path fill="#ffc444" d="M106 181L197 43H226L114 181Z"/>
 </svg>

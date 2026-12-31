@@ -1,59 +1,97 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="3072" height="440" viewBox="0 0 1536 220">
-  <!-- One 256 by 220 cell per relic, in Relic enum order. -->
+  <!-- The atlas order follows Relic. Cool steel, worn brass and cut bone. -->
   <defs>
-    <g id="blade">
-      <path fill="#ee532d" d="M-76-57Q-24-133 61-91Q-22-112-76-57Z"/>
-      <path fill="#fff4ce" stroke="#102f36" stroke-width="9" stroke-linejoin="round" d="M-6-28Q35-29 61-77Q-8-100-42-54L-32-55Z"/>
-      <path fill="#46beae" d="M-32-57Q-5-77 49-75Q25-41-4-34Z"/>
+    <g id="knife">
+      <path fill="#2b2030" d="M-13-17L-27-58L7-105L23-50L10-17Z"/>
+      <path fill="#90b1ad" d="M-13-23L-27-58L7-105L17-50Z"/>
+      <path fill="#fff1cb" d="M-27-58L7-105L-17-58L-12-27Z"/>
+      <path fill="#465869" d="M-10-54L7-105L17-50L-13-23Z"/>
+      <path fill="#342d3c" d="M1-54L7-105L17-50Z"/>
+      <path fill="#b16135" d="M-21-33L21-26L19-13L-23-20Z"/>
+      <path fill="#ffc585" d="M-21-33L-8-31L-10-18L-23-20Z"/>
     </g>
-    <g id="link" fill="none" stroke-linecap="round">
-      <path stroke="#102f36" stroke-width="44" d="M24-35H-18A35 35 0 0 0-18 35H24"/>
-      <path stroke="#57c6af" stroke-width="23" d="M24-35H-18A35 35 0 0 0-18 35H24"/>
-      <path stroke="#fff4ce" stroke-width="8" d="M20-39H-18Q-42-38-52-18"/>
+    <g id="iron">
+      <path fill="#272532" fill-rule="evenodd" d="M-53-49L-30-73H28L50-55L53-5L27 22H-27L-53-3ZM-24-39L-22-10L-13-4H13L23-14L22-42L13-50H-12Z"/>
+      <path fill="#827784" d="M-52-8L-53-49L-30-73H28L46-55L28-57L-20-58L-36-39L-37-10Z"/>
+      <path fill="#c0c1b3" d="M-53-49L-30-73H-7L-28-66L-44-42L-40-19Z"/>
+      <path fill="#57505e" d="M-37-10L-20 5H23L36-11L35-48L50-55L53-5L27 22H-27L-53-3Z"/>
+      <path fill="#9da6a6" d="M-22-10L-13-4H13L23-14L25-1L14 8H-17Z"/>
     </g>
   </defs>
   <!-- Razor Feather -->
-  <g stroke-linejoin="round" stroke-linecap="round">
-    <path fill="#fff6d8" stroke="#102f36" stroke-width="10" d="M65 161Q53 57 218 19L199 72L166 88L189 88L157 126L124 132L139 139Q107 166 65 161Z"/>
-    <path fill="#49bfab" d="M72 154L206 32L194 68L150 93L178 93L155 121L103 131L130 140Q100 158 72 154Z"/>
-    <path fill="none" stroke="#102f36" stroke-width="10" d="M37 196Q90 132 178 64"/>
-    <path fill="#ef532e" stroke="#102f36" stroke-width="7" d="M40 147L86 180L75 192L30 158Z"/>
+  <g>
+    <path fill="#322433" d="M28 195L63 146L65 99L90 65L125 47L128 55L147 35L231 12L212 76L185 104L158 111L168 116L122 148L78 158L38 203Z"/>
+    <path fill="#42706d" d="M63 146L65 99L90 65L120 48L111 76L141 38L231 12L123 110Z"/>
+    <path fill="#8aafa1" d="M63 146L65 99L90 65L75 102ZM112 76L140 38L231 12L145 50Z"/>
+    <path fill="#223d48" d="M71 143L231 12L202 76L155 99L182 95L142 126L83 154Z"/>
+    <path fill="#58837a" d="M100 130L170 71L136 109L182 95L142 121Z"/>
+    <path fill="#dbbe8d" d="M31 192L99 114L218 22L108 122L37 199Z"/>
+    <path fill="#fff4d4" d="M31 192L99 114L218 22L104 118Z"/>
+    <path fill="#86442b" d="M52 126L92 155L80 172L40 144Z"/>
+    <path fill="#e39858" d="M52 126L82 148L68 161L40 144ZM46 160L61 171L56 178L40 166Z"/>
+    <path fill="#f8d894" d="M52 126L60 132L48 149L40 144Z"/>
   </g>
   <!-- Storm Pendant -->
-  <g transform="translate(256)" stroke="#102f36" stroke-width="10" stroke-linejoin="round">
-    <circle cx="153" cy="38" r="21" fill="#ffb632"/>
-    <circle cx="153" cy="38" r="8" fill="#102f36" stroke="none"/>
-    <path fill="#ffb632" d="M123 50H177L143 99H198L87 205L111 133H58Z"/>
-    <path fill="#ffefaf" stroke="none" d="M125 55H153L92 125L68 128Z"/>
-    <path fill="#ed5727" stroke="none" d="M127 110L181 108L99 188L137 123Z"/>
+  <g transform="translate(256)">
+    <path fill="#482f32" d="M53 18L111 70L135 71L193 14L169 19L125 50L79 23Z"/>
+    <path fill="#c37c44" d="M102 39L126 19L153 34L155 74L106 75ZM115 45V60H140V43L127 32Z" fill-rule="evenodd"/>
+    <path fill="#f7c485" d="M102 39L126 19L153 34L127 27L113 45Z"/>
+    <path fill="#4a2a26" d="M45 86L114 50L177 62L206 95L131 214L57 131Z"/>
+    <path fill="#b66c36" d="M45 86L114 50L177 62L204 88L129 203L56 126Z"/>
+    <path fill="#e8ad66" d="M45 86L114 50L177 62L115 66L69 92L56 126Z"/>
+    <path fill="#713b26" d="M129 203L127 183L181 94L204 88Z"/>
+    <path fill="#203130" d="M62 91L114 65L171 74L187 92L128 182L71 122Z"/>
+    <path fill="#32615a" d="M62 91L114 65L171 74L127 101L71 122Z"/>
+    <path fill="#18202b" d="M127 101L187 92L128 182Z"/>
+    <path fill="#f1882f" d="M129 72L159 76L134 108L154 110L100 159L119 120L97 119Z"/>
+    <path fill="#ffe5a4" d="M129 72L145 74L112 114L139 114L106 151L119 120L97 119Z"/>
   </g>
   <!-- Orbiting Blades -->
-  <g transform="translate(640 110)">
-    <use xlink:href="#blade"/>
-    <use xlink:href="#blade" transform="rotate(120)"/>
-    <use xlink:href="#blade" transform="rotate(240)"/>
-    <circle r="28" fill="#ffb632" stroke="#102f36" stroke-width="10"/>
-    <circle r="11" fill="#102f36"/>
+  <g transform="translate(640 110) rotate(18)">
+    <use xlink:href="#knife"/><use xlink:href="#knife" transform="rotate(120)"/><use xlink:href="#knife" transform="rotate(240)"/>
+    <path fill="#773f28" d="M-30-15L-19-29L15-30L34-12L26 20L-5 32L-33 14Z"/>
+    <path fill="#cb8140" d="M-30-15L-19-29L15-30L34-12L10-18L-12-16L-19 11L-5 32L-33 14Z"/>
+    <path fill="#ffda91" d="M-30-15L-19-29L15-30L-14-23L-19-11Z"/>
+    <path fill="#252330" d="M-12-14L10-16L17 0L6 15L-12 11L-17 1Z"/>
   </g>
   <!-- Chain Reaction -->
-  <g transform="translate(896 110) rotate(-38)">
-    <use xlink:href="#link" x="-48"/>
-    <use xlink:href="#link" x="-48" transform="rotate(180)"/>
-    <path fill="#ffb632" stroke="#102f36" stroke-width="6" stroke-linejoin="round" d="M0-67L11-11L48 0L11 11L0 67L-11 11L-48 0L-11-11Z"/>
+  <g transform="translate(896 110) rotate(46)">
+    <use xlink:href="#iron" transform="translate(0 -35)"/>
+    <use xlink:href="#iron" transform="rotate(180) translate(0 -35)"/>
+    <path fill="#552c23" d="M-18-39L1-59L19-41L14 12L5 11L18 39L-2 61L-18 41L-11-9L2-9Z"/>
+    <path fill="#ce7430" d="M-18-39L1-59L19-41L1-44L8-8L-11-9ZM-18 41L-11 2L12 5L3 46L-2 61Z"/>
+    <path fill="#ffd58d" d="M-18-39L1-59L-7-39L0-11L-11-9ZM-11 2L12 5L-4 11L-18 41Z"/>
+    <path fill="#ea6826" d="M-18-25L-31-49L-21-47ZM17-17L34-31L28-16ZM-24 7L-39-13L-28-9Z"/>
   </g>
   <!-- Earthbreaker -->
-  <g transform="translate(1139 118) scale(0.9) rotate(38)" stroke="#102f36" stroke-width="10" stroke-linejoin="round">
-    <path fill="#ef532e" d="M-16-46H16V104L-16 114Z"/>
-    <path fill="#60c2a3" d="M-80-75H80L93-53V-9L78 7H-78L-93-9V-53Z"/>
-    <path fill="#276563" stroke="none" d="M-88-17H88V-10L76 2H-76L-88-10Z"/>
-    <path fill="#ffbf42" d="M-24-80H24V12H-24Z"/>
-    <path fill="#fff6d8" stroke="none" d="M-77-69H-29V-57H-82ZM29-69H77L82-57H29Z"/>
+  <g transform="translate(1141 118) scale(.91) rotate(38)">
+    <path fill="#4a2925" d="M-15-34H15V91L10 108L-15 104Z"/>
+    <path fill="#945337" d="M-15-8H-3V89L-15 104Z"/>
+    <path fill="#2a2737" d="M-19 32L19 23V88L-19 94Z"/>
+    <path fill="#786274" d="M-18 39L15 32L-18 51ZM-18 61L15 54L-18 73Z"/>
+    <path fill="#d97d37" d="M-19 90L17 84V101L-18 107Z"/>
+    <path fill="#201f2c" d="M-96-56L-73-82H64L91-65V-9L69 14H-80L-96-2Z"/>
+    <path fill="#3d6260" d="M-96-56L73-57V-4H-96Z"/>
+    <path fill="#859a8e" d="M-96-56L-73-82H64L91-65L73-57Z"/>
+    <path fill="#192835" d="M-15-56L-28-34L-18-34L-43-7L-33-29L-43-29ZM73-57L91-65V-9L73-4Z"/>
+    <path fill="#98532e" d="M-69-58L-47-82H-26L-47-57V-3L-29 14H-49L-69-3ZM34-57L49-82H64L57-57V-3L43 14H23L34-3Z"/>
+    <path fill="#eb9d58" d="M-69-58H-47V-3H-69ZM34-57H57V-3H34Z"/>
+    <path fill="#ffda99" d="M-69-58L-47-82H-26L-47-57ZM34-57L49-82H64L57-57Z"/>
   </g>
   <!-- Phantom Cloak -->
-  <g transform="translate(1280)" stroke="#102f36" stroke-linejoin="round" stroke-width="10">
-    <path fill="#3c9689" d="M30 193Q65 158 72 88Q76 39 130 16Q190 44 187 105L175 125Q220 145 222 196L164 175L133 197L96 175Z"/>
-    <path fill="#102f36" d="M94 106Q91 74 130 49Q164 68 165 105L130 132Z"/>
-    <path fill="#ffdb7a" stroke="none" d="M103 83L123 89L118 99L106 96ZM157 83L137 89L142 99L154 96Z"/>
-    <path fill="#ee512d" stroke-width="8" d="M69 105L129 122L187 101L195 125L130 151L63 129Z"/>
+  <g transform="translate(1280)">
+    <path fill="#1c1726" d="M78 112L71 72L96 34L145 12L181 57L187 97L175 119L206 136L232 200L162 185L114 207L78 183L20 202L48 140Z"/>
+    <path fill="#325556" d="M78 112L71 72L96 34L145 12L181 57L187 97L162 61L133 50L99 77L86 118Z"/>
+    <path fill="#609584" d="M71 72L96 34L145 12L112 45L86 118Z"/>
+    <path fill="#20373e" d="M145 12L181 57L187 97L162 61L133 50Z"/>
+    <path fill="#0e101c" d="M95 102L106 77L134 58L159 74L164 98L130 139Z"/>
+    <path fill="#efb269" d="M105 85L123 92L120 97L109 94ZM156 83L138 92L141 98L153 93Z"/>
+    <path fill="#306260" d="M20 202L48 140L78 112L128 146L105 190L78 176ZM134 145L175 110L206 136L232 200L176 166L182 186Z"/>
+    <path fill="#4d8276" d="M20 202L48 140L78 112L58 150L105 132L71 161ZM176 112L206 136L146 142Z"/>
+    <path fill="#474051" d="M128 146L114 207L162 185Z"/>
+    <path fill="#944126" d="M65 103L130 127L187 93L181 122L129 157L62 124Z"/>
+    <path fill="#de7941" d="M65 103L130 127L187 93L143 133L111 133Z"/>
+    <path fill="#ffd492" d="M109 134L131 117L146 134L127 156Z"/>
+    <path fill="#ad6337" d="M131 117L146 134L127 156Z"/>
   </g>
 </svg>
