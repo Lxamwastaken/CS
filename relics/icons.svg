@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="3072" height="440" viewBox="0 0 1536 220">
+  <defs>
+    <g id="sun">
+      <path fill="#ba672b" d="M31 123A98 98 0 1 0 212 65L196 45 55 64Z"/>
+      <path fill="#efb84b" d="M30 112A98 98 0 0 1 218 69L207 60Q252 163 137 203Q48 203 30 112"/>
+      <path fill="#ffdf8a" d="M44 86A88 88 0 0 1 207 66L170 43 136 37 85 48ZM14 59L109 107 3 79 25 80ZM250 120L168 134 235 135 218 131Z"/>
+      <path fill="#ac321f" d="M117 166C80 134 45 197 7 166L17 184 6 196C55 217 76 165 117 188L144 189C182 162 198 217 250 182L230 180 245 160C205 193 177 132 136 168Z"/>
+      <path fill="#ef4c23" d="M112 166C78 138 52 198 10 169L27 190C59 197 81 152 112 176ZM143 165C176 131 213 198 244 161L219 190C182 186 178 152 143 177Z"/>
+      <path fill="#19393d" d="M30 117Q100 169 226 110L215 147 156 189 129 210 48 152Z"/>
+      <path fill="#ffebad" d="M207 20L212 34 226 38 212 42 207 57 203 42 188 38 203 34ZM41 123L45 131 54 134 45 136 41 146 38 136 28 134 38 131Z"/>
+    </g>
+    <g id="knife">
+      <path fill="#153139" d="M0-70L24-21 7 3 7 27A15 15 0 1 1-7 27L-7 3 -24-21Z"/>
+      <path fill="#fff8db" d="M0-63L0 0 -20-21Z"/>
+      <path fill="#69b8a0" d="M0-63L20-21 0 0Z"/>
+      <path fill="#18494b" d="M0-63L13-22 0-6Z"/>
+      <path fill="#e34422" d="M-12 0H12V7H-12ZM-4 12L4 9V23L-4 26Z"/>
+      <circle cy="40" r="8" fill="#ffcb66"/>
+    </g>
+  </defs>
+  <!-- Razor Feather -->
+  <g>
+    <use xlink:href="#sun"/>
+    <path fill="#153139" d="M24 201L63 149Q61 52 229 9L206 75 177 89 196 88 163 125 125 132 151 136Q120 166 75 163Z"/>
+    <path fill="#5aa48a" d="M68 142Q79 60 214 22L164 67 143 67 151 75 93 122 100 95Z"/>
+    <path fill="#9cd9b3" d="M80 152L215 24 195 68 151 94 179 92 157 116 103 134 134 138Z"/>
+    <path fill="#fff8d8" d="M29 204Q135 65 220 23L92 146ZM76 104Q100 49 185 34L121 67Z"/>
+    <path fill="#ee5224" d="M60 145L96 167 86 175 52 152Z"/>
+  </g>
+  <!-- Storm Pendant -->
+  <g transform="translate(256)">
+    <use xlink:href="#sun"/>
+    <path fill="none" stroke="#19393d" stroke-width="10" d="M43 20Q132 131 207 16"/>
+    <path fill="#19393d" d="M36 97L87 58 142 56 195 80 232 67 186 126 134 198 103 155 58 132Z"/>
+    <path fill="#66bda4" d="M52 100L92 68 108 79 81 116 108 119 101 148ZM168 80L203 92 142 172 171 117 149 107Z"/>
+    <path fill="#ffebaf" d="M120 41L183 17 139 91 183 81 104 186 123 121 79 129Z"/>
+    <path fill="#e95024" d="M127 49L162 34 128 98 168 89 118 157 138 107 94 117Z"/>
+    <path fill="#fef8d8" d="M4 119L61 76 39 109 72 94 18 146 36 110ZM196 138L249 96 227 126 246 121 186 168 213 135Z"/>
+  </g>
+  <!-- Orbiting Blades -->
+  <g transform="translate(512)">
+    <use xlink:href="#sun"/>
+    <circle cx="128" cy="108" r="81" fill="#19393d"/>
+    <circle cx="128" cy="108" r="71" fill="none" stroke="#62a888" stroke-width="5"/>
+    <path fill="#ffde89" d="M128 76L151 108 128 139 105 108Z"/>
+    <path fill="#ef4c23" d="M128 84L143 108 128 133 111 108Z"/>
+    <use xlink:href="#knife" transform="translate(128 108) rotate(-74) translate(0 -65) rotate(92) scale(1.05)"/>
+    <use xlink:href="#knife" transform="translate(128 108) rotate(46) translate(0 -65) rotate(92) scale(1.05)"/>
+    <use xlink:href="#knife" transform="translate(128 108) rotate(166) translate(0 -65) rotate(92) scale(1.05)"/>
+  </g>
+  <!-- Chain Reaction -->
+  <g transform="translate(768)">
+    <use xlink:href="#sun"/>
+    <path fill="#19393d" d="M123 183L10 118 67 117 12 35 107 76 103 8 142 68 219 15 191 94 250 90 174 143 196 200Z"/>
+    <path fill="#e44420" d="M124 166L45 127 96 140 46 67 118 102 116 39 143 91 195 48 168 111 214 103 161 140 180 176Z"/>
+    <path fill="#fff6c8" d="M126 160L79 96 132 124 144 97 175 81 144 137 157 157Z"/>
+    <path fill="#19393d" d="M50 27L69 13 89 32 75 53 53 47ZM198 146L225 128 240 153 219 170ZM17 151L44 143 49 165 27 171Z"/>
+    <path fill="#90cd9f" d="M52 29L69 18 78 31 62 37ZM204 147L222 135 227 147 213 156ZM20 154L40 147 33 158Z"/>
+  </g>
+  <!-- Earthbreaker -->
+  <g transform="translate(1024)">
+    <use xlink:href="#sun"/>
+    <path fill="#17363b" d="M2 145L49 126 61 76 103 91 129 22 167 49 174 95 201 80 225 133 250 146 125 182Z"/>
+    <path fill="#458574" d="M61 84L87 102 99 129 53 123ZM127 34L154 104 112 87ZM180 108L201 90 211 130 182 135Z"/>
+    <path fill="#a0d4aa" d="M129 34L162 51 170 105 150 93ZM60 82L96 99 106 119ZM26 144L58 134 107 157Z"/>
+    <path fill="#ffde86" d="M116 169L97 130 124 129 116 93 137 119 172 101 142 139 177 143Z"/>
+    <path fill="#e34525" d="M114 184L6 143 85 152 54 103 113 141 131 189 153 152 245 135 182 160 204 167 139 182 129 212Z"/>
+    <path fill="#fff9da" d="M15 150L113 169 128 200 144 167 226 146 159 171 127 206 103 179Z"/>
+  </g>
+  <!-- Phantom Cloak -->
+  <g transform="translate(1280)">
+    <use xlink:href="#sun"/>
+    <path fill="#18353c" d="M14 157Q63 145 77 93L60 94 82 45 139 6 181 60 184 95Q186 136 241 161L179 153 199 184 141 161 113 201 84 154 34 182 58 147Z"/>
+    <path fill="#459085" d="M76 83L90 51 137 14 177 60 181 94 142 51 112 56 89 80ZM77 109L115 126 64 155 84 124 41 149ZM147 128L177 111 204 143 170 133 183 163Z"/>
+    <path fill="#a3dbb3" d="M82 76L94 53 135 22 113 47ZM140 21L173 57 178 83 155 48ZM100 83L121 88 117 96ZM136 88L157 80 140 96Z"/>
+    <path fill="#ed4823" d="M54 94L129 114 194 89 173 117 119 131 70 113Z"/>
+    <path fill="#ffda78" d="M114 122L130 108 143 121 128 140Z"/>
+    <path fill="#fdf8cf" d="M48 118L77 97 61 142 60 119 33 143ZM201 100L210 65 217 84 241 74 224 103 222 90Z"/>
+  </g>
+</svg>

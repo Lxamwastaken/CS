@@ -27,9 +27,11 @@ func _ready() -> void:
 	if InputMap.has_action("slide"):
 		$Center/Box/Guide/Controls/Keys.text += "\nShift"
 		$Center/Box/Guide/Controls/Actions.text += "\nSlide while moving"
-	if InputMap.has_action("wake_shrine") and (not in_run or get_tree().has_group("course")):
+	if InputMap.has_action("wake_shrine"):
 		$Center/Box/Guide/Controls/Keys.text += "\nE"
-		$Center/Box/Guide/Controls/Actions.text += "\nWake a High Road shrine"
+		$Center/Box/Guide/Controls/Actions.text += "\nOpen a gold chest"
+		if not in_run or get_tree().has_group("course"):
+			$Center/Box/Guide/Controls/Actions.text += " or wake a shrine"
 	for button: Button in find_children("*", "Button"):
 		button.gui_input.connect(_on_button_input.bind(button))
 	start.pressed.connect(_resume if in_run else _begin_run)

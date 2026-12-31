@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://relics/relics.gd" id="1_relics"]
+[ext_resource type="Script" path="res://relics/effects.gd" id="2_effects"]
+[ext_resource type="FontFile" path="res://ui/type/Fraunces_700Bold.ttf" id="3_font"]
+[ext_resource type="AudioStream" path="res://audio/foley/impactGlass_light_001.ogg" id="4_glass"]
+
+[sub_resource type="LabelSettings" id="Gold"]
+font = ExtResource("3_font")
+font_size = 27
+font_color = Color(1, 0.86, 0.51, 1)
+outline_size = 8
+outline_color = Color(0.04, 0.12, 0.14, 1)
+
+[node name="Relics" type="Node3D" groups=["relics"]]
+script = ExtResource("1_relics")
+
+[node name="Effects" type="Node3D" parent="."]
+script = ExtResource("2_effects")
+
+[node name="Chime" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_glass")
+volume_db = -10.0
+pitch_scale = 1.43
+
+[node name="Guide" type="CanvasLayer" parent="."]
+
+[node name="Nearest" type="Label" parent="Guide"]
+visible = false
+offset_left = 44.0
+offset_top = 30.0
+offset_right = 614.0
+offset_bottom = 78.0
+label_settings = SubResource("Gold")
+
+[node name="Inventory" type="HBoxContainer" parent="Guide"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -592.0
+offset_top = 10.0
+offset_right = -42.0
+offset_bottom = 76.0
+alignment = 2
+theme_override_constants/separation = 10

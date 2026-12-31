@@ -170,7 +170,7 @@ theme_override_constants/line_spacing = 10
 text = "Move
 Look around
 Jump
-Pick a charm
+Pick a charm or relic
 Pause or resume"
 
 [node name="Back" type="Button" parent="Center/Box/Guide"]
