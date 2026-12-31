@@ -91,7 +91,7 @@ Choose **Outer Gardens** to try a 96 × 96 m course around the High Road jump. *
 
 Compare a lap around the terraces with a shortcut through the centre. Check whether the shrines are easy to spot in a crowd and whether the corners make it too easy to outrun enemies.
 
-On all three maps, opening a gold chest pauses combat. Watch the three relics fly out or press **Space** or click to skip. Then press **1**, **2** or **3** or click a card to take that relic. Skipping keeps the same choices.
+On all three maps, opening a gold chest pauses combat. Press **1**, **2** or **3** or click a card to equip a relic. The last animation shows your new rank, with a larger crest at rank III. **Space** or a click skips either animation. Skipping the opening keeps the same three choices and skips the final animation too.
 
 Run `godot --headless --fixed-fps 60 --script res://tests/check_outer_gardens.gd` to exercise the jump, chest, both encounters and retry. Use `res://tests/check_chest_reveal.gd` for the layout and opening sequence.
 
