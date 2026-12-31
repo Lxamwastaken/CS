@@ -23,6 +23,7 @@ func _ready() -> void:
 	else:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		_show_home()
+	$Center/Box/Guide/Goal.text += "\nAvoid hits for %ds to heal %d HP/s." % [Player.RECOVERY_DELAY, Player.RECOVERY_RATE]
 	if InputMap.has_action("slide"):
 		$Center/Box/Guide/Controls/Keys.text += "\nShift"
 		$Center/Box/Guide/Controls/Actions.text += "\nSlide while moving"
