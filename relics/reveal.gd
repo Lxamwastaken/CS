@@ -12,6 +12,9 @@ const JADE := Color("#6be7cb")
 const INK := Color("#10232a")
 const OPEN := 0.62
 const DURATION := 2.05
+const ROLL_TIME := 0.44
+const FIRST_STOP := 1.46
+const STOP_GAP := 0.12
 const FRAME := Vector2(1512, 1008)
 var elapsed := 0.0
 var _stage: Stage
@@ -53,6 +56,7 @@ func cancel() -> void:
 	$Burst.stop()
 	$Impact.stop()
 	$Rush.stop()
+	$Latch.stop()
 
 func _finish() -> void:
 	cancel()
@@ -71,6 +75,11 @@ func _process(delta: float) -> void:
 	if elapsed < OPEN and elapsed + delta >= OPEN:
 		$Impact.play()
 		$Burst.play()
+	for i in _icons.size():
+		var stop := FIRST_STOP + i * STOP_GAP
+		if elapsed < stop and elapsed + delta >= stop:
+			$Latch.play()
+			break
 	elapsed += delta
 	if elapsed >= DURATION:
 		_finish()
@@ -165,7 +174,40 @@ func _treasures(mid: Vector2, focus: Vector2, age: float, depart: float) -> void
 		draw_set_transform(at, side * (t - 1.0) * 0.58, Vector2.ONE * zoom)
 		_glow(Vector2.ZERO, Vector2(235,214), Color(INK, 0.94))
 		_glow(Vector2.ZERO, Vector2(180,162), Color(light, (0.53 + 0.46 * sin(t * PI)) * (1.0 - depart)))
-		draw_texture_rect(_icons[i], Rect2(-128,-110,256,220), false)
+		_roll(_icons[i], elapsed - (FIRST_STOP + i * STOP_GAP), light)
+
+# Scroll only this card's artwork. Wrap the two visible portions inside
+# the icon's bounds so an adjacent relic in the atlas can never peek in.
+func _roll(icon: AtlasTexture, since_stop: float, light: Color) -> void:
+	var remaining := clampf(-since_stop / ROLL_TIME, 0.0, 1.0)
+	var phase := fposmod(-2.0 * pow(remaining, 1.5), 1.0)
+	var seat := clampf(since_stop / 0.14, 0.0, 1.0)
+	var bounce := 12.0 * sin(PI * seat) * (1.0 - seat)
+	var trim := (1.0 - smoothstep(0.75, 1.0, remaining)) * (1.0 - seat)
+	if trim > 0:
+		for side in [-1, 1]:
+			var p := Vector2(side * 132, 0)
+			_glow(p, Vector2(34,56), Color(light, trim * 0.8))
+			draw_colored_polygon([p, p + Vector2(side * 15, -9), p + Vector2(side * 15, 9)], Color(BONE, trim))
+	if phase == 0:
+		draw_texture_rect(icon, Rect2(-128, -110 + bounce, 256, 220), false)
+		return
+	_band(icon, phase - 1.0)
+	_band(icon, phase)
+
+# Foreshorten and shade the artwork as it turns away at either edge.
+func _band(icon: AtlasTexture, offset: float) -> void:
+	var face := 1.0 - absf(offset)
+	if face < 0.001:
+		return
+	var src := Rect2(Vector2.ZERO, icon.get_size())
+	src.size.y *= 1.0 - offset * offset
+	if offset < 0:
+		src.position.y = icon.get_height() - src.size.y
+	var half_width := 128.0 - 26.0 * absf(offset)
+	var y := -110.0 if offset < 0 else 110.0 - 220.0 * face
+	var dst := Rect2(-half_width, y, half_width * 2.0, 220.0 * face)
+	draw_texture_rect_region(icon, dst, src, Color(Color.WHITE, smoothstep(0.0, 0.85, face)))
 
 func _embers(origin: Vector2, age: float) -> void:
 	# Hot splinters and ash follow the two fractures in Pallbearer's attack.

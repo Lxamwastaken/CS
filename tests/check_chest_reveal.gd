@@ -119,6 +119,15 @@ func _test() -> void:
 				for tick in 70:
 					await process_frame
 			1:
+				# Skip after the left relic lands, with the other two moving.
+				for tick in 100:
+					if fx.elapsed >= fx.FIRST_STOP:
+						break
+					await process_frame
+				_check(fx.elapsed >= fx.FIRST_STOP and fx.elapsed < fx.FIRST_STOP + fx.STOP_GAP, "Skip between stops")
+				_check(fx.visible and paused and loot.run.elapsed == clock, "Roll stays inside the paused reveal")
+				for j in hand.size():
+					_check(fx._icons[j].region == hand[j].badge.region, "Rolling a relic preserves its card")
 				await _tap(KEY_1)
 			2:
 				await _click()
@@ -131,6 +140,7 @@ func _test() -> void:
 				_check(not menu.visible and not fx.visible and not menu.choosing_relic and not is_instance_valid(stage), "Death cancels reveal")
 				break
 		_check(paused and clock == loot.run.elapsed and not fx.visible, "No time spent opening")
+		_check(fx._icons.is_empty() and not fx.get_node("Latch").playing, "Clear the roll and silence the latch")
 		_check(not is_instance_valid(stage), "Free the close-up when the cards appear")
 		_check(menu.choosing_relic and menu.buttons.is_visible_in_tree() and hand == menu.buttons.get_children(), "Same three cards, no automatic choice")
 		if i == 2:
