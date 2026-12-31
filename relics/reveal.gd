@@ -12,9 +12,7 @@ const JADE := Color("#6be7cb")
 const INK := Color("#10232a")
 const OPEN := 0.62
 const DURATION := 2.05
-const ROLL_TIME := 0.44
-const FIRST_STOP := 1.46
-const STOP_GAP := 0.12
+const BREAK_TIME := 1.42
 const FRAME := Vector2(1512, 1008)
 var elapsed := 0.0
 var _stage: Stage
@@ -56,7 +54,7 @@ func cancel() -> void:
 	$Burst.stop()
 	$Impact.stop()
 	$Rush.stop()
-	$Latch.stop()
+	$Crack.stop()
 
 func _finish() -> void:
 	cancel()
@@ -75,11 +73,8 @@ func _process(delta: float) -> void:
 	if elapsed < OPEN and elapsed + delta >= OPEN:
 		$Impact.play()
 		$Burst.play()
-	for i in _icons.size():
-		var stop := FIRST_STOP + i * STOP_GAP
-		if elapsed < stop and elapsed + delta >= stop:
-			$Latch.play()
-			break
+	if elapsed < BREAK_TIME and elapsed + delta >= BREAK_TIME:
+		$Crack.play()
 	elapsed += delta
 	if elapsed >= DURATION:
 		_finish()
@@ -161,53 +156,75 @@ func _rays(centre: Vector2, focus: Vector2, age: float, hit: float, depart: floa
 	draw_set_transform(Vector2.ZERO)
 
 func _treasures(mid: Vector2, focus: Vector2, age: float, depart: float) -> void:
+	var since_break := elapsed - BREAK_TIME
+	var opening := clampf(since_break / 0.28, 0.0, 1.0)
+	var flash := smoothstep(-0.09, 0.02, since_break) * (1.0 - smoothstep(0.02, 0.21, since_break))
 	for i in _icons.size():
-		var t := smoothstep(0.17 + i * 0.085, 0.68 + i * 0.085, age)
+		var t := smoothstep(0.17 + i * 0.065, 0.61 + i * 0.065, age)
 		if t <= 0:
 			continue
 		var side := i - 1
 		var goal := mid + Vector2(side * 438, -125 + absi(side) * 44)
 		var at := focus.lerp(goal, t) + Vector2.UP * 97 * sin(t * PI)
-		at = at.lerp(mid + Vector2(side * 438, 0), depart)
-		var zoom := t * (1.24 + 0.23 * sin(t * PI) - 0.24 * depart)
-		var light := EMBER if side == 0 else JADE
-		draw_set_transform(at, side * (t - 1.0) * 0.58, Vector2.ONE * zoom)
+		at = at.lerp(mid + Vector2(side * 438, -13), depart)
+		var zoom := t * (1.24 + 0.23 * sin(t * PI) - 0.18 * depart)
+		var tilt := side * (t - 1.0) * 0.58
+		draw_set_transform(at, tilt, Vector2.ONE * zoom)
 		_glow(Vector2.ZERO, Vector2(235,214), Color(INK, 0.94))
-		_glow(Vector2.ZERO, Vector2(180,162), Color(light, (0.53 + 0.46 * sin(t * PI)) * (1.0 - depart)))
-		_roll(_icons[i], elapsed - (FIRST_STOP + i * STOP_GAP), light)
+		_glow(Vector2.ZERO, Vector2(180,162), Color(JADE, (0.53 + 0.46 * sin(t * PI)) * (1.0 - depart)))
+		_glow(Vector2.ZERO, Vector2(198,168), Color(EMBER, flash))
+		if opening < 1:
+			_seal(at, tilt, zoom, opening, flash)
+		if opening > 0:
+			# The relic comes forward as the brass falls behind it.
+			draw_set_transform(at, 0, Vector2.ONE * zoom)
+			var scale_up := smoothstep(0, 0.52, opening) + 0.11 * sin(PI * opening)
+			var half_size := Vector2(128, 110) * scale_up
+			draw_texture_rect(_icons[i], Rect2(-half_size, half_size * 2), false)
 
-# Scroll only this card's artwork. Wrap the two visible portions inside
-# the icon's bounds so an adjacent relic in the atlas can never peek in.
-func _roll(icon: AtlasTexture, since_stop: float, light: Color) -> void:
-	var remaining := clampf(-since_stop / ROLL_TIME, 0.0, 1.0)
-	var phase := fposmod(-2.0 * pow(remaining, 1.5), 1.0)
-	var seat := clampf(since_stop / 0.14, 0.0, 1.0)
-	var bounce := 12.0 * sin(PI * seat) * (1.0 - seat)
-	var trim := (1.0 - smoothstep(0.75, 1.0, remaining)) * (1.0 - seat)
-	if trim > 0:
-		for side in [-1, 1]:
-			var p := Vector2(side * 132, 0)
-			_glow(p, Vector2(34,56), Color(light, trim * 0.8))
-			draw_colored_polygon([p, p + Vector2(side * 15, -9), p + Vector2(side * 15, 9)], Color(BONE, trim))
-	if phase == 0:
-		draw_texture_rect(icon, Rect2(-128, -110 + bounce, 256, 220), false)
-		return
-	_band(icon, phase - 1.0)
-	_band(icon, phase)
-
-# Foreshorten and shade the artwork as it turns away at either edge.
-func _band(icon: AtlasTexture, offset: float) -> void:
-	var face := 1.0 - absf(offset)
-	if face < 0.001:
-		return
-	var src := Rect2(Vector2.ZERO, icon.get_size())
-	src.size.y *= 1.0 - offset * offset
-	if offset < 0:
-		src.position.y = icon.get_height() - src.size.y
-	var half_width := 128.0 - 26.0 * absf(offset)
-	var y := -110.0 if offset < 0 else 110.0 - 220.0 * face
-	var dst := Rect2(-half_width, y, half_width * 2.0, 220.0 * face)
-	draw_texture_rect_region(icon, dst, src, Color(Color.WHITE, smoothstep(0.0, 0.85, face)))
+# Both halves follow the same arc until the centre seam breaks. Their
+# mirrored brass rims then tumble outwards, clearing the card artwork.
+func _seal(at: Vector2, tilt: float, zoom: float, opening: float, flash: float) -> void:
+	var fade := 1.0 - smoothstep(0.32, 1.0, opening)
+	for side in [-1, 1]:
+		var flight := Vector2(side * (290 - 145 * opening), 305 * opening - 128) * opening
+		var scale_xy := Vector2(side * (1.0 - 0.86 * opening), 1.0 - 0.42 * opening) * zoom
+		draw_set_transform(at + flight, tilt + side * opening * 1.7, scale_xy)
+		draw_colored_polygon([Vector2(0,-96), Vector2(45,-96), Vector2(82,-45),
+				Vector2(57,86), Vector2(0,104)], Color("#33242a", fade))
+		draw_colored_polygon([Vector2(0,-96), Vector2(45,-96), Vector2(82,-45),
+				Vector2(54,77), Vector2(0,93)], Color("#b97340", fade))
+		draw_colored_polygon([Vector2(0,-96), Vector2(45,-96), Vector2(82,-45),
+				Vector2(62,-41), Vector2(0,-75)], Color("#ffcf88", fade))
+		draw_colored_polygon([Vector2(0,-85), Vector2(39,-85), Vector2(71,-42),
+				Vector2(46,69), Vector2(0,82)], Color("#133334", fade))
+		draw_colored_polygon([Vector2(4,-81), Vector2(37,-81), Vector2(65,-42),
+				Vector2(39,63), Vector2(4,74)], Color("#216557" if side < 0 else "#194b45", fade))
+		draw_colored_polygon([Vector2(3,-81), Vector2(37,-81), Vector2(64,-42),
+				Vector2(36,-70)], Color("#63a486", fade))
+		for p in [Vector2(54,-40), Vector2(32,51)]:
+			draw_colored_polygon([p+Vector2(-5,-2), p+Vector2(0,-6), p+Vector2(6,0),
+					p+Vector2(1,6), p+Vector2(-6,3)], Color("#ffcb7f", fade))
+		draw_line(Vector2(0,-94), Vector2(0,92), Color(BONE, flash * fade), 5.0, true)
+	draw_set_transform(at, tilt, Vector2.ONE * zoom)
+	if opening == 0:
+		# The three cuts on the Pallbearer's lid.
+		for i in [-1, 0, 1]:
+			var p := Vector2(i * 20, -6 + i * 4)
+			draw_colored_polygon([p+Vector2(-17,35), p+Vector2(3,-23), p+Vector2(19,-39),
+					p+Vector2(7,-2)], BONE)
+	else:
+		# Chips of brass and jade kick away from the seam.
+		for i in 9:
+			var direction := Vector2.UP.rotated(i * 2.4)
+			var p := direction * (32 + (152 + 24 * (i % 3)) * opening)
+			p.y += 70 * opening * opening
+			var edge := direction.orthogonal() * (3 + i % 4)
+			draw_colored_polygon([p + edge, p + direction * 17, p - edge, p - direction * 6],
+					Color(JADE if i % 3 == 0 else BONE, fade))
+	if flash > 0:
+		_glow(Vector2.ZERO, Vector2(59,184), Color(BONE, flash))
+		_glow(Vector2.ZERO, Vector2(210,22), Color(BONE, flash))
 
 func _embers(origin: Vector2, age: float) -> void:
 	# Hot splinters and ash follow the two fractures in Pallbearer's attack.
