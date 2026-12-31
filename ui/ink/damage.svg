@@ -1,10 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="440" viewBox="0 0 256 220">
-  <g transform="translate(125 112) rotate(42)" stroke="#102f36" stroke-linejoin="round" stroke-width="10">
-    <path fill="#ef532e" d="M-15 22H15V92L0 104L-15 92Z"/>
-    <path fill="#fff5d6" d="M0-119L43-13L18 33H-18L-43-13Z"/>
-    <path fill="#4ac0ae" stroke="none" d="M0-104L37-13L14 28H0Z"/>
-    <path fill="#ffb632" d="M-46 24H46L41 45H-41Z"/>
-    <circle cy="96" r="17" fill="#ffbd40" stroke-width="8"/>
+  <!-- Obsidian fang, wrapped in the leather of the Thief's grip. -->
+  <g transform="translate(114 110) rotate(43)">
+    <path fill="#201e2a" d="M-32 21L-46-42L-24-85L26-137L38-46L17 15L15 93L-11 111L-24 92Z"/>
+    <path fill="#9da8a7" d="M-32 21L-46-42L-24-85L26-137L-4-50L-15 17Z"/>
+    <path fill="#fff1d2" d="M-32 21L-46-42L-24-85L26-137L-17-76L-35-34Z"/>
+    <path fill="#4c5d69" d="M26-137L38-46L17 15L-15 17Z"/>
+    <path fill="#272834" d="M26-137L24-48L-12 6L-4-50Z"/>
+    <path fill="#a04b2c" d="M-32 16L22 34L18 51L-26 32ZM-24 47L17 60L15 79L-24 64Z"/>
+    <path fill="#e48548" d="M-32 16L-12 23L-10 38L-26 32ZM-24 47L-8 52L-8 70L-24 64Z"/>
+    <path fill="#884423" d="M-51 6L35-8L45 13L-42 28ZM-24 76L17 88L9 99L-23 94Z"/>
+    <path fill="#ecaa5f" d="M-51 6L35-8L23 6L-42 21ZM-24 76L-6 81L-9 95L-23 94Z"/>
   </g>
-  <path fill="#ffb632" d="M63 21L70 49L96 56L70 63L63 90L55 63L29 56L55 49Z"/>
 </svg>

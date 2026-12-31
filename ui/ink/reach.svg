@@ -1,8 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="440" viewBox="0 0 256 220">
-  <g transform="translate(133 104) scale(.96) rotate(-36)" stroke="#102f36" stroke-width="9" stroke-linejoin="round">
-    <path fill="#ef532e" d="M-119-36H-68L-35 0L-68 36H-119L-90 0Z"/>
-    <path fill="#ffbd40" d="M-89-9H60V9H-89Z"/>
-    <path fill="#fff6d8" d="M124 0L21 47L45 0L21-47Z"/>
-    <path fill="#49bfab" stroke="none" d="M50 0H112L31 37Z"/>
+  <g transform="translate(134 102) scale(.9) rotate(-38)">
+    <path fill="#442d2c" d="M-113-10L93-10V10H-113Z"/>
+    <path fill="#bf7844" d="M-113-10L93-10V-2H-113Z"/>
+    <path fill="#255052" d="M-113-10L-142-38L-77-38L-38-10ZM-113 10L-137 38L-68 38L-38 10Z"/>
+    <path fill="#559080" d="M-113-10L-142-38L-109-30L-72-10ZM-113 10L-137 38L-75 10Z"/>
+    <path fill="#a36035" d="M-58-16H-37V15H-58ZM21-17H44V18H21Z"/>
+    <path fill="#e9b477" d="M-58-16H-37V-2H-58ZM21-17H44V-2H21Z"/>
+    <path fill="#323442" d="M148 0L26-47L47 0L26 47Z"/>
+    <path fill="#91aea4" d="M148 0L26-47L47 0Z"/>
+    <path fill="#fff1ce" d="M148 0L26-47L38-30Z"/>
+    <path fill="#667783" d="M148 0L47 0L38 22Z"/>
   </g>
 </svg>

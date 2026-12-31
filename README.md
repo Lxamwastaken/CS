@@ -85,13 +85,13 @@ After importing the project, run `godot --headless --fixed-fps 60 --script res:/
 
 Choose **Outer Gardens** to try a 96 × 96 m course around the High Road jump. **Begin run** and **High Road** still use the 60 × 60 m court.
 
-1. Take the jump or go around it. Look for the gold beam along the north terrace and press **E**. Each run picks one of three spots in each of six regions. The north chest uses the first slot early. The next timed chest arrives at 2:30.
+1. Take the jump or go around it. Find the coffin under the gold beam on the north terrace and press **E**. Each run picks one of three spots in each of six regions. The north coffin uses the first slot early. The next timed coffin arrives at 2:30.
 2. Follow the **jade fangs** west for the Crowned Slipjaw or the **gold bell** east for the Crowned Tollman. Match the paving to the arch across the water. Press **E** at the small shrine on the terrace to start the fight. If both pursuer slots are full, clear one first.
 3. Keep moving while the waves continue. Beat the keeper and follow the jade chest cue south for a charm and 18 seconds of Twin jade. You can pass either shrine without starting a fight.
 
 Compare a lap around the terraces with a shortcut through the centre. Check whether the shrines are easy to spot in a crowd and whether the corners make it too easy to outrun enemies.
 
-On all three maps, opening a gold chest pauses combat. Press **1**, **2** or **3** or click a card to equip a relic. The last animation shows your new rank, with a larger crest at rank III. **Space** or a click skips either animation. Skipping the opening keeps the same three choices and skips the final animation too.
+On all three maps, the gold beam marks a stationary Pallbearer coffin. Opening it pauses combat. Press **1**, **2** or **3** or click a panel to equip one relic. The last animation shows your rank with one glowing cut per rank. **Space** or a click skips either animation. Skipping the opening keeps the same choices and skips the final animation too. Jade shrine chests still grant a charm and Twin jade.
 
 Run `godot --headless --fixed-fps 60 --script res://tests/check_outer_gardens.gd` to exercise the jump, chest, both encounters and retry. Use `res://tests/check_chest_reveal.gd` for the layout and opening sequence.
 
@@ -124,7 +124,7 @@ Run `godot --headless --fixed-fps 60 --script res://tests/check_shrines.gd` to c
 |---|---|
 | WASD | Move relative to the camera |
 | Mouse | Look around |
-| E | Open a gold chest or challenge a shrine keeper |
+| E | Open a marked coffin or challenge a shrine keeper |
 | Shift while moving | Slide. You can still take contact damage. |
 | Space | Tap for a short hop or hold for a higher jump |
 | Shift, then Space | Jump out of a slide and carry the speed |

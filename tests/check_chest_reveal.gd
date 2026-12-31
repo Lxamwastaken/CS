@@ -86,11 +86,18 @@ func _test() -> void:
 		_check(loot.chests.size() == 1, "One available chest")
 		if loot.chests.is_empty():
 			break
+		var body := loot.chests[0].mesh
+		var cover := (loot.chests[0].get_node("Lid") as MeshInstance3D).mesh
+		_check(absf(body.get_aabb().position.y) < 0.01 and body.get_aabb().size.z > 1.9, "Rest the coffin on its base")
+		_check(cover.get_aabb().position.y > 0.4 and cover.get_aabb().size.z > 1.9, "Separate lid above the rim")
 		loot.player.position = loot.chests[0].position + Vector3.UP * 0.04
 		for tick in 4:
 			await physics_frame
 		await _tap(KEY_E)
 		_check(paused and fx.is_visible_in_tree() and not menu.buttons.is_visible_in_tree(), "Pause behind reveal")
+		var stage := fx._stage
+		_check(stage.body.mesh == body and stage.lid.mesh == cover, "Open the field meshes without enemy scripts")
+		_check(stage.world_3d != loot.get_world_3d() and stage.eye.is_current(), "Isolate the close-up camera")
 		_check(fx._icons.size() == 3, "Three relics in flight")
 		var hand := menu.buttons.get_children()
 		for j in fx._icons.size():
@@ -98,7 +105,10 @@ func _test() -> void:
 		var clock := loot.run.elapsed
 		match i:
 			0:
-				for tick in 135:
+				for tick in 65:
+					await process_frame
+				_check(stage.lid.basis.y.dot(Vector3.UP) < 0.1, "Lid opens during pause")
+				for tick in 70:
 					await process_frame
 			1:
 				await _tap(KEY_1)
@@ -110,9 +120,10 @@ func _test() -> void:
 				loot.player.take_damage(loot.player.health)
 				for tick in 135:
 					await process_frame
-				_check(not menu.visible and not fx.visible and not menu.choosing_relic, "Death cancels reveal")
+				_check(not menu.visible and not fx.visible and not menu.choosing_relic and not is_instance_valid(stage), "Death cancels reveal")
 				break
 		_check(paused and clock == loot.run.elapsed and not fx.visible, "No time spent opening")
+		_check(not is_instance_valid(stage), "Free the close-up when the cards appear")
 		_check(menu.choosing_relic and menu.buttons.is_visible_in_tree() and hand == menu.buttons.get_children(), "Same three cards, no automatic choice")
 		_check(hand[0].has_focus(), "First card ready")
 		if i == 3:
