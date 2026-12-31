@@ -1,7 +1,8 @@
 extends "res://traversal/shrines/stonework.gd"
 ## Share the garden's cut stone and brass. Gold marks a relic, jade a shrine.
 const SUN := Color("#ffce50")
-const ARC := Color("#75fff6")
+const ARC := Color("#1bcfd5")
+var _rims: Array[Vector3] = []
 
 func chest() -> MeshInstance3D:
 	var body := preload("res://relics/coffin.gd").build()
@@ -42,7 +43,7 @@ func phantom() -> MeshInstance3D:
 	ghost.transparency = 0.28
 	return ghost
 
-func _flash(parent: Node, seconds: float) -> void:
+func _flash(parent: Node, seconds: float) -> MeshInstance3D:
 	var shape := _finish()
 	var paint := shape.mesh.surface_get_material(0) as StandardMaterial3D
 	paint.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -51,34 +52,71 @@ func _flash(parent: Node, seconds: float) -> void:
 	var fade := shape.create_tween()
 	fade.tween_property(shape, "transparency", 1.0, seconds)
 	fade.tween_callback(shape.queue_free)
+	return shape
 
-func streak(parent: Node, start: Vector3, end: Vector3, lightning: bool) -> void:
+# All links in one volley share a lifetime, a mesh and a fade.
+func volley(parent: Node, cuts: PackedVector3Array, arcs: PackedVector3Array) -> void:
+	if cuts.is_empty() and arcs.is_empty():
+		return
 	_begin()
+	for i in range(0, cuts.size(), 2):
+		_streak(cuts[i], cuts[i + 1], false)
+	for i in range(0, arcs.size(), 2):
+		_streak(arcs[i], arcs[i + 1], true)
+	_flash(parent, 0.16)
+
+func _streak(start: Vector3, end: Vector3, lightning: bool) -> void:
 	var side := (end - start).cross(Vector3.UP).normalized()
 	var prev := start
 	var count := 5 if lightning else 1
 	for i in count:
 		var next := start.lerp(end, float(i + 1) / count)
 		if i < count - 1:
-			next += (side + Vector3.UP) * (0.19 if i % 2 else -0.19)
-		for axis in [side, Vector3.UP]:
-			var width: Vector3 = axis * 0.065
-			_face(prev - width, prev + width, next - width, ARC if lightning else SUN)
-			_face(next - width, next + width, prev + width, LIGHT)
+			next += side * (0.26 if i % 2 else -0.26) + Vector3.UP * (0.57 if i % 2 else 0.14)
+		for axis: Vector3 in [side, Vector3.UP]:
+			var width := axis * (0.095 if lightning else 0.04)
+			_face(prev - width, prev + width, next - width, ARC if lightning else GOLD)
+			_face(next - width, next + width, prev + width, LIGHT if lightning else SUN)
 		prev = next
-	_flash(parent, 0.16)
 
-func wave(parent: Node, centre: Vector3, radius: float, course: HighRoad, landing: bool) -> void:
+# Keep a splinter burst at every kill. Nearby kills can share a fading
+# ground rim, leaving the enemy warning shapes readable underneath.
+func waves(parent: Node, centres: Array[Vector3], radius: float, course: HighRoad, landing: bool) -> void:
 	_begin()
-	# Draw a broken rim on the actual bank, leaving attack warnings visible.
-	for i in 28:
-		var ray := Vector3.RIGHT.rotated(Vector3.UP, TAU * i / 28.0) * radius
+	var added: Array[Vector3] = []
+	for centre in centres:
+		if not landing:
+			_splinters(centre)
+			if _rims.any(func(p: Vector3): return p.distance_squared_to(centre) < radius * radius * 0.25):
+				continue
+			_rims.append(centre)
+			added.append(centre)
+		_rim(centre, radius, course, landing)
+	var shape := _flash(parent, 0.26)
+	if not added.is_empty():
+		shape.tree_exiting.connect(_forget_rims.bind(added))
+
+func _forget_rims(centres: Array[Vector3]) -> void:
+	for centre in centres:
+		_rims.erase(centre)
+
+func _splinters(centre: Vector3) -> void:
+	for i in 7:
+		var ray := Vector3.RIGHT.rotated(Vector3.UP, TAU * i / 7.0)
+		var edge := ray.cross(Vector3.UP) * 0.09
+		var base := centre + Vector3.UP * 0.38 + ray * 0.19
+		var tip := centre + ray * 0.98 + Vector3.UP * (0.95 if i % 2 else 0.64)
+		_face(base - edge, base + edge, tip, SUN if i % 2 else STONE)
+
+func _rim(centre: Vector3, radius: float, course: HighRoad, landing: bool) -> void:
+	var count := 28 if landing else 14
+	for i in count:
+		var ray := Vector3.RIGHT.rotated(Vector3.UP, TAU * i / count) * radius
 		var a := centre + ray
 		var b := centre + ray.rotated(Vector3.UP, 0.19)
-		var c := centre + ray * (0.81 if landing else 0.63)
+		var c := centre + ray * 0.81
 		if course:
 			a.y = course.height_at(a)
 			b.y = course.height_at(b)
 			c.y = course.height_at(c)
-		_face(a + Vector3.UP * 0.09, b + Vector3.UP * 0.09, c + Vector3.UP * 0.26, SUN if landing else Color("#ff672b"))
-	_flash(parent, 0.26)
+		_face(a + Vector3.UP * 0.09, b + Vector3.UP * 0.09, c + Vector3.UP * 0.26, SUN if landing else GOLD)

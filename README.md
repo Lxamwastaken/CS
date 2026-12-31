@@ -108,6 +108,12 @@ On High Road, levels 2–4 always offer Sharper Hits or Sweep alongside the othe
 
 Run `godot --headless --fixed-fps 60 --script res://tests/check_pace.gd` to check both modes, the opening attacks and the boss reward.
 
+### Live frenzy check
+
+Run `godot --headless --fixed-fps 60 --script res://tests/check_live_frenzy.gd` to fight the boss and full frenzy on all three maps. The test starts at level 40 with four Tough Skin upgrades, Razor Feather, Orbiting Blades, Storm Pendant II and Chain Reaction II. It uses movement and menu inputs while normal attacks, damage and recovery stay active. It checks the five boss picks and a single win. Use `tests/check_crowd.gd` separately to force the 250-enemy cap.
+
+For a desktop check, look for cyan lightning above the gold piercing trails. Overlapping Chain Reaction hits share nearby ground rings. Check that you can still spot a pursuer’s warning under the sparks and follow the orbiting blades as you turn.
+
 ### Optional High Road shrine detours
 
 Look for floating jade on the ridge past the jump and on the west bank. Pass by freely or press **E** near a shrine before the boss arrives. A Crowned Tollman will answer. Jump its expanding wave to avoid 15 damage.
