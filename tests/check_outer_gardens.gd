@@ -87,6 +87,9 @@ func _test() -> void:
 	_key(KEY_SHIFT, false)
 	_check(player.position.z < -2, "Original jump still clears")
 	await _walk(KEY_W, Vector3.AXIS_Z, -37)
+	var chest_x := loot.chests[0].position.x
+	if absf(chest_x - player.position.x) > 1:
+		await _walk(KEY_A if chest_x < player.position.x else KEY_D, Vector3.AXIS_X, chest_x)
 	print("Gold chest at ", player.position, " after ", routes.run.elapsed, " s")
 	var outside := 0
 	for i in 64:
@@ -97,9 +100,12 @@ func _test() -> void:
 	_check(outside > 0, "Waves follow the player beyond the old wall")
 	await _tap(KEY_E)
 	_check(paused and loot.choices.choosing_relic and player.level == 1, "Relic without a free level")
+	await _tap(KEY_SPACE)
 	await _tap(KEY_1)
 	_check(not paused and loot.chests.is_empty() and loot._sites.size() == 5, "Opening consumes one timed slot")
 	# Cut across the northwest bend, then cross the original south deck to the east.
+	if absf(player.position.x + 3) > 1:
+		await _walk(KEY_D if player.position.x < -3 else KEY_A, Vector3.AXIS_X, -3)
 	_key(KEY_S, true)
 	await _walk(KEY_A, Vector3.AXIS_X, -37)
 	_key(KEY_S, false)

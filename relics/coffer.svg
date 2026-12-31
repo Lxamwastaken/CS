@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1560" viewBox="0 0 640 780">
+  <!-- Three hinged layers. Body, outer lid, inner lid. -->
+  <defs>
+    <g id="foot">
+      <path fill="#081d2a" d="M57 128L161 150L139 249H68L46 231Z"/>
+      <path fill="#bd5923" d="M57 207L154 210L129 242H68L55 230Z"/>
+      <path fill="#ffc448" d="M57 207L144 209L116 233H68L55 230Z"/>
+      <path fill="#1b4451" d="M46 101L152 105L130 219H63Z"/>
+      <path fill="#f5a232" d="M55 92L113 108L125 210L64 220Z"/>
+      <path fill="#ffdc74" d="M60 95L99 100L78 207L67 212Z"/>
+      <path fill="#673229" d="M72 159L89 136L108 154L92 176Z"/>
+      <path fill="#fff6ab" d="M74 154L90 134L105 153L90 164Z"/>
+      <path fill="#d97920" d="M74 154L90 148L105 153L90 167Z"/>
+      <path fill="#f9be49" d="M152 130L254 150L276 168L193 164L162 181L210 178L240 196L143 181Z"/>
+      <path fill="#fff0a0" d="M152 130L254 150L217 153Z"/>
+    </g>
+    <g id="band">
+      <path fill="#0b2732" d="M76 91L130 27L197 18L160 96L159 166L78 170Z"/>
+      <path fill="#ba5523" d="M94 79L132 26L189 21L151 94L151 167L85 164Z"/>
+      <path fill="#ffcd55" d="M84 89L130 27L187 21L136 94L138 155L85 158Z"/>
+      <path fill="#fff3aa" d="M82 91L132 26L187 21L139 40L120 74L147 91Z"/>
+      <path fill="#fe9520" d="M87 95L133 104L128 148L87 154Z"/>
+      <path fill="#0d3642" d="M90 116L112 92L136 115L111 138Z"/>
+      <path fill="#65ffcc" d="M97 115L112 99L130 115L112 128Z"/>
+      <path fill="#10847e" d="M97 115L113 111L130 115L112 128Z"/>
+    </g>
+    <g id="wing">
+      <path fill="#ef9831" d="M275 128L163 101L203 131L179 134L258 151Z"/>
+      <path fill="#fff1a2" d="M270 127L163 101L216 123Z"/>
+    </g>
+    <g id="emblem">
+      <path fill="#081f2a" d="M320 73L401 149L320 237L239 149Z"/>
+      <path fill="#be5422" d="M320 83L391 149L320 228L249 149Z"/>
+      <path fill="#ffcc4e" d="M320 80L391 149L320 214L249 149Z"/>
+      <path fill="#fff6af" d="M320 80L391 149L342 121L320 100L249 149Z"/>
+      <path fill="#092638" d="M320 101L371 149L320 198L269 149Z"/>
+      <path fill="#00ae9e" d="M320 112L359 149L320 188L281 149Z"/>
+      <path fill="#75ffcf" d="M320 112L359 149L320 159L281 149Z"/>
+      <path fill="#fffad0" d="M320 112L316 135L281 149Z"/>
+      <path fill="#016067" d="M320 159L359 149L320 188Z"/>
+    </g>
+  </defs>
+  <path fill="#081d2a" d="M18 86L85 14H555L622 86L596 211L573 233H67L44 211Z"/>
+  <path fill="#a94623" d="M29 90L611 90L587 211L571 225L63 221L49 209Z"/>
+  <path fill="#ffc640" d="M35 89L605 89L585 200L567 215L65 212L49 201Z"/>
+  <path fill="#123947" d="M61 95L581 95L563 195L92 204Z"/>
+  <path fill="#176261" d="M96 118L553 118L548 144L155 170Z"/>
+  <path fill="#0c2535" d="M120 121L533 117L534 131L126 146Z"/>
+  <use xlink:href="#foot"/><use xlink:href="#foot" transform="translate(640 0) scale(-1 1)"/>
+  <path fill="#b65122" d="M26 83L614 83L607 119L32 114Z"/>
+  <path fill="#fdb52e" d="M23 79L617 79L609 106L28 106Z"/>
+  <path fill="#fff2a5" d="M23 81L87 18H553L617 81L611 95L30 91Z"/>
+  <path fill="#f67b18" d="M52 78L99 31H541L588 78Z"/>
+  <path fill="#ffdd50" d="M52 78L102 45H536L588 78Z"/>
+  <path fill="#fffee1" d="M76 78L177 55L422 50L564 78Z"/>
+  <path fill="#55252b" d="M284 110H356L344 154L320 173L295 154Z"/>
+  <path fill="#ffbf47" d="M294 109H346L334 148L320 158L306 148Z"/>
+  <g transform="translate(0 260)">
+    <path fill="#081e2a" d="M16 171L29 81L98 16L262 8L421 10L542 17L610 79L624 171L609 191L31 188Z"/>
+    <path fill="#a74725" d="M25 162L42 81L102 24L530 18L602 80L614 170L606 182H35Z"/>
+    <path fill="#fcb538" d="M27 163L39 81L103 22L531 20L603 81L613 167L38 175Z"/>
+    <path fill="#1d756b" d="M44 90L108 27L530 26L594 92Z"/>
+    <path fill="#44a087" d="M80 66L112 32L478 29L182 42Z"/>
+    <path fill="#17454b" d="M146 81L345 28L526 29L575 79Z"/>
+    <path fill="#0d2938" d="M44 87L595 85L597 158L42 158Z"/>
+    <path fill="#235457" d="M50 91L584 87L567 102L64 123Z"/>
+    <path fill="#ffed8e" d="M41 79L593 81L576 87L43 91Z"/>
+    <path fill="#bf3920" d="M302 20H344L375 83L363 159H270L271 84Z"/>
+    <path fill="#ff6830" d="M303 20H324L321 84L272 82Z"/>
+    <use xlink:href="#band"/><use xlink:href="#band" transform="translate(640 0) scale(-1 1)"/>
+    <path fill="#fff4a7" d="M31 157H606L523 169L171 162L33 168Z"/>
+    <use xlink:href="#wing"/><use xlink:href="#wing" transform="translate(640 0) scale(-1 1)"/>
+    <use xlink:href="#emblem"/>
+  </g>
+  <g transform="translate(0 520)">
+    <path fill="#071f2a" d="M89 250L41 63L92 9H548L599 63L551 250Z"/>
+    <path fill="#df7d22" d="M95 245L51 64L94 18H546L589 64L545 245Z"/>
+    <path fill="#ffdf66" d="M94 232L51 64L94 18H546L589 64L545 232Z"/>
+    <path fill="#113e45" d="M115 229L78 70L113 35H527L562 70L525 229Z"/>
+    <path fill="#26766a" d="M121 203L94 75L120 47L487 46L195 66Z"/>
+    <path fill="#ffbd41" d="M123 198L96 74L239 160L171 69L278 143L259 61L320 133L383 61L363 143L492 70L414 160L541 73L519 198Z"/>
+    <path fill="#f26a16" d="M115 184L520 183L514 227H122Z"/>
+    <path fill="#fff396" d="M114 214L322 139L521 217L515 235H125Z"/>
+  </g>
+</svg>

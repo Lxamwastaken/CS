@@ -3,7 +3,6 @@
 [ext_resource type="Script" path="res://relics/relics.gd" id="1_relics"]
 [ext_resource type="Script" path="res://relics/effects.gd" id="2_effects"]
 [ext_resource type="FontFile" path="res://ui/type/Fraunces_700Bold.ttf" id="3_font"]
-[ext_resource type="AudioStream" path="res://audio/foley/impactGlass_light_001.ogg" id="4_glass"]
 
 [sub_resource type="LabelSettings" id="Gold"]
 font = ExtResource("3_font")
@@ -17,11 +16,6 @@ script = ExtResource("1_relics")
 
 [node name="Effects" type="Node3D" parent="."]
 script = ExtResource("2_effects")
-
-[node name="Chime" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("4_glass")
-volume_db = -10.0
-pitch_scale = 1.43
 
 [node name="Guide" type="CanvasLayer" parent="."]
 
