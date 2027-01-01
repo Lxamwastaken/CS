@@ -17,8 +17,8 @@ Keep the existing Outer Gardens route available for comparison. Build the experi
 - [ ] 9.02 playtest. Confirm timing, camera comfort and usable wall exits in Outer Gardens alongside the measured route tests.
 - [x] 9.03 Gold Crest ([#32](https://github.com/Lxamwastaken/CS/pull/32)) adds one ridge with a visible coffin, a slide-jump shortcut and a two-way walking route. Expand further only if players use it.
 - [x] 9.04 Vary Gold Crest coffins and shrines in [#33](https://github.com/Lxamwastaken/CS/pull/33). Reproduce 256 layouts by seed and verify a walking circuit through all 27 possible sites.
-- [x] 9.05 Gold Crest (`m9/collected-gold`) grants one gold per collected enemy drop. Show gold separately from XP and reset on retry.
-- [ ] 9.06 Show coffin prices before purchase. Charge once, keep free earned shrine rewards and test insufficient funds.
+- [x] 9.05 Gold Crest ([#34](https://github.com/Lxamwastaken/CS/pull/34)) grants one gold per collected enemy drop. Show gold separately from XP and reset on retry.
+- [x] 9.06 Show timed coffin prices and relic options before purchase on `m9/coffin-prices`. Test leaving, insufficient funds, one charge per selection and free earned rewards.
 - [ ] 9.07 Place a discoverable boss gate. Mark it after discovery and make it reachable from every starting area.
 - [ ] 9.08 Let the player activate the gate. Prevent duplicate bosses and preserve the five picks.
 - [ ] 9.09 Show rising world difficulty and explain the next threat. Keep the display readable during shrine fights.

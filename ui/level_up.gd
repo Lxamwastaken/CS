@@ -20,6 +20,7 @@ var player: Player
 var pending: int = 0
 var _choosing_level: int
 var choosing_relic := false
+var _purchase := Callable()
 
 func _ready() -> void:
 	visible = false
@@ -33,6 +34,7 @@ func _ready() -> void:
 
 func _cancel_choices() -> void:
 	reveal.cancel()
+	_purchase = Callable()
 	pending = 0
 	choosing_relic = false
 	hide()
@@ -68,24 +70,33 @@ func _clear_buttons() -> void:
 		buttons.remove_child(child)
 		child.queue_free()
 
-func offer_relics(options: Array[int], ranks: Array[int]) -> void:
+func offer_relics(options: Array[int], ranks: Array[int], price := 0, purchase := Callable()) -> void:
+	_purchase = purchase
 	choosing_relic = true
 	_clear_buttons()
 	for id in options:
 		var card := RelicCard.new()
 		card.setup_relic(id, ranks[id] + 1, buttons.get_child_count())
-		card.pressed.connect(_pick_relic.bind(id))
+		card.pressed.connect(_pick_relic.bind(id, card))
 		buttons.add_child(card)
+	if _purchase.is_valid():
+		heading.text = "ESC   /   LEAVE"
+		title.text = "Buy one for %d Gold" % price
+		_open()
+		return
 	heading.text = "PALLBEARER"
 	title.text = "Choose a relic"
 	$Center.hide()
 	reveal.play(options)
 	_open()
 
-func _pick_relic(id: int) -> void:
-	if not choosing_relic or reveal.visible:
+func _pick_relic(id: int, card: BaseButton) -> void:
+	if not choosing_relic or reveal.visible or card.get_parent() != buttons:
+		return
+	if not _purchase.is_null() and (not _purchase.is_valid() or not _purchase.call()):
 		return
 	choosing_relic = false
+	_purchase = Callable()
 	relic_picked.emit(id)
 	_continue()
 
@@ -120,6 +131,12 @@ func _present() -> void:
 func _unhandled_key_input(event: InputEvent) -> void:
 	var input := event as InputEventKey
 	if not visible or reveal.visible or not input or not input.pressed or input.echo:
+		return
+	if choosing_relic and not _purchase.is_null() and input.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_purchase = Callable()
+		choosing_relic = false
+		_continue()
 		return
 	var slot := int(input.keycode) - KEY_1
 	if slot >= 0 and slot < buttons.get_child_count():

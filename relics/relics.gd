@@ -8,6 +8,7 @@ const Shrines := preload("res://traversal/shrines/shrines.gd")
 const SITES := [Vector2(-3, 22), Vector2(16, -1), Vector2(-16, -20),
 		Vector2(14, 17), Vector2(-11, 3), Vector2(18, -14)]
 const ELITE_TIMES := [120, 300]
+const PRICE := 40
 const REACH := 2.7
 
 ## One position per region per run. The first region supplies the opening chest.
@@ -24,6 +25,8 @@ const REACH := 2.7
 @onready var prompt: Label = $Guide/Nearest
 @onready var inventory: HBoxContainer = $Guide/Inventory
 var chests: Array[MeshInstance3D] = []
+# Only timed Gold Crest coffins have a shop inventory. Opening and earned drops stay free.
+var _shops: Dictionary[MeshInstance3D, int] = {}
 var _sites: Array[Vector2] = []
 var _due := 60.0
 var _drops := 0
@@ -39,7 +42,7 @@ func _ready() -> void:
 	player.died.connect(prompt.hide)
 	_sites = _layout(RandomNumberGenerator.new())
 	if opening_chest and not _sites.is_empty():
-		_place(0)
+		_place(0, true)
 
 func _layout(rng: RandomNumberGenerator) -> Array[Vector2]:
 	var points: Array[Vector2] = []
@@ -50,10 +53,12 @@ func _layout(rng: RandomNumberGenerator) -> Array[Vector2]:
 			points.append(region[rng.randi_range(0, region.size() - 1)])
 	return points
 
-func _place(index: int) -> void:
+func _place(index: int, opening := false) -> void:
 	var spot: Vector2 = _sites.pop_at(index)
 	_due += 90.0
-	_spawn(Vector3(spot.x, 0, spot.y))
+	var chest := _spawn(Vector3(spot.x, 0, spot.y))
+	if run.gold_enabled and not opening:
+		_shops[chest] = _sites.size()
 
 func _physics_process(_delta: float) -> void:
 	if not run.running or get_tree().paused:
@@ -89,16 +94,25 @@ func _physics_process(_delta: float) -> void:
 		chest.transparency = fade
 		(chest.get_node("Lid") as MeshInstance3D).transparency = fade
 	prompt.show()
+	var paid := _shops.has(nearest)
 	if distance <= REACH:
 		prompt.text = "E    Open Pallbearer coffin"
+		if paid:
+			prompt.text = "E    View relics    /    %d Gold" % PRICE
+			if run.gold < PRICE:
+				prompt.text = "Relic   /   %d Gold   /   Need %d more" % [PRICE, PRICE - run.gold]
+		elif run.gold_enabled:
+			prompt.text += "    /    Free"
 		if Input.is_action_just_pressed(&"wake_shrine"):
 			_open(nearest)
 	else:
 		var offset := (nearest.position - player.position).rotated(Vector3.UP, -player.view_yaw)
 		var bearing := posmod(roundi(atan2(offset.x, -offset.z) / (PI * 0.25)), 8)
 		prompt.text = "Coffin    /    %d m %s" % [ceili(distance), Shrines.DIRECTIONS[bearing]]
+		if paid:
+			prompt.text += "    /    %d Gold" % PRICE
 
-func _spawn(at: Vector3) -> void:
+func _spawn(at: Vector3) -> MeshInstance3D:
 	var chest := effects.art.chest()
 	add_child(chest)
 	at.y = course.height_at(at) if course else 0.0
@@ -106,6 +120,7 @@ func _spawn(at: Vector3) -> void:
 	chest.rotation.y = atan2(-at.x, -at.z)
 	chest.reset_physics_interpolation()
 	chests.append(chest)
+	return chest
 
 func on_enemy_defeated(enemy: Enemy) -> void:
 	if not run.running:
@@ -132,6 +147,22 @@ func on_enemy_defeated(enemy: Enemy) -> void:
 	_spawn(enemy.global_position)
 
 func _open(chest: MeshInstance3D) -> void:
+	if not chests.has(chest) or not run.running or choices.visible:
+		return
+	if _shops.has(chest):
+		if run.gold < PRICE:
+			return
+		# Rotate the catalogue by site. Reopening cannot reroll an offer.
+		var offers: Array[int] = []
+		for offset in effects.ranks.size():
+			var id := (_shops[chest] + offset) % effects.ranks.size()
+			if effects.ranks[id] < Relic.RANKS.size():
+				offers.append(id)
+			if offers.size() == 3:
+				break
+		if not offers.is_empty():
+			choices.offer_relics(offers, effects.ranks, PRICE, _buy.bind(chest))
+		return
 	var pool: Array[int] = []
 	for id in effects.ranks.size():
 		if effects.ranks[id] < Relic.RANKS.size():
@@ -139,10 +170,20 @@ func _open(chest: MeshInstance3D) -> void:
 	var hand: Array[int] = []
 	for i in 3:
 		hand.append(pool.pop_at(_rng.randi_range(0, pool.size() - 1)))
+	_consume(chest)
+	choices.offer_relics(hand, effects.ranks)
+
+func _buy(chest: MeshInstance3D) -> bool:
+	if not _shops.has(chest) or not run.try_spend_gold(PRICE):
+		return false
+	_shops.erase(chest)
+	_consume(chest)
+	return true
+
+func _consume(chest: MeshInstance3D) -> void:
 	chests.erase(chest)
 	prompt.hide()
 	chest.queue_free()
-	choices.offer_relics(hand, effects.ranks)
 
 func _equip(id: int) -> void:
 	effects.equip(id)
