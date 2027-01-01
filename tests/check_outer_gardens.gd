@@ -130,6 +130,8 @@ func _test() -> void:
 	_check(current_scene.scene_file_path == "res://traversal/outer_gardens.tscn", "Retry keeps map")
 	await _south_shrine()
 	await _corner_pounce()
+	for index in 3:
+		await _level_twenty(index)
 	current_scene.queue_free()
 	paused = false
 	await process_frame
@@ -262,3 +264,54 @@ func _corner_pounce() -> void:
 			break
 		hp = player.health
 	_check(warned and player.health == hp - 25, "The opening pounce reaches the corner after warning")
+
+func _level_twenty(index: int) -> void:
+	seed(42)
+	change_scene_to_file("res://traversal/outer_gardens.tscn")
+	await scene_changed
+	loot = current_scene.get_node("Relics") as Chests
+	player = loot.player
+	routes = loot.shrines
+	routes.spawner.timer.stop()
+	var build := {Upgrade.Stat.DAMAGE: 7, Upgrade.Stat.ATTACK_SPEED: 4,
+			Upgrade.Stat.PICKUP_RANGE: 1, Upgrade.Stat.TARGET: 7}
+	for charm: Upgrade in loot.choices.pool:
+		for n in build.get(charm.stat, 0):
+			player.apply_upgrade(charm)
+			player.level += 1
+	player.xp_needed = player.level_cost(player.level)
+	player.pickup_range = 0.0
+	player.position = routes.altars[index].position + Vector3.UP * 0.02
+	routes.run.elapsed = 180.0
+	for tick in 8:
+		await physics_frame
+	await _tap(KEY_E)
+	var foe := routes.keeper
+	if not is_instance_valid(foe):
+		_check(false, "Wake keeper at level 20")
+		return
+	var hp := 1760 if index == 2 else 1620
+	_check(player.level == 20 and foe.max_health == hp and foe.attack_damage == 25, "Level 20 keeper stats")
+	var jumps := 0
+	var jumping := false
+	for tick in 900:
+		await physics_frame
+		if paused or not is_instance_valid(foe):
+			break
+		var impact: float = Visitor.IMPACT[foe.species]
+		if foe.pattern == Visitor.Species.TOLLMAN:
+			var distance := foe.origin.distance_to(player.position)
+			impact += distance * Visitor.WAVE_TIME / Visitor.WarningMark.WAVE_REACH
+		var jump := foe.warning_active() and foe.age >= impact - 0.34
+		if jump != jumping:
+			if jump:
+				jumps += 1
+				var cue := routes.prompt.text
+				_check(cue.contains(Routes.DODGES[foe.pattern]) and cue.contains("/%d HP" % hp), "Show HP and dodge cue")
+			_key(KEY_SPACE, jump)
+			jumping = jump
+	_key(KEY_SPACE, false)
+	print("Level 20 shrine ", index, " jumps ", jumps, " HP ", player.health)
+	_check(jumps >= 4 and player.health == player.max_health, "Repeated attacks are avoidable")
+	_check(routes.spent[index] or routes.state == Routes.State.OPEN, "Kunai unlock the reward")
+	paused = false

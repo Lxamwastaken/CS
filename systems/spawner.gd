@@ -13,6 +13,7 @@ const OPENING_BEARINGS := [-1.38, -2.36, -0.63]
 @export var max_enemies: int = 250
 @export var entries: Array[SpawnEntry] = []
 @export var boss_scene: PackedScene
+@export var boss_health_override := 0
 @export var frenzy_wait: float = 0.1
 @export var frenzy_batch: int = 3
 @export var arena_half_size: float = 28.0       # a little inside the 30 m edge
@@ -41,8 +42,11 @@ func _process(_delta: float) -> void:
 func _spawn_boss() -> void:
 	var boss: Enemy = boss_scene.instantiate()
 	boss.target = player
+	if boss_health_override > 0:
+		boss.max_health = boss_health_override
 	boss.died.connect(run.start_frenzy)
 	add_child(boss)
+	boss.add_to_group(&"final_boss")
 	boss.global_position = _spawn_position()
 	boss.reset_physics_interpolation()
 

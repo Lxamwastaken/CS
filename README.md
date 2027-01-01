@@ -90,6 +90,8 @@ Choose **Outer Gardens** to try a 96 × 96 m course around the High Road jump. *
 3. Keep moving while the waves continue. Beat the keeper and follow the jade chest cue south for a charm and 18 seconds of Twin jade. You can pass either shrine without starting a fight.
 4. For a relic, look for the **three-point crown** above the sealed coffin on the south terrace, just east of the middle. Press **E** to challenge the Crowned Pallbearer. It starts at 320 HP and gives about 0.70 seconds of warning before each strike. Step between the two lanes, move off the marked circle, then jump as the wave reaches you. The sequence repeats while other enemies keep coming.
 
+Keeper strength locks in when you press **E**. Health uses whichever is higher, the timer or your level. At level 20 the Tollman and Slipjaw have 1,620 HP each and the Pallbearer has 1,760 HP. Each hit costs 25 HP. Watch the keeper’s health and dodge cue below the clock.
+
 After the Pallbearer falls, return to the gold beam at its shrine and press **E** to pick one of three relics. This extra coffin can be earned once per run and leaves timed coffins and visitor drops intact. Only one shrine fight can be active at a time. Start it before the eight-minute boss arrives.
 
 From **2:00** in Outer Gardens, some Slipjaws can open with a 12 m pounce. They can leap from beyond your starting knife range. Step out of the orange circle or jump as it closes. These attacks become more frequent during the boss and frenzy.
@@ -109,7 +111,9 @@ Run `godot --headless --fixed-fps 60 --script res://tests/check_outer_gardens.gd
 | First three XP costs | 5, 11, 14 | 3, 4, 5 |
 | Total XP to reach level 20 | 662 | 273 |
 
-On High Road, levels 2–4 always offer Sharper Hits or Sweep alongside the other choices. Each Sweep adds one target. The XP cost rises more steeply after levels 10 and 20 to leave room for combat in the late waves. All three maps keep the eight-minute boss, its five picks and the 300-enemy frenzy.
+On High Road, levels 2–4 always offer Sharper Hits or Sweep alongside the other choices. Each Sweep adds one target. The XP cost rises more steeply after levels 10 and 20 to leave room for combat in the late waves.
+
+The eight-minute boss has 4,200 HP on High Road and Outer Gardens. **Begin run** keeps the original 600 HP. Track its health under the clock. Defeating it still grants five picks and starts the 300-enemy frenzy.
 
 Run `godot --headless --fixed-fps 60 --script res://tests/check_pace.gd` to check both modes, the opening attacks and the boss reward.
 
@@ -123,7 +127,7 @@ For a desktop check, look for cyan lightning above the gold piercing trails. Ove
 
 ### Optional High Road shrine detours
 
-Look for floating jade on the ridge past the jump and on the west bank. Pass by freely or press **E** near a shrine before the boss arrives. A Crowned Tollman will answer. Jump its expanding wave to avoid 15 damage.
+Look for floating jade on the ridge past the jump and on the west bank. Pass by freely or press **E** near a shrine before the boss arrives. A Crowned Tollman will answer. Jump as its expanding wave reaches you. The wave speeds up from levels 5 to 20 and damage rises from 15 to 25.
 
 Defeat it, then follow the distance and direction under the clock. The chest appears behind a broken wall. Run through the seal to gain one level while keeping your existing XP. **Twin jade** also lets you hit two extra enemies per throw for 18 seconds of play. Sweep stays permanent.
 
