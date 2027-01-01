@@ -1,0 +1,31 @@
+# Capsule Survivors design
+
+**The player is a masked Thief racing through ancient gardens, choosing which treasures to pursue and which enemy powers to steal before the world overwhelms them.**
+
+This is the direction for future work. [Progress](PROGRESS.md) describes what is playable today.
+
+## Decisions that should matter
+
+- **Where do I go?** From a ridge, let the player spot two worthwhile destinations. A fast shortcut should reward skill. A missed jump should offer a way back.
+- **How do I fight?** Keep automatic kunai. Give positioning, jumping and sliding offensive uses. Try a stolen keeper ability as the first deliberate combat action.
+- **What does this build do differently?** A landing shockwave should make height valuable. Piercing knives should reward lining enemies up. Let exceptional combinations become powerful while keeping other routes viable.
+- **When do I leave?** Let the player weigh another detour against escalating danger. Make the cost of staying visible before they commit.
+
+## Keep the game recognizable
+
+Preserve the red scarf, masked silhouette, jade stonework, gold landmarks, dark coffin shapes and stylized low-poly enemies. Match new icons to the physical objects and enemy silhouettes. Use simple shapes that read at HUD size.
+
+Keep the environment visible during coffin choices. Let players skip the reveal and resume immediately after choosing unless another pick is pending. Combat warnings must remain visible over loot effects and damage numbers.
+
+## Guardrails for experiments
+
+- Keep the flat run and the existing Outer Gardens experience available as comparisons. Put major rule changes behind a separate playable route until evaluated.
+- Preserve Sweep +1 per pick, voluntary shrine activation, distinct jade and relic rewards, five boss picks and reliable retry.
+- Reward skillful movement without making speed upgrades mandatory. Test slopes, camera control, Swift Feet and missed jumps together.
+- Give threats a visible cue and a practical response. Measure how long fights last across builds before raising HP. Avoid erasing the benefit of a good build through automatic scaling.
+- Keep earned gold separate from XP. Show prices and what the player receives before commitment.
+- Prefer original mechanics and art rooted in the Thief and the keepers. Use Risk of Rain 2 and Megabonk as references for exploration, momentum and interacting builds.
+
+## Review question
+
+What decision does this change give the player, and how will a playtest reveal whether that decision was interesting? If the answer is unclear, narrow the experiment before adding content.

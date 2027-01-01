@@ -1,0 +1,38 @@
+# Capsule Survivors roadmap
+
+Start with [current progress](PROGRESS.md). Use [design principles](DESIGN.md) to evaluate changes. [Milestones](MILESTONES.md) records the earlier game.
+
+Each checkbox is a proposed playable change. Split large items into testable steps before starting. Open one PR per completed step. Record the PR beside the checkbox and distinguish tested work from merged work. Keep unfinished steps open.
+
+## M9 · Exploration and player freedom
+
+Keep the existing Outer Gardens route available for comparison. Build the experiment in small increments.
+
+- [ ] 9.01 Preserve downhill slide momentum into a jump. Compare flat, uphill and downhill launches with and without Swift Feet. Repeated jumps on flat ground must stay controlled.
+- [ ] 9.02 Improve landing and jump timing. Test buffered jumps, recovery after a missed ledge and steering in the air without losing the current ridge shortcut.
+- [ ] 9.03 Add one elevated route with a visible destination, a shortcut and a safe way back. Expand further only if players use it.
+- [ ] 9.04 Vary coffin and shrine placement across reachable sites. Reproduce layouts by seed and check that every reward has a return path.
+- [ ] 9.05 Give enemies run-local gold drops. Show the total separately from XP and clear it on retry.
+- [ ] 9.06 Show coffin prices before purchase. Charge once, keep free earned shrine rewards and test insufficient funds.
+- [ ] 9.07 Place a discoverable boss gate. Mark it after discovery and make it reachable from every starting area.
+- [ ] 9.08 Let the player activate the gate. Prevent duplicate bosses and preserve the five picks.
+- [ ] 9.09 Show rising world difficulty and explain the next threat. Keep the display readable during shrine fights.
+- [ ] 9.10 Test escalating overtime for players who delay the boss. Keep a route to the gate open.
+- [ ] 9.11 Offer a choice to leave after victory or stay for extra pressure and rewards. Test both exits and retry.
+
+**Playtest before expanding.** Compare two runs with different routes. Record the first detour, first purchase, when the player felt ready for the boss and why they stayed or left. Try one minute without enemies to judge traversal alone.
+
+## After M9 · In priority order
+
+- [ ] 01 Multiple weapons. Start with a returning crescent blade alongside kunai. Test targeting and readability before adding a third slot.
+- [ ] 02 Relic interactions. Prototype a movement build and a projectile build. Bound repeated effects and measure crowd performance.
+- [ ] 03 Stolen powers. Let the Thief equip one earned keeper move, starting with the Tollman wave. Make replacement explicit.
+- [ ] 04 Multiple stages. Carry gear into a second region with a distinct traversal challenge. Reset local encounters.
+- [ ] 05 Boss mechanics. Add readable attacks and repositioning opportunities. Compare offensive and defensive builds.
+- [ ] 06 Elite modifiers. Start with one clearly visible modifier and an obvious counter.
+- [ ] 07 Character selection. Prove a second character changes movement and combat choices.
+- [ ] 08 Permanent unlocks. Reward specific feats with new options and verify saved progress survives updates.
+- [ ] 09 Visible progression. Reflect equipment on the character without hiding enemy warnings.
+- [ ] 10 Run statistics. Show damage by source, cause of death, route, seed and discoveries.
+- [ ] 11 Endless mode. Carry a build through a loop and verify long-run stability and voluntary exit.
+- [ ] 12 Multiplayer. Revisit after single-player progression is stable. Prototype a two-player encounter before expanding scope.
