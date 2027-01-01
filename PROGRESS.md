@@ -2,12 +2,14 @@
 
 ## Resume here
 
-- Play `m10/run-statistics` on #49. Check the result screen with six relics and all damage sources, especially the last button at 1080p. Compare flat, Gold Crest seed 42 and transfer to Outer Gardens.
+- Play `m10/endless-rounds` stacked on #50. Check the result screen with six relics and all damage sources, especially the last button at 1080p. Compare flat, Gold Crest seed 42 and transfer to Outer Gardens.
 - Slide north and hold jump at the gold band. The jade path on the right works both ways without jumping. After a miss turn right from the low court. Check whether players can spot the coffin and find the return under pressure. Keep this one ridge until players use it.
-- M9.02 controller feel is still open. M10.09 needs a rendered visibility check. Next implementation is M10.11 optional endless after encore. Keep voluntary exit and test long runs.
+- M9.02 controller feel is still open. M10.09 needs a rendered visibility check. Before multiplayer, play a full encore and repeated Endless rounds. Check frame time, memory, HUD readability and exit to title with a late build.
 - Earlier stack runs from #7 through #27 in numerical order. See [README](README.md) for controls and playtest routes.
 
 ## Evidence and open questions
+
+- M10.11 makes the existing repeatable encore explicit. After the first encore, choose numbered 60-second rounds or leave at results. Existing spawn limits and elapsed HP growth remain. Godot 4.8 check_endless.gd passed 100 accelerated loops with Enter, a final enemy gate and retry in a reduced scene using the real run manager and results script, placeholder player and no art or live spawner. Full combat and export pending.
 
 - #27 passed 14 headless suites against an exported Windows Desktop PCK in Godot 4.8. This did not include a physical controller or a Windows desktop playthrough.
 - At level 20 the mixed build cleared isolated keepers in 10–12 seconds with timed jumps and died standing still. Check whether the faster Tollman wave reads through a crowd.

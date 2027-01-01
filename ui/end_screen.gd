@@ -31,6 +31,8 @@ func _show(won: bool) -> void:
 	message.text = "You survived" if won else "You fell"
 	var seconds := floori(run.prior_seconds + run.elapsed)
 	summary.text = "%02d:%02d     /     Level %d" % [seconds / 60, seconds % 60, player.level]
+	if run.encore_round > 0:
+		summary.text += "     /     Endless %d" % run.encore_round
 	if not won:
 		summary.text += "     /     Fell to %s" % run.death_cause
 	$Center/Box/Location/Place.text = _route().to_upper()
@@ -40,6 +42,8 @@ func _show(won: bool) -> void:
 		summary.text += "\n" + notice
 	restart_button.text = "Play again" if won else "Try again"
 	stay_button.visible = won
+	if run.encore_round >= 0:
+		stay_button.text = "Endless %d  /  %d s" % [run.encore_round + 1, ceili(run.encore_duration)]
 	next_stage_button.visible = won and get_tree().current_scene.scene_file_path != "res://traversal/outer_gardens.tscn"
 	charms.visible = not _picks.is_empty()
 	for child in charms.get_children():
@@ -99,6 +103,8 @@ func _on_next_stage() -> void:
 	get_tree().change_scene_to_file("res://traversal/outer_gardens.tscn")
 
 func _on_stay() -> void:
+	if not visible or not stay_button.visible or run.running:
+		return
 	get_tree().paused = false
 	visible = false
 	run.continue_after_victory()
