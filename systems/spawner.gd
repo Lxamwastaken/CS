@@ -19,6 +19,7 @@ const OPENING_BEARINGS := [-1.38, -2.36, -0.63]
 @export var frenzy_batch: int = 3
 @export var arena_half_size: float = 28.0       # a little inside the 30 m edge
 @export var frenzy_ramp_seconds: float = 60.0     # how long the frenzy speed-up takes
+@export var overtime_ramp_seconds: float = 90.0  # delayed gate pressure reaches its cap over this window
 var boss_spawned: bool = false
 var _arrivals := 0
 
@@ -36,8 +37,15 @@ func _process(_delta: float) -> void:
 	timer.wait_time = lerpf(start_wait, min_wait, t)
 	if run.frenzy:
 		timer.wait_time = frenzy_wait
+	elif gate_required and not boss_spawned and run.elapsed > run.boss_time:
+		timer.wait_time = maxf(min_wait * 0.55, timer.wait_time / _overtime_factor())
 	if not gate_required and not boss_spawned and run.elapsed >= run.boss_time:
 		summon_boss()
+
+func _overtime_factor() -> float:
+	if not gate_required or boss_spawned or run.frenzy or run.elapsed <= run.boss_time:
+		return 1.0
+	return 1.0 + clampf((run.elapsed - run.boss_time) / overtime_ramp_seconds, 0.0, 1.0) * 0.75
 
 func summon_boss() -> void:
 	if boss_spawned or run.frenzy or not run.running:
@@ -87,6 +95,7 @@ func _spawn_one() -> void:
 	# Keep early enemies at three hits. A single extra HP at 4s used to make it four.
 	var minutes := floorf(run.elapsed / 30.0) * 0.5
 	var speed_t: float = clampf(run.elapsed / ramp_seconds, 0.0, 1.0)
+	var overtime: float = _overtime_factor()
 	var pressure: float = 1.0
 	var frenzy_speed: float = 1.0
 	if run.frenzy:
@@ -97,8 +106,8 @@ func _spawn_one() -> void:
 			# Keep floor and wall slides, then retry the chase next physics tick.
 			enemy.max_slides = 3
 	enemy.target = player
-	enemy.max_health = int(enemy.max_health * (1.0 + minutes * health_growth_per_minute) * pressure)
-	enemy.speed = enemy.speed * (1.0 + speed_t * speed_growth) * frenzy_speed
+	enemy.max_health = int(enemy.max_health * (1.0 + minutes * health_growth_per_minute) * pressure * (1.0 + (overtime - 1.0) * 0.5))
+	enemy.speed = enemy.speed * (1.0 + speed_t * speed_growth) * frenzy_speed * overtime
 	add_child(enemy)
 	enemy.add_to_group("kind_" + entry.id)
 	enemy.global_position = _spawn_position(_arrivals)

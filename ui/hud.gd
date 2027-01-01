@@ -56,7 +56,8 @@ func _update_threat() -> void:
 	elif waves.boss_spawned:
 		threat_label.text = "BOSS ACTIVE"
 	elif run.gate_required and run.elapsed >= run.boss_time:
-		threat_label.text = "NEXT  /  FIND THE SOUTH GATE"
+		var overtime := ceili(run.elapsed - run.boss_time)
+		threat_label.text = "OVERTIME  /  SOUTH GATE  /  +%d s" % overtime
 	elif run.elapsed >= run.boss_time - 30.0:
 		threat_label.text = "NEXT  /  BOSS IN %d s" % ceili(run.boss_time - run.elapsed)
 	elif run.elapsed >= 90.0:
