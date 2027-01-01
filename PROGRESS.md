@@ -2,9 +2,9 @@
 
 ## Resume here
 
-- Play **Gold Crest** on `m9/gold-crest` stacked on [#31](https://github.com/Lxamwastaken/CS/pull/31). **Outer Gardens** and **Begin run** still provide the original garden and flat comparisons.
+- Play **Gold Crest** on `m9/crest-layouts` stacked on [#32](https://github.com/Lxamwastaken/CS/pull/32). **Outer Gardens** and **Begin run** still provide the original garden and flat comparisons.
 - Slide north and hold jump at the gold band. The jade path on the right works both ways without jumping. After a miss turn right from the low court. Check whether players can spot the coffin and find the return under pressure. Keep this one ridge until players use it.
-- M9.02 controller feel is still open. Next implementation is 9.04, reproducible reward sites with tested return paths. Keep the opening destination visible.
+- M9.02 controller feel is still open. Next is 9.05, run-local gold drops with a separate counter and retry reset.
 - Earlier stack runs from #7 through #27 in numerical order. See [README](README.md) for controls and playtest routes.
 
 ## Evidence and open questions
@@ -30,6 +30,11 @@
 - Godot 4.8 at 60 Hz, project and Windows Desktop PCK. The camera frustum and collision ray cleared the opening coffin. With waves disabled, keyboard routes including stop/turn waits took 320 ticks via the jump, 628 walking, 647 recovering after a miss and 178 jumping with Swift Feet ×5. The walk back reached spawn. These are scripted checks, not live combat times.
 - Slide, High Road and Outer Gardens passed from source. Visual readability, live pressure and native Windows play still need a person.
 
+## M9.04 evidence
+
+- Pause Gold Crest to read the seed. Launch `godot -- --layout-seed=42` and choose Gold Crest to repeat a layout (0–255). It fixes reward sites and keeper approaches. Player proximity still affects timed coffin order. Combat and relic hands stay independent.
+- All 256 arrangements reproduced. A keyboard lap passed within 1 m of all 27 possible altar and reward sites on foot and returned to spawn. Check whether the terrace landmarks still guide players to shifted shrines during combat.
+
 ## Low-overhead workflow
 
 1. Read this file and the next unchecked step. Check the latest relevant GitHub head, new PRs and feedback. Inspect older history only for conflicts or dependencies.
@@ -37,6 +42,7 @@
 3. Reproduce the baseline, implement one playable step and test its affected systems. For movement, start with these commands from the imported project root.
 
 ```sh
+godot --headless --fixed-fps 60 --script res://tests/check_crest_layout.gd -- --layout-seed=42
 godot --headless --fixed-fps 60 --script res://tests/check_gold_crest.gd
 godot --headless --fixed-fps 60 --script res://tests/check_speed_compare.gd
 godot --headless --fixed-fps 60 --script res://tests/check_momentum.gd
