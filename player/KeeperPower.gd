@@ -11,7 +11,6 @@ signal power_changed(label: String)
 var equipped_power: Power = Power.NONE
 var pending_power: Power = Power.NONE
 var cooldown_left := 0.0
-var _watched: Array[Visitor] = []
 @onready var player: Player = get_parent() as Player
 @onready var run: RunManager = get_tree().get_first_node_in_group(&"run_manager") as RunManager
 
@@ -24,9 +23,11 @@ func _process(delta: float) -> void:
 	cooldown_left = maxf(0.0, cooldown_left - delta)
 	for node in get_tree().get_nodes_in_group(&"pursuit_visitors"):
 		var visitor := node as Visitor
-		if visitor and not _watched.has(visitor):
-			visitor.died.connect(_on_visitor_died.bind(visitor))
-			_watched.append(visitor)
+		if visitor and visitor.species == Visitor.Species.TOLLMAN:
+			# The signal belongs to the live visitor and disappears with it.
+			var callback := _on_visitor_died.bind(visitor)
+			if not visitor.died.is_connected(callback):
+				visitor.died.connect(callback)
 	if equipped_power == Power.NONE:
 		return
 	if Input.is_action_just_pressed(&"keeper_replace") and pending_power != Power.NONE:
