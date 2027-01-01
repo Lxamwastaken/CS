@@ -2,9 +2,9 @@
 
 ## Resume here
 
-- Play **Gold Crest** on `m9/crest-layouts` stacked on [#32](https://github.com/Lxamwastaken/CS/pull/32). **Outer Gardens** and **Begin run** still provide the original garden and flat comparisons.
+- Play **Gold Crest** on `m9/collected-gold` stacked on [#33](https://github.com/Lxamwastaken/CS/pull/33). **Outer Gardens** and **Begin run** still provide the original garden and flat comparisons.
 - Slide north and hold jump at the gold band. The jade path on the right works both ways without jumping. After a miss turn right from the low court. Check whether players can spot the coffin and find the return under pressure. Keep this one ridge until players use it.
-- M9.02 controller feel is still open. Next is 9.05, run-local gold drops with a separate counter and retry reset.
+- M9.02 controller feel is still open. Next is 9.06. Measure gold at later coffin arrivals before setting prices. Preserve free shrine rewards and show the offer before charging once.
 - Earlier stack runs from #7 through #27 in numerical order. See [README](README.md) for controls and playtest routes.
 
 ## Evidence and open questions
@@ -35,6 +35,12 @@
 - Pause Gold Crest to read the seed. Launch `godot -- --layout-seed=42` and choose Gold Crest to repeat a layout (0–255). It fixes reward sites and keeper approaches. Player proximity still affects timed coffin order. Combat and relic hands stay independent.
 - All 256 arrangements reproduced. A keyboard lap passed within 1 m of all 27 possible altar and reward sites on foot and returned to spawn. Check whether the terrace landmarks still guide players to shifted shrines during combat.
 
+## M9.05 evidence
+
+- Gold Crest only. Each enemy jade carries one gold regardless of XP. The counter sits above HP and resets on retry. No prices yet. Check whether players notice when they earn gold in crowds.
+- Godot 4.8 fixed 60 Hz. All 18 headless suites passed against the Windows Desktop PCK. The gold test walked into pickup range and retried with Enter. Finish checked five boss choices on all four routes. An additional scripted Gold Crest boss-to-frenzy run finished with 299 collected gold and 31 minimum HP.
+- Three live-wave shortcut trials on layout 42 reached the opening coffin at 5.23 s with zero gold. Keep that opening free so a clean jump still pays off. Later income needs separate measurement.
+
 ## Low-overhead workflow
 
 1. Read this file and the next unchecked step. Check the latest relevant GitHub head, new PRs and feedback. Inspect older history only for conflicts or dependencies.
@@ -42,6 +48,8 @@
 3. Reproduce the baseline, implement one playable step and test its affected systems. For movement, start with these commands from the imported project root.
 
 ```sh
+godot --headless --fixed-fps 60 --script res://tests/check_gold.gd
+godot --headless --fixed-fps 60 --script res://tests/check_finish.gd
 godot --headless --fixed-fps 60 --script res://tests/check_crest_layout.gd -- --layout-seed=42
 godot --headless --fixed-fps 60 --script res://tests/check_gold_crest.gd
 godot --headless --fixed-fps 60 --script res://tests/check_speed_compare.gd

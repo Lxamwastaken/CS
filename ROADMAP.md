@@ -16,8 +16,8 @@ Keep the existing Outer Gardens route available for comparison. Build the experi
   - [x] Reward directional wall exits and combined chains over both baselines. Require landing before another kick, including at corners. Test with zero and five Swift Feet stacks.
 - [ ] 9.02 playtest. Confirm timing, camera comfort and usable wall exits in Outer Gardens alongside the measured route tests.
 - [x] 9.03 Gold Crest ([#32](https://github.com/Lxamwastaken/CS/pull/32)) adds one ridge with a visible coffin, a slide-jump shortcut and a two-way walking route. Expand further only if players use it.
-- [x] 9.04 Vary Gold Crest coffins and shrines on `m9/crest-layouts`. Reproduce 256 layouts by seed and verify a walking circuit through all 27 possible sites.
-- [ ] 9.05 Give enemies run-local gold drops. Show the total separately from XP and clear it on retry.
+- [x] 9.04 Vary Gold Crest coffins and shrines in [#33](https://github.com/Lxamwastaken/CS/pull/33). Reproduce 256 layouts by seed and verify a walking circuit through all 27 possible sites.
+- [x] 9.05 Gold Crest (`m9/collected-gold`) grants one gold per collected enemy drop. Show gold separately from XP and reset on retry.
 - [ ] 9.06 Show coffin prices before purchase. Charge once, keep free earned shrine rewards and test insufficient funds.
 - [ ] 9.07 Place a discoverable boss gate. Mark it after discovery and make it reachable from every starting area.
 - [ ] 9.08 Let the player activate the gate. Prevent duplicate bosses and preserve the five picks.

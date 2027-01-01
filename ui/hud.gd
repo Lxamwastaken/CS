@@ -18,7 +18,14 @@ func _ready() -> void:
 	_on_health_changed(player.health, player.max_health)
 	_on_xp_changed(player.xp, player.xp_needed, player.level)
 	run = get_tree().get_first_node_in_group("run_manager") as RunManager
+	$Gold.visible = run.gold_enabled
+	if run.gold_enabled:
+		run.gold_changed.connect(_show_gold)
+		_show_gold(run.gold)
 	remaining_label.visible = false
+
+func _show_gold(total: int) -> void:
+	$Gold.text = "%d Gold" % total
 
 func _on_xp_changed(current: int, needed: int, level: int) -> void:
 	if not level_label.text.is_empty():

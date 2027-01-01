@@ -28,7 +28,7 @@ func _choose(menu: Choices) -> void:
 func _test() -> void:
 	seed(42)
 	for path: String in ["res://scenes/main.tscn", "res://traversal/high_road.tscn",
-			"res://traversal/outer_gardens.tscn"]:
+			"res://traversal/outer_gardens.tscn", "res://traversal/gold_crest.tscn"]:
 		change_scene_to_file(path)
 		await scene_changed
 		await _finish(path)
@@ -46,6 +46,8 @@ func _finish(path: String) -> void:
 	var waves := current_scene.get_node("Spawner") as Spawns
 	var menu := current_scene.get_node("level_up") as Choices
 	var result := current_scene.get_node("CanvasLayer") as Results
+	var gold_route := path == "res://traversal/gold_crest.tscn"
+	_check(current_scene.get_node("hud/Gold").visible == gold_route, "Only Gold Crest shows gold")
 	waves.timer.stop()
 	player.auto_attack.process_mode = Node.PROCESS_MODE_DISABLED
 	run.elapsed = run.boss_time
@@ -88,6 +90,7 @@ func _finish(path: String) -> void:
 			break
 	print(path, " boss picks ", menu.pending, " jade ", player.xp)
 	_check(menu.pending == 5 and player.level == 25 and player.xp == 1, "Five boss picks plus spare jade")
+	_check(run.gold == int(gold_route), "Boss pays one gold on Gold Crest, spare jade pays none")
 	for i in 5:
 		if menu.pending == 0:
 			break
@@ -127,6 +130,7 @@ func _finish(path: String) -> void:
 	var retry_run := current_scene.get_node("RunManager") as RunManager
 	var retry_menu := current_scene.get_node("level_up") as Choices
 	_check(current_scene.scene_file_path == path and retry.level == 1 and not paused and not retry_run.frenzy, "Fresh retry")
+	_check(retry_run.gold == 0, "Victory retry resets gold")
 	losses = 0
 	retry.died.connect(func() -> void: losses += 1)
 	# The same physics step can also deliver a lethal hit after a pickup.
