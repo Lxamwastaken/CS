@@ -15,7 +15,6 @@
 [ext_resource type="AudioStream" path="res://audio/foley/impactGlass_light_001.ogg" id="11_burst"]
 [ext_resource type="AudioStream" path="res://audio/hit.ogg" id="12_hit"]
 [ext_resource type="AudioStream" path="res://audio/foley/footstep_snow_002.ogg" id="13_rush"]
-[ext_resource type="AudioStream" path="res://audio/foley/footstep_concrete_001.ogg" id="14_latch"]
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=1105048587]
 process_mode = 3
@@ -102,7 +101,7 @@ stream = ExtResource("13_rush")
 volume_db = -14.0
 pitch_scale = 0.72
 
-[node name="Latch" type="AudioStreamPlayer" parent="Reveal"]
-stream = ExtResource("14_latch")
+[node name="Crack" type="AudioStreamPlayer" parent="Reveal"]
+stream = ExtResource("11_burst")
 volume_db = -8.0
-pitch_scale = 1.5
+pitch_scale = 1.05
