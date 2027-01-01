@@ -14,6 +14,12 @@ Godot 4.8 headless `tests/check_sunfall_vale.gd` passed keyboard entry, 96 rim r
 
 ### M11.03b playtest sheet
 
+On `m11/baseline-recorder` above #58, run `godot --script res://tests/record_baseline.gd` from the project root. Keep the terminal open. Choose Open or Outer Gardens and tap F9 when you first feel forced to dodge. Repeat to mark later threats. Record the cue and reason separately. No marker is recorded as -1. Launch normally to play without recording.
+
+Console lines beginning with BASELINE contain JSON. Compare window rows at 20-second intervals of game time. Marker and result rows include the partial window since the last boundary. Spawns count wave arrivals only, excluding bosses and shrine encounters. Picks are per scene. Longest hit-free time includes the opening and quiet periods and cannot establish whether the player felt safe. Use fresh starts for each strategy.
+
+Godot 4.8 reduced-scene check_baseline.gd passed Enter, F9, recovery, window counts, exit, reset and death. Separate simulated reward signals recorded Swift Feet and Razor Feather. Full-game capture still pending. check_speed_compare.gd reproduced the M9 times below. A 100-tick downhill probe on Sunfall measured horizontal travel peaks of 20.25, 31.00 and 31.00 m/s at base, five and fourteen Swift Feet equivalents. No tuning changes.
+
 1. Start with Vessel and normal health. On Open Gardens, run the perimeter using ordinary turns. Repeat while actively dodging, sliding and jumping. Repeat the pair on Outer Gardens. Keep live spawns, XP, automatic attacks and animations enabled. Use similar picks where possible and note differences. Alternate which strategy goes first.
 2. Compare the first 20 seconds with the controlled trials, then continue into progression. Record hits and arrivals over equal time windows. A player who dies early has a shorter exposure. Report time to death separately. Note any corner with no visible exit.
 3. Once the build clears ordinary packs effortlessly, record the level, weapons and relics. In comparable encounters try standing still, repeating a lap and reacting to warnings. Record the longest safe interval, the first forced move and whether the cue was visible. Continue through the boss and frenzy where possible. Check whether staying after victory is an interesting risk.
