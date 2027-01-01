@@ -11,6 +11,9 @@
 [ext_resource type="FontFile" path="res://ui/type/Fraunces_700Bold.ttf" id="8_serif"]
 [ext_resource type="Texture2D" path="res://ui/ink/bough.svg" id="9_leaf"]
 
+[ext_resource type="Script" path="res://relics/reveal.gd" id="10_reveal"]
+[ext_resource type="AudioStream" path="res://audio/foley/impactGlass_light_001.ogg" id="11_burst"]
+
 [node name="CanvasLayer" type="CanvasLayer" unique_id=1105048587]
 process_mode = 3
 script = ExtResource("1_m7xbl")
@@ -72,3 +75,16 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_constants/separation = 38
 alignment = 1
+
+[node name="Reveal" type="Control" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("10_reveal")
+
+[node name="Burst" type="AudioStreamPlayer" parent="Reveal"]
+stream = ExtResource("11_burst")
+volume_db = -9.0
+pitch_scale = 1.43
