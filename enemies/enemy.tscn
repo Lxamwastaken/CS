@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cfjkelpbltmdd" path="res://items/gem.tscn" id="2_7frlh"]
 [ext_resource type="PackedScene" uid="uid://bojdbocxvwiqg" path="res://ui/damage_number.tscn" id="3_orwns"]
 [ext_resource type="PackedScene" uid="uid://fp5jjxknrhho" path="res://GroveColour/GroveColour/Characters/Enemy.tscn" id="4_a6vjd"]
+[ext_resource type="Script" path="res://enemies/elite_modifier.gd" id="5_elite"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_stuq3"]
 
@@ -92,3 +93,6 @@ advance_expression_base_node = NodePath("..")
 anim_player = NodePath("../Pivot/Enemy/AnimationPlayer")
 
 [editable path="Pivot/Enemy"]
+
+[node name="EliteModifier" type="Node3D" parent="."]
+script = ExtResource("5_elite")

@@ -116,6 +116,10 @@ func _spawn_one() -> void:
 		# Keep floor and wall slides, then retry the chase next physics tick.
 		enemy.max_slides = 3
 	enemy.target = player
+	if run.elapsed >= 120.0 and _arrivals % 8 == 0:
+		var elite := enemy.get_node_or_null("EliteModifier") as EliteModifier
+		if elite:
+			elite.set_modifier(EliteModifier.Type.VOLATILE)
 	enemy.max_health = int(enemy.max_health * (1.0 + minutes * health_growth_per_minute) * pressure * (1.0 + (overtime - 1.0) * 0.5))
 	enemy.speed = enemy.speed * (1.0 + speed_t * speed_growth) * frenzy_speed * overtime
 	add_child(enemy)
