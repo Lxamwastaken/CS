@@ -29,6 +29,8 @@ func _ready() -> void:
 		_select(StageCarry.selected_character)
 	$Center/Box/Home/Outer.visible = not in_run
 	$Center/Box/Home/Outer.pressed.connect(_begin_outer)
+	$Center/Box/Home/OpenGardens.visible = not in_run
+	$Center/Box/Home/OpenGardens.pressed.connect(_begin_open_gardens)
 	$Center/Box/Home/Crest.visible = not in_run
 	$Center/Box/Home/Crest.pressed.connect(_begin_crest)
 	if in_run:
@@ -126,6 +128,9 @@ func _begin_outer() -> void:
 
 func _begin_crest() -> void:
 	get_tree().change_scene_to_file("res://traversal/gold_crest.tscn")
+
+func _begin_open_gardens() -> void:
+	get_tree().change_scene_to_file("res://traversal/open_gardens.tscn")
 
 func _leave_run() -> void:
 	get_tree().paused = false
