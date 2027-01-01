@@ -11,11 +11,11 @@ Movement rule: timed bunny hops and directional wall jumps should beat sprinting
 Keep the existing Outer Gardens route available for comparison. Build the experiment in small increments.
 
 - [x] 9.01 Preserve downhill slide momentum into a jump and cap horizontal velocity at 31 m/s in #30. See 9.02 for the corrected slide comparison.
-- [x] 9.02 Improve jump buffering, landing timing and air control on `m9/landing-control`. Verify missed-ledge recovery and the ridge shortcut.
+- [x] 9.02 Improve jump buffering, landing timing and air control in [#31](https://github.com/Lxamwastaken/CS/pull/31). Verify missed-ledge recovery and the ridge shortcut.
   - [x] Reward timed bunny hops over repeated slides and sprinting. Compare late jumps, early buffers and button spam.
   - [x] Reward directional wall exits and combined chains over both baselines. Require landing before another kick, including at corners. Test with zero and five Swift Feet stacks.
 - [ ] 9.02 playtest. Confirm timing, camera comfort and usable wall exits in Outer Gardens alongside the measured route tests.
-- [ ] 9.03 Add one elevated route with a visible destination, a shortcut and a safe way back. Expand further only if players use it.
+- [x] 9.03 Gold Crest (`m9/gold-crest`) adds one ridge with a visible coffin, a slide-jump shortcut and a two-way walking route. Expand further only if players use it.
 - [ ] 9.04 Vary coffin and shrine placement across reachable sites. Reproduce layouts by seed and check that every reward has a return path.
 - [ ] 9.05 Give enemies run-local gold drops. Show the total separately from XP and clear it on retry.
 - [ ] 9.06 Show coffin prices before purchase. Charge once, keep free earned shrine rewards and test insufficient funds.
@@ -41,4 +41,3 @@ Keep the existing Outer Gardens route available for comparison. Build the experi
 - [ ] 10 Run statistics. Show damage by source, cause of death, route, seed and discoveries.
 - [ ] 11 Endless mode. Carry a build through a loop and verify long-run stability and voluntary exit.
 - [ ] 12 Multiplayer. Revisit after single-player progression is stable. Prototype a two-player encounter before expanding scope.
-
