@@ -44,14 +44,30 @@ func _volley(hits: Array[Enemy]) -> void:
 	# One direct or piercing hit per foe, even where two Sweep paths cross.
 	var struck := hits.duplicate()
 	if ranks[Relic.FEATHER]:
+		var pierce_budget := _projectile_pierce_budget()
 		for first in hits:
 			var axis := first.global_position - player.global_position
 			axis.y = 0
 			if not axis.is_zero_approx():
-				_extend(first, axis.normalized(), ranks[Relic.FEATHER], crowd, struck, cuts)
+				_extend(first, axis.normalized(), pierce_budget, crowd, struck, cuts)
 	if ranks[Relic.STORM]:
-		_extend(hits[0], Vector3.ZERO, 1 + ranks[Relic.STORM], crowd, hits.duplicate(), arcs)
+		_extend(hits[0], Vector3.ZERO, _projectile_arc_budget(), crowd, hits.duplicate(), arcs)
 	art.volley(self, cuts, arcs)
+
+func _projectile_pierce_budget() -> int:
+	return mini(4, ranks[Relic.FEATHER] + (1 if _projectile_resonance() else 0))
+
+func _projectile_arc_budget() -> int:
+	return mini(4, 1 + ranks[Relic.STORM] + (1 if _projectile_resonance() else 0))
+
+func _projectile_resonance() -> bool:
+	return ranks[Relic.FEATHER] >= 2 and ranks[Relic.STORM] >= 2
+
+func movement_landing_radius() -> float:
+	return 3.0 + ranks[Relic.EARTH] + (1.0 if _movement_resonance() else 0.0)
+
+func _movement_resonance() -> bool:
+	return ranks[Relic.EARTH] > 0 and ranks[Relic.CLOAK] > 0
 
 func _extend(first: Enemy, axis: Vector3, count: int, crowd: Array[Node], struck: Array[Enemy],
 		links: PackedVector3Array) -> void:
@@ -106,7 +122,7 @@ func _physics_process(_delta: float) -> void:
 		_bursts(centres, false)
 
 func _bursts(centres: Array[Vector3], landing: bool) -> void:
-	var radius := 3.0 + ranks[Relic.EARTH] if landing else 3.0
+	var radius := movement_landing_radius() if landing else 3.0
 	var power := player.auto_attack.damage
 	if not landing:
 		power = ceili(power * (1 + ranks[Relic.CHAIN]) * 0.25)

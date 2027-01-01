@@ -104,3 +104,8 @@ godot --headless --fixed-fps 60 --script res://tests/check_outer_gardens.gd
 
 - Added a returning crescent weapon beside kunai. It independently acquires the nearest enemy, travels out and back, deals one hit, and clears its visual before the next cooldown. The weapon starts at 8 damage, 10 m range and 1.15 s cooldown so it adds a distinct second rhythm without replacing the kunai build.
 - Added `check_crescent.gd` for presence, bounded values, exact-one-hit behavior and return cleanup. Full Godot/export execution remains pending until the complete remote tree is available; human playtest must judge target readability and whether the second weapon adds decisions instead of noise.
+
+## M10.02 evidence
+
+- Added two explicit build resonances without changing rank-one behavior: Earthbreaker + Phantom Cloak adds 1 m to landing shockwaves; Razor Feather + Storm Pendant at rank II+ adds one projectile link, capped at four pierces/arcs.
+- Added `check_relic_builds.gd` for resonance activation and cap behavior. Full Godot/export execution remains pending until the complete remote tree is available; human playtest must compare movement and projectile builds against single-relic builds under dense waves.
