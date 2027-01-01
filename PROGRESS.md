@@ -2,7 +2,18 @@
 
 ## Resume here
 
-- `m11/perimeter-baseline` on #53 adds a controlled chase benchmark. Keep Open Gardens and Outer Gardens available. Next, repeat with normal HP, weapons and mixed waves. Log survival and whether changing direction, jumping or sliding avoids hits at equal spawn counts. Check live corner escapes before tuning density.
+- Play `m11/mixed-escapes` on #55. Compare full live waves on Open and Outer Gardens with the controlled results below. Check corner escape readability and whether running straight avoids too much pressure. No tuning yet.
+
+### M11.03a matched mixed groups
+
+Run `godot --headless --fixed-fps 60 --script res://tests/measure_escapes.gd -- --pair=11` separately for seeds 11, 22, 33, 44 and 55. Each 20 s trial starts 20 m before the first turn with 100 HP and level-one kunai and crescent. Stop the wave timer, spawn 30 guards and 10 rotating Slipjaw/Tollman/Pallbearer visitors with the real placement function, disable XP rewards. Both paths turn at the perimeter. The evasive path presses slide every 90 ticks and jump 14 ticks later.
+
+| Map | Run hits by seed | Evasive hits by seed | Damage dealt, run / evasive |
+|---|---|---|---|
+| Outer | 2, 2, 1, 3, 3 | 1, 1, 1, 2, 1 | 1632 / 1462 |
+| Open | 1, 1, 0, 3, 1 | 0, 0, 0, 1, 0 | 1392 / 1282 |
+
+Godot 4.8 at 60 Hz. All 20 trials survived all 40 arrivals. Each evasive trial logged 14 jumps and slides and one additional turn. Seed 11 reproduced on repeat. Reduced project used production movement, attack logic, enemy AI, collision geometry and spawn positioning. Simplified presentation, 1.5 s placeholder visitor animations, inert drops and no live spawn selection. Extra distance changes encounters. This measures a route strategy, not the isolated effect of jump timing. Full project, export and human trials remain open.
 
 - Play `m11/open-gardens` on #52 via Open Gardens on the title screen. Compare the flat 180 m square with Outer Gardens. Check whether the opening coffin is visible, whether the three shrines are easy to find, and how long a player can safely run straight or circle the perimeter. Keep spawn timing unchanged until measured.
 - Godot 4.8 check_open_gardens.gd passed Enter, four wall rays, corner floors, 400 spawn samples and site data in a reduced fixture using the menu script, course, production collision shapes and base spawner. Stand-ins for art, player and encounter nodes. Verify 1080p menu fit, terrain visuals, live encounters and export in the full project.

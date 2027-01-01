@@ -47,4 +47,5 @@ Keep the existing Outer Gardens route available for comparison. Build the experi
 
 - [x] 01 Open Gardens. Add a flat 180 × 180 m comparison with local spawns, coffins and voluntary shrines. Run check_open_gardens.gd.
 - [x] 02 Compare straight runs and four perimeter turns against Outer Gardens under controlled guard pursuit. See `tests/measure_perimeter.gd` and PROGRESS.md.
-- [ ] 03 Verify live mixed-wave escapes on both maps with normal HP and attacks. Compare uninterrupted movement with deliberate evasive inputs at equal spawn counts before tuning swarm behaviour.
+- [x] 03a Compare matched mixed groups with starter weapons and normal HP in `tests/measure_escapes.gd`. See PROGRESS.md for reduced-scene limits.
+- [ ] 03b Verify the same escapes in the full game with live wave selection, real animation timings and progression before tuning swarm behaviour.
