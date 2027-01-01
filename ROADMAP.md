@@ -13,6 +13,7 @@ Each checkbox is a proposed playable change. Split large items into testable ste
 - [x] 03a [Controlled mixed waves](https://github.com/Lxamwastaken/CS/pull/56). Compare starter weapons and normal HP with matched groups. All 20 short trials survived. See [test limitations](PROGRESS.md).
 - [x] 03b preparation. Add the opt-in 20-second playtest recorder and keyboard check. See `tests/record_baseline.gd`.
 - [x] 03c Swarm-load probe. Add `measure_swarm_load.gd` for 100, 250 and 500 live enemies without changing spawn budgets.
+- [x] 03d Kunai visual continuity. Keep thrown kunai visible at 250, 100, 92, 50, 20 and 10 ms intervals without changing damage or timer cadence. Verify with `tests/check_kunai_visual_continuity.gd` in dense crowds.
 - [ ] 03b **Full-game baseline.** Use the paired runs in [the handoff](PROGRESS.md) with live spawns, real animations, XP and weapons. Include a late build. Identify the first forced dodge and longest safe stretch before changing timing or density.
 - [ ] 04 **Interception.** On Open Gardens, redirect a few existing arrivals ahead of sustained travel. Telegraph the approach and leave a gap. Compare holding course, turning and jumping at equal spawn counts. Reject immediate contact spawns and trapped corners.
 - [ ] 05 **Directional swarms.** Try one clearly signalled flank followed by a lull. Compare it with steady pressure at the same total count. Retain it only if players change their route and can explain why.

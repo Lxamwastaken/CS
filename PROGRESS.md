@@ -18,6 +18,12 @@ Human playtest reported that Endless wave 11 at level 100 remained AFK-capable w
 
 Added `tests/measure_swarm_load.gd` to sample 100, 250 and 500 live enemies for 60 physics frames with attacks and spawning paused. It logs wall time and average frame time without changing normal wave budgets. Full project execution remains pending because this workspace lacks the complete runtime assets.
 
+### M11.03d kunai visual continuity
+
+At intervals below 92 ms, the old preview used `Timer.time_left` as both its flight progress and lifetime. At 10 ms, that can be shorter than one rendered frame, so the kunai appears to vanish even though damage still lands. The fix gives each thrown blade an independent 80 ms visual flight and primes it with an 80 ms minimum lead when cooldowns are faster. Damage, target selection, cooldown cadence and hit sounds are unchanged.
+
+Added `tests/check_kunai_visual_continuity.gd` for 250, 100, 92, 50, 20 and 10 ms intervals with 100, 250 and 500 crowd fixtures. The reduced QA fixture passed all 18 combinations with zero visual gaps; peak active visuals at 10 ms were 28. Full rendered combat, actual dense Endless enemies, frame cost and export remain blocked until the complete project is available.
+
 ### M11.03b playtest sheet
 
 On `m11/baseline-recorder` above #58, run `godot --script res://tests/record_baseline.gd` from the project root. Keep the terminal open. Choose Open or Outer Gardens and tap F9 when you first feel forced to dodge. Repeat to mark later threats. Record the cue and reason separately. No marker is recorded as -1. Launch normally to play without recording.
