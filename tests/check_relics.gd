@@ -187,3 +187,12 @@ func _combat() -> void:
 	_check(c.health == hp - 5, "Nearby kill explodes once")
 	player.auto_attack._attack()
 	_check(c.health == hp - 15, "Losing one target in flight preserves the rest of the volley")
+	await _frames(20)
+	hp = c.health
+	# Two close impacts and one across the target share one visual batch.
+	for x in [-1.0, -0.5, 1.5]:
+		fx.blasts.append(c.global_position + Vector3.RIGHT * x)
+	await _frames(2)
+	_check(c.health == hp - 15 and fx.art._rims.size() == 2, "Three hits, two distinct ground rings")
+	await _frames(20)
+	_check(fx.art._rims.is_empty(), "Retire all the rings when their mesh fades")

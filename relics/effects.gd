@@ -39,6 +39,8 @@ func _volley(hits: Array[Enemy]) -> void:
 	if not run.running or (not ranks[Relic.FEATHER] and not ranks[Relic.STORM]):
 		return
 	var crowd := get_tree().get_nodes_in_group(&"enemies")
+	var cuts := PackedVector3Array()
+	var arcs := PackedVector3Array()
 	# One direct or piercing hit per foe, even where two Sweep paths cross.
 	var struck := hits.duplicate()
 	if ranks[Relic.FEATHER]:
@@ -46,11 +48,13 @@ func _volley(hits: Array[Enemy]) -> void:
 			var axis := first.global_position - player.global_position
 			axis.y = 0
 			if not axis.is_zero_approx():
-				_extend(first, axis.normalized(), ranks[Relic.FEATHER], crowd, struck)
+				_extend(first, axis.normalized(), ranks[Relic.FEATHER], crowd, struck, cuts)
 	if ranks[Relic.STORM]:
-		_extend(hits[0], Vector3.ZERO, 1 + ranks[Relic.STORM], crowd, hits.duplicate())
+		_extend(hits[0], Vector3.ZERO, 1 + ranks[Relic.STORM], crowd, hits.duplicate(), arcs)
+	art.volley(self, cuts, arcs)
 
-func _extend(first: Enemy, axis: Vector3, count: int, crowd: Array[Node], struck: Array[Enemy]) -> void:
+func _extend(first: Enemy, axis: Vector3, count: int, crowd: Array[Node], struck: Array[Enemy],
+		links: PackedVector3Array) -> void:
 	var lightning := axis == Vector3.ZERO
 	var source := first.global_position
 	var power := player.auto_attack.damage
@@ -73,7 +77,8 @@ func _extend(first: Enemy, axis: Vector3, count: int, crowd: Array[Node], struck
 		if not best:
 			break
 		struck.append(best)
-		art.streak(self, source + Vector3.UP, best.global_position + Vector3.UP, lightning)
+		links.append(source + Vector3.UP)
+		links.append(best.global_position + Vector3.UP)
 		source = best.global_position
 		best.take_damage(ceili(power * 0.5) if lightning else power)
 
@@ -89,30 +94,44 @@ func _physics_process(_delta: float) -> void:
 	_sliding = player.sliding
 	if player.is_on_floor():
 		if ranks[Relic.EARTH] and _peak - player.global_position.y >= 1.5:
-			_burst(player.global_position, true)
+			_bursts([player.global_position], true)
 		_peak = player.global_position.y
 	else:
 		_peak = maxf(_peak, player.global_position.y)
 	# Secondary kills enqueue their own bursts. Never recurse through a crowd.
-	for i in mini(4, blasts.size()):
-		_burst(blasts.pop_front(), false)
+	if not blasts.is_empty():
+		var centres: Array[Vector3] = []
+		for i in mini(4, blasts.size()):
+			centres.append(blasts.pop_front())
+		_bursts(centres, false)
 
-func _burst(centre: Vector3, landing: bool) -> void:
+func _bursts(centres: Array[Vector3], landing: bool) -> void:
 	var radius := 3.0 + ranks[Relic.EARTH] if landing else 3.0
 	var power := player.auto_attack.damage
 	if not landing:
 		power = ceili(power * (1 + ranks[Relic.CHAIN]) * 0.25)
-	art.wave(self, centre, radius, course, landing)
-	for foe: Enemy in get_tree().get_nodes_in_group(&"enemies"):
-		if centre.distance_squared_to(foe.global_position) <= radius * radius and _available(foe):
-			foe.take_damage(power)
+	art.waves(self, centres, radius, course, landing)
+	# Share the lookup, but check health again after every explosion.
+	var crowd := get_tree().get_nodes_in_group(&"enemies")
+	for centre in centres:
+		for foe: Enemy in crowd:
+			if centre.distance_squared_to(foe.global_position) <= radius * radius and _available(foe):
+				foe.take_damage(power)
 
 func _place_blades() -> void:
+	var camera := get_viewport().get_camera_3d()
 	for i in blades.size():
 		var angle := run.elapsed * 4.0 + TAU * i / blades.size()
 		var offset := Vector3(1.8, 0.95, 0).rotated(Vector3.UP, angle)
-		blades[i].position = player.global_position + offset
-		blades[i].rotation = Vector3(0.6, angle + PI * 0.5, 0.0)
+		var blade := blades[i]
+		blade.position = player.global_position + offset
+		# Keep +X tangent to the orbit and roll the broad face toward the lens.
+		var tangent := Vector3.FORWARD.rotated(Vector3.UP, angle)
+		var view := camera.global_position - blade.global_position if camera else Vector3.UP
+		var edge := view.cross(tangent).normalized()
+		if edge.is_zero_approx():
+			edge = Vector3.UP
+		blade.basis = Basis(tangent, edge, tangent.cross(edge))
 
 func _cut() -> void:
 	_next_cut = run.elapsed + 0.08
