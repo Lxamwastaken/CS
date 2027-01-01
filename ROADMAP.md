@@ -31,7 +31,7 @@ Keep the existing Outer Gardens route available for comparison. Build the experi
 
 - [x] 01 Multiple weapons. Add a returning crescent blade alongside kunai in [#41](https://github.com/Lxamwastaken/CS/pull/41). Test one-target damage, return cleanup and readability before adding a third slot.
 - [x] 02 Relic interactions. Prototype bounded movement and projectile resonances in [#42](https://github.com/Lxamwastaken/CS/pull/42). Keep repeated effects capped and measure crowd performance before adding more.
-- [ ] 03 Stolen powers. Let the Thief equip one earned keeper move, starting with the Tollman wave. Make replacement explicit.
+- [x] 03 Stolen powers. Equip the Tollman wave after an earned keeper defeat in [#43](https://github.com/Lxamwastaken/CS/pull/43). Make replacement explicit and bound the active cooldown.
 - [ ] 04 Multiple stages. Carry gear into a second region with a distinct traversal challenge. Reset local encounters.
 - [ ] 05 Boss mechanics. Add readable attacks and repositioning opportunities. Compare offensive and defensive builds.
 - [ ] 06 Elite modifiers. Start with one clearly visible modifier and an obvious counter.

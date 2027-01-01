@@ -25,7 +25,7 @@ Keep the environment visible during coffin choices. Let players skip the reveal 
 - Give threats a visible cue and a practical response. Show the current escalation and the next threat at the HUD edge, with enough room for shrine and coffin prompts. After a delayed gated boss, make overtime pressure rise in a capped ramp while keeping the gate route visible. Measure how long fights last across builds before raising HP. Avoid erasing the benefit of a good build through automatic scaling.
 - Keep earned gold separate from XP. Show prices and what the player receives before commitment.
 - Relic interactions must be bounded and legible: movement combinations can widen a landing response, projectile combinations can add links, but repeated effects must have a hard budget and a measurable crowd-performance test.
-- Prefer original mechanics and art rooted in the Thief and the keepers. Use Risk of Rain 2 and Megabonk as references for exploration, momentum and interacting builds.
+- Prefer original mechanics and art rooted in the Thief and the keepers. A stolen power must be earned, visibly equipped, explicitly replaceable and cooldown-bound. Use Risk of Rain 2 and Megabonk as references for exploration, momentum and interacting builds.
 
 ## Review question
 

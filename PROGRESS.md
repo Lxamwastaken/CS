@@ -109,3 +109,8 @@ godot --headless --fixed-fps 60 --script res://tests/check_outer_gardens.gd
 
 - Added two explicit build resonances without changing rank-one behavior: Earthbreaker + Phantom Cloak adds 1 m to landing shockwaves; Razor Feather + Storm Pendant at rank II+ adds one projectile link, capped at four pierces/arcs.
 - Added `check_relic_builds.gd` for resonance activation and cap behavior. Full Godot/export execution remains pending until the complete remote tree is available; human playtest must compare movement and projectile builds against single-relic builds under dense waves.
+
+## M10.03 evidence
+
+- Added the first stolen power, Tollman Wave. A defeated Tollman unlocks it, Q activates one bounded radial wave, and R is reserved for explicit replacement when a later keeper power is offered. The wave deals 60% of current kunai damage in a 4.5 m radius with an 8 s cooldown.
+- Added `check_keeper_power.gd` for locked state, explicit equip, one activation, nearby damage and cooldown spam rejection. Full Godot/export execution remains pending until the complete remote tree is available; human playtest must judge telegraph readability and whether the power competes fairly with automatic weapons.
