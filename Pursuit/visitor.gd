@@ -223,7 +223,7 @@ func _hit_if_grounded(player: Player) -> void:
 	var ground := course.height_at(player.global_position) if course else origin.y
 	if player.health > 0 and player.invuln_timer.is_stopped() and player.global_position.y - ground < CLEARANCE:
 		_fx.connect_hit(player.global_position, age - IMPACT[species])
-		player.take_damage(attack_damage)
+		player.take_damage(attack_damage, ["Slipjaw", "Tollman", "Pallbearer"][species])
 
 func _cancel() -> void:
 	if is_instance_valid(_fx):

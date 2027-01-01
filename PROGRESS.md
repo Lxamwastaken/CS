@@ -2,9 +2,9 @@
 
 ## Resume here
 
-- Play `m10/visible-relics` on #48. Compare flat and Outer Gardens with Razor Feather, Storm Pendant and Chain Reaction. Check enemy rings during slides, throws and tight camera turns.
+- Play `m10/run-statistics` on #49. Check the result screen with six relics and all damage sources, especially the last button at 1080p. Compare flat, Gold Crest seed 42 and transfer to Outer Gardens.
 - Slide north and hold jump at the gold band. The jade path on the right works both ways without jumping. After a miss turn right from the low court. Check whether players can spot the coffin and find the return under pressure. Keep this one ridge until players use it.
-- M9.02 controller feel is still open. M10.09 needs a rendered visibility check. Next implementation is M10.10 run statistics.
+- M9.02 controller feel is still open. M10.09 needs a rendered visibility check. Next implementation is M10.11 optional endless after encore. Keep voluntary exit and test long runs.
 - Earlier stack runs from #7 through #27 in numerical order. See [README](README.md) for controls and playtest routes.
 
 ## Evidence and open questions
@@ -144,3 +144,8 @@ Godot 4.8 headless passed check_unlocks.gd and check_character_select.gd in a re
 Razor Feather reveals DivineFeather on the back, Storm Pendant reveals GodsEye on the chest, and Chain Reaction reveals both TempleChains. Orbiting Blades already has world visuals. No new effects or rank multipliers.
 
 Godot 4.8 headless passed check_equipment.gd, check_character_select.gd and check_unlocks.gd in a reduced fixture using the Thief skeleton and gear methods, the relevant equip logic and stage carry. Verified stacking, unchanged animation overlay and node count, transfer and retry. Stand-in scenes and player, no rendered meshes. Full project, export and warning visibility remain unverified.
+
+## M10.10 run statistics
+
+- Effective damage excludes arrival protection, repeated kills and overkill. The report shows equipped relic discoveries, route history, Gold Crest layout seed, elapsed time and lethal source. Continue to Outer Gardens to accumulate totals. Retry clears them.
+- Godot 4.8 headless passed check_run_stats.gd, check_character_select.gd, check_equipment.gd and check_unlocks.gd in a reduced project. Production results and run scripts used simplified scenes, extracted damage methods, a stand-in player and a seeded fixture. Enter triggered the stage change. Verify actual combat attribution, full layout, controller and export in the complete game.

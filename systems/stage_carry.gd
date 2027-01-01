@@ -1,5 +1,6 @@
 extends Node
 
+var previous_result: Dictionary = {}
 var active := false
 var _applied_player := false
 var _applied_relics := false

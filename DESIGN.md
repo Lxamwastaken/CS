@@ -32,6 +32,10 @@ Keep the environment visible during coffin choices. Let players skip the reveal 
 - Relic interactions must be bounded and legible: movement combinations can widen a landing response, projectile combinations can add links, but repeated effects must have a hard budget and a measurable crowd-performance test.
 - Prefer original mechanics and art rooted in the Thief and the keepers. A stolen power must be earned, visibly equipped, explicitly replaceable and cooldown-bound. Use Risk of Rain 2 and Megabonk as references for exploration, momentum and interacting builds.
 
+## Run results
+
+Count HP actually removed and credit the effect that landed the hit. Keep route history, time and damage across stage changes. Gold Crest seeds describe the layout only. Keep the lethal threat visible alongside the build.
+
 ## Review question
 
 What decision does this change give the player, and how will a playtest reveal whether that decision was interesting? If the answer is unclear, narrow the experiment before adding content.

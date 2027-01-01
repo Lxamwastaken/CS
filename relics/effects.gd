@@ -106,7 +106,7 @@ func _extend(first: Enemy, axis: Vector3, count: int, crowd: Array[Node], struck
 		links.append(source + Vector3.UP)
 		links.append(best.global_position + Vector3.UP)
 		source = best.global_position
-		best.take_damage(ceili(power * 0.5) if lightning else power)
+		best.take_damage(ceili(power * 0.5) if lightning else power, "Storm Pendant" if lightning else "Razor Feather")
 
 func _physics_process(_delta: float) -> void:
 	if not run.running:
@@ -142,7 +142,7 @@ func _bursts(centres: Array[Vector3], landing: bool) -> void:
 	for centre in centres:
 		for foe: Enemy in crowd:
 			if centre.distance_squared_to(foe.global_position) <= radius * radius and _available(foe):
-				foe.take_damage(power)
+				foe.take_damage(power, "Earthbreaker" if landing else "Chain Reaction")
 
 func _place_blades() -> void:
 	var camera := get_viewport().get_camera_3d()
@@ -172,7 +172,7 @@ func _cut() -> void:
 		for blade in blades:
 			if blade.position.distance_squared_to(foe.global_position + Vector3.UP) < 0.9:
 				_last_cut[foe.get_instance_id()] = run.elapsed + 0.5
-				foe.take_damage(player.auto_attack.damage)
+				foe.take_damage(player.auto_attack.damage, "Orbiting Blades")
 				break
 
 func _leave_decoy() -> void:

@@ -81,9 +81,13 @@ func _entering(delta: float) -> bool:
 
 signal died
 
-func take_damage(amount: int) -> void:
+@onready var _stats_run := get_tree().get_first_node_in_group(&"run_manager") as RunManager
+
+func take_damage(amount: int, source: String = "Other") -> void:
 	if health <= 0 or is_spawning():
 		return
+	if _stats_run and _stats_run.running and amount > 0:
+		_stats_run.record_damage(source, mini(amount, health))
 	health = maxi(0, health - amount)
 	_show_damage(amount)
 	if health == 0:

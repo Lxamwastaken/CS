@@ -70,7 +70,7 @@ func _resolve() -> void:
 	var flat := player.global_position - boss.global_position
 	flat.y = 0.0
 	if flat.length() <= radius and player.is_on_floor():
-		player.take_damage(damage)
+		player.take_damage(damage, "Boss pulse")
 
 func _material(color: Color) -> StandardMaterial3D:
 	var material := StandardMaterial3D.new()

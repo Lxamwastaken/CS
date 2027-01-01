@@ -70,7 +70,7 @@ func _fire_tollman_wave() -> void:
 	for node in get_tree().get_nodes_in_group(&"enemies"):
 		var enemy := node as Enemy
 		if is_instance_valid(enemy) and not enemy.is_queued_for_deletion() and enemy.global_position.distance_to(global_position) <= radius:
-			enemy.take_damage(power)
+			enemy.take_damage(power, "Tollman Wave")
 	var ring := MeshInstance3D.new()
 	var mesh := TorusMesh.new()
 	mesh.inner_radius = 0.08

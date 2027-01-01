@@ -95,7 +95,7 @@ func _attack() -> void:
 		return
 	$VesselAttack.call("fire", hits, hits.size())
 	for enemy in hits:
-		enemy.take_damage(damage)
+		enemy.take_damage(damage, "Kunai")
 	if hits[0].is_queued_for_deletion():
 		var next := _nearest(1)
 		focus = null if next.is_empty() else next[0]

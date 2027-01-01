@@ -61,7 +61,7 @@ func _on_enemy_died() -> void:
 	_detonated = true
 	var player := get_tree().get_first_node_in_group(&"player") as Player
 	if is_instance_valid(player) and player.global_position.distance_to(global_position) <= explosion_radius and player.invuln_timer.is_stopped():
-		player.take_damage(explosion_damage)
+		player.take_damage(explosion_damage, "Volatile blast")
 	if is_instance_valid(_ring):
 		var tween := create_tween()
 		tween.tween_property(_ring, "scale", Vector3.ONE * explosion_radius, 0.18)
