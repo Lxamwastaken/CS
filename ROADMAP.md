@@ -6,10 +6,12 @@ Each checkbox is a proposed playable change. Split large items into testable ste
 
 ## M9 · Exploration and player freedom
 
+Movement rule: timed bunny hops and directional wall jumps should beat sprinting and repeated dash or slide use on comparable routes. Cap resultant horizontal traversal velocity at 31 m/s, including Swift Feet. Keep natural jump height and gravity.
+
 Keep the existing Outer Gardens route available for comparison. Build the experiment in small increments.
 
-- [ ] 9.01 Preserve downhill slide momentum into a jump. Compare flat, uphill and downhill launches with and without Swift Feet. Repeated jumps on flat ground must stay controlled.
-- [ ] 9.02 Improve landing and jump timing. Test buffered jumps, recovery after a missed ledge and steering in the air without losing the current ridge shortcut.
+- [x] 9.01 Preserve downhill slide momentum into a jump. A shared 31 m/s horizontal cap applies to slide-jumps and Swift Feet. Add timed wall jumps next. Verified in PR #30 with input-driven speed and cap tests.
+- [ ] 9.02 Improve landing and jump timing. Test buffered jumps, recovery after a missed ledge and steering in the air without losing the current ridge shortcut. Wall jumps must alternate away from the same wall.
 - [ ] 9.03 Add one elevated route with a visible destination, a shortcut and a safe way back. Expand further only if players use it.
 - [ ] 9.04 Vary coffin and shrine placement across reachable sites. Reproduce layouts by seed and check that every reward has a return path.
 - [ ] 9.05 Give enemies run-local gold drops. Show the total separately from XP and clear it on retry.
@@ -36,3 +38,4 @@ Keep the existing Outer Gardens route available for comparison. Build the experi
 - [ ] 10 Run statistics. Show damage by source, cause of death, route, seed and discoveries.
 - [ ] 11 Endless mode. Carry a build through a loop and verify long-run stability and voluntary exit.
 - [ ] 12 Multiplayer. Revisit after single-player progression is stable. Prototype a two-player encounter before expanding scope.
+

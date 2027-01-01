@@ -4,6 +4,8 @@ extends CharacterBody3D
 const JUMP_BUFFER := 0.12
 const FLOOR_GRACE := 0.08
 const SLIDE_TIME := 0.35
+const MAX_TRAVERSAL_SPEED := 31.0
+const WALL_JUMP_COOLDOWN := 0.16
 const RECOVERY_DELAY := 5.0
 const RECOVERY_RATE := 2
 const SlidePose := preload("res://player/slide_pose.gd")
@@ -38,11 +40,16 @@ var _jump_buffer := 0.0
 var _floor_grace := 0.0
 var _slide_direction := Vector3.ZERO
 var _bank_speed := 0.0
+var _slide_launch_speed := 0.0
+var _wall_jump_cooldown := 0.0
+var _wall_lock_normal := Vector3.ZERO
+var _default_floor_snap := 0.0
 var recovering := false
 var _recovery_time := 0.0
 
 func _ready() -> void:
 	add_child(SlidePose.new())
+	_default_floor_snap = floor_snap_length
 	xp_needed = level_cost(level)
 	if quick_start:
 		auto_attack.timer.wait_time = 0.40
@@ -64,6 +71,9 @@ func _physics_process(delta: float) -> void:
 	if health <= 0:
 		return
 	_recover(delta)
+	if is_on_floor() and velocity.y <= 0.0:
+		floor_snap_length = _default_floor_snap
+	_wall_jump_cooldown = maxf(0.0, _wall_jump_cooldown - delta)
 	var axes := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var wish := Vector3(axes.x, 0.0, axes.y).rotated(Vector3.UP, view_yaw)
 	var planar := Vector3(velocity.x, 0.0, velocity.z)
@@ -77,10 +87,13 @@ func _physics_process(delta: float) -> void:
 		_slide_buffer = 0.0
 		_slide_left = SLIDE_TIME
 		_bank_speed = maxf(0.0, planar.dot(wish)) if carve else 0.0
+		_slide_launch_speed = planar.length()
 		_slide_direction = wish.normalized()
 		sliding = true
 
 	if sliding:
+		var carried_speed := planar.length()
+		_slide_launch_speed = maxf(_slide_launch_speed, maxf(carried_speed, _bank_speed))
 		# A small amount of steering, with no invulnerability or stacking speed.
 		_slide_direction = _slide_direction.move_toward(wish, 2.5 * delta).normalized()
 		var drive := lerpf(1.04, slide_multiplier, _slide_left / SLIDE_TIME)
@@ -89,8 +102,11 @@ func _physics_process(delta: float) -> void:
 			# Hold speed briefly over the lip so the last jump input still counts.
 			_slide_left = maxf(_slide_left, 0.19)
 			_bank_speed = minf(speed * 2.25, maxf(_bank_speed, speed * drive) + 56.0 * descent * delta)
-		elif descent < -0.05 or not Input.is_action_pressed("slide"):
+		# Releasing Shift and pressing jump together should spend the bank on takeoff.
+		elif _jump_buffer <= 0.0 and (descent < -0.05 or not Input.is_action_pressed("slide")):
 			_bank_speed = 0.0
+		if _jump_buffer > 0.0:
+			_bank_speed = maxf(_bank_speed, carried_speed)
 		planar = _slide_direction * maxf(speed * drive, _bank_speed)
 		_slide_left -= delta
 		sliding = _slide_left > 0.0 and is_on_floor()
@@ -103,16 +119,36 @@ func _physics_process(delta: float) -> void:
 			planar = planar.move_toward(wish * speed, acceleration * delta)
 	else:
 		planar = _steer_air(planar, wish, delta)
+	if _jump_buffer > 0.0 and _slide_launch_speed > 0.0:
+		planar = _slide_direction * maxf(planar.length(), _slide_launch_speed)
 
-	if _jump_buffer > 0.0 and _floor_grace > 0.0:
+	var wall_jumped := false
+	if _jump_buffer > 0.0 and is_on_wall() and _wall_jump_cooldown <= 0.0:
+		var normal := get_wall_normal()
+		if not is_on_floor() and normal.y < 0.7 and (_wall_lock_normal.is_zero_approx() or normal.dot(_wall_lock_normal) < 0.75):
+			var tangent := planar - normal * planar.dot(normal)
+			planar = (normal * maxf(speed * 1.15, 10.0) + tangent).limit_length(MAX_TRAVERSAL_SPEED)
+			velocity.y = jump_impulse * 0.92
+			_jump_buffer = 0.0
+			_wall_jump_cooldown = WALL_JUMP_COOLDOWN
+			_wall_lock_normal = normal
+			wall_jumped = true
+			floor_snap_length = 0.0
+	if not is_on_wall():
+		_wall_lock_normal = Vector3.ZERO
+
+	if not wall_jumped and _jump_buffer > 0.0 and (_floor_grace > 0.0 or _slide_left > 0.0 or _bank_speed > 0.0):
 		_jump_buffer = 0.0
 		_floor_grace = 0.0
 		velocity.y = jump_impulse
 		sliding = false
-	elif not is_on_floor():
+		_slide_launch_speed = 0.0
+	elif not is_on_floor() and not wall_jumped:
 		var rising := velocity.y > 0.0 and Input.is_action_pressed("jump")
 		velocity.y -= (43.0 if rising else fall_acceleration) * delta
 
+	# One cap applies to sprinting, slides, hops, wall jumps and Swift Feet.
+	planar = planar.limit_length(MAX_TRAVERSAL_SPEED)
 	velocity.x = planar.x
 	velocity.z = planar.z
 	move_and_slide()

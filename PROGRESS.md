@@ -4,7 +4,8 @@
 
 - Latest tested gameplay is [PR #27](https://github.com/Lxamwastaken/CS/pull/27) on `m8/garden-boss-balance`, commit `30275aa`. Choose **Outer Gardens**. Use **Begin run** for the flat comparison.
 - The first branch carrying these guides is `m9/development-guides`. It inherits #27 unchanged. Check GitHub for newer work before branching.
-- Next step is [9.01 in the roadmap](ROADMAP.md). Measure speed before takeoff and after landing on the same route before changing movement. Slide-jumping already exists.
+- PR #30 implements [9.01](ROADMAP.md) on `m9/movement-momentum`. Slide-jumps preserve downhill bank speed and all traversal has a 31 m/s horizontal cap. Wall jumps launch away from a real airborne wall contact and reject same-wall spam.
+- Next step is [9.02](ROADMAP.md). Test jump buffering, missed-ledge recovery and air steering on the ridge.
 - Earlier stack runs from #7 through #27 in numerical order. See [README](README.md) for controls and playtest routes.
 
 ## Evidence and open questions
@@ -14,6 +15,12 @@
 - With 100 damage, 0.20 s throws, 18 Sweep picks, Razor Feather I and Storm Pendant I, the garden boss took 8 seconds from first direct hit. Check whether low-damage builds drag.
 - Starting the south shrine just before 8:00 produced one win and two combat deaths across three scripted routes. Watch for overlapping cues and blocked exits.
 - The five-minute human route comparison from [M7](MILESTONES.md) remains open. Record first pick, when the build comes together and worthwhile detours.
+
+## M9.01 evidence
+
+- Godot 4.8 at fixed 60 Hz. Flat launch speeds measured 14.4 m/s with the base route and 26.4 m/s after five Swift Feet upgrades. Downhill launches preserved 20.25 m/s and 30.98 m/s respectively. Nine additional Swift Feet upgrades capped the launch at 31 m/s.
+- `check_momentum.gd` uses actual input actions to compare flat, uphill and downhill launches, Swift Feet stacking, wall-jump redirection and the cap. `check_slide.gd` and `check_high_road.gd` remain green.
+- Human playtest still needed for whether bunny hops feel faster than slide or dash spam, whether the cap feels too low, and whether wall-jump timing reads on the garden walls.
 
 ## Low-overhead workflow
 
@@ -30,3 +37,4 @@ godot --headless --fixed-fps 60 --script res://tests/check_outer_gardens.gd
 4. Run broader regression and export checks at milestones or for changes spanning systems. Keep test failures visible. Describe missing hardware or blocked checks accurately.
 5. Include the checklist and handoff update in the feature PR. Verify the remote base, head and file list. Record the verified link here or in the next handoff. Keep this file short by replacing stale status.
 6. Report the PR, branch to play, tests and one human playtest question. If blocked, preserve the next step and explain the blocker. Skip empty PRs.
+

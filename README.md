@@ -79,7 +79,7 @@ Choose **High Road** on the title screen to try the raised causeway and faster o
 
 Try both routes with a pack on your heels before level 20. If repeating the same lap still feels safest every time, the layout needs another pass.
 
-After importing the project, run `godot --headless --fixed-fps 60 --script res://tests/check_high_road.gd` from the project root to check traversal, pursuit, pickups and retry.
+After importing the project, run `godot --headless --fixed-fps 60 --script res://tests/check_high_road.gd` from the project root to check traversal, pursuit, pickups and retry.\n\nThe movement regression also measures slide-jump bank speed, Swift Feet stacking, the 31 m/s horizontal cap and directional wall jumps. Run `godot --headless --fixed-fps 60 --script res://tests/check_momentum.gd`.
 
 ### Outer Gardens playtest
 
@@ -274,3 +274,4 @@ Free low-poly assets will be listed here when they are added (planned: Kenney, Q
 ## License
 
 all rights reserved
+
