@@ -58,6 +58,13 @@ func _finish(path: String) -> void:
 	if not is_instance_valid(boss) or boss.is_spawning():
 		_check(false, "Boss should be active after the entrance")
 		return
+	var label := current_scene.get_node("hud/RemainingLabel") as Label
+	var expected := 600 if path == "res://scenes/main.tscn" else 4200
+	_check(boss.max_health == expected and boss.health == expected, "Boss health matches the map")
+	boss.take_damage(100)
+	for tick in 2:
+		await physics_frame
+	_check(label.visible and label.text.contains("%d / %d HP" % [expected - 100, expected]), "Track damage under the clock")
 	# While the boss drop is travelling, a smaller gem finishes the current
 	# level. A second jade point must still be there after all five picks.
 	player.level = 19
@@ -87,6 +94,10 @@ func _finish(path: String) -> void:
 		_check(paused and menu.visible, "World stays paused until the last choice")
 		_choose(menu)
 	_check(not paused and not menu.visible, "Final pick resumes play")
+
+	await physics_frame
+	await physics_frame
+	_check(label.visible and label.text.begins_with("Frenzy"), "Frenzy replaces the boss health")
 
 	# The last batch has one slot left. Keep one enemy alive to test the gate.
 	for batch in 4:

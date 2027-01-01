@@ -102,7 +102,7 @@ func _fade(part: MeshInstance3D, eye: Vector3, focus: Vector3) -> void:
 func _physics_process(_delta: float) -> void:
 	if player.health <= 0 or not run.running:
 		return
-	prompt.offset_top = 127.0 if run.frenzy else 76.0
+	prompt.offset_top = 127.0 if spawner.boss_spawned or run.frenzy else 76.0
 	if expires > 0:
 		var remaining := expires - run.elapsed
 		if remaining <= 0:
@@ -136,13 +136,11 @@ func _physics_process(_delta: float) -> void:
 				_claim()
 
 func _guide_keeper() -> void:
-	var title := "Crowned %s" % Pursuit.KINDS[keeper.species]
-	if keeper.species == Visitor.Species.PALLBEARER:
-		title += "    %d/%d HP" % [keeper.health, keeper.max_health]
-		if keeper.warning_active():
-			prompt.text = "%s    /    %s" % [title, DODGES[keeper.pattern]]
-			prompt.show()
-			return
+	var title := "Crowned %s    %d/%d HP" % [Pursuit.KINDS[keeper.species], keeper.health, keeper.max_health]
+	if keeper.warning_active():
+		prompt.text = "%s    /    %s" % [title, DODGES[keeper.pattern]]
+		prompt.show()
+		return
 	_point_to(title, keeper.global_position)
 
 func _offer() -> void:
@@ -182,8 +180,17 @@ func _wake(i: int) -> void:
 	keeper.crowned = true
 	keeper.target = player
 	var base_hp := 320 if keeper.species == Visitor.Species.PALLBEARER else 180
-	keeper.max_health = roundi(base_hp * (1.0 + floorf(run.elapsed / 30.0) * 0.5 * spawner.health_growth_per_minute))
-	keeper.attack_damage = 15
+	# Snapshot the challenge on activation. Take the higher of the time
+	# and level curves so a fast build never pays both multipliers.
+	var timed_hp := roundi(base_hp * (1.0 + floorf(run.elapsed / 30.0) * 0.5 * spawner.health_growth_per_minute))
+	var early := clampi(player.level - 4, 0, 16)
+	var late := clampi(player.level - 20, 0, 20)
+	keeper.max_health = maxi(timed_hp, base_hp + 90 * early + 45 * late)
+	keeper.attack_damage = 15 + roundi(10.0 * early / 16.0)
+	if keeper.species == Visitor.Species.PALLBEARER:
+		keeper.attack_tempo = 1.35
+	elif keeper.species == Visitor.Species.TOLLMAN:
+		keeper.attack_tempo = lerpf(1.0, 1.25, early / 16.0)
 	keeper.speed = 4.1
 	keeper.position = _ground(arrival_sites[i]) + Vector3.UP * 0.02
 	keeper._deployed = true
