@@ -114,7 +114,7 @@ func _test() -> void:
 	await _walk(KEY_D, Vector3.AXIS_X, 37)
 	_check(routes.prompt.visible and routes.prompt.text.contains("Tollman"), "Identify Tollman at the east bend")
 	await _challenge(0, Visitor.Species.TOLLMAN)
-	_check(routes.spent == [true, true] and player.level == 3, "One choice per detour")
+	_check(routes.spent == [true, true, false] and player.level == 3, "Both jade detours leave the south shrine available")
 	_check(routes.player.auto_attack.bonus_targets == 2, "Twin jade still applies")
 	routes.run.elapsed = 149.5
 	await physics_frame
@@ -128,7 +128,9 @@ func _test() -> void:
 	(current_scene.get_node("CanvasLayer/Center/Box/RestartButton") as Button).pressed.emit()
 	await scene_changed
 	_check(current_scene.scene_file_path == "res://traversal/outer_gardens.tscn", "Retry keeps map")
+	await _south_shrine()
 	current_scene.queue_free()
+	paused = false
 	await process_frame
 	OS.delay_msec(160)
 	await process_frame
@@ -164,3 +166,67 @@ func _challenge(index: int, species: int) -> void:
 	await _walk(KEY_S, Vector3.AXIS_Z, 18)
 	_check(paused and loot.choices.pending == 1 and not loot.choices.choosing_relic, "One shrine pick")
 	await _tap(KEY_1)
+
+func _south_shrine() -> void:
+	routes = current_scene.get_node("Shrines") as Routes
+	player = routes.player
+	loot = current_scene.get_node("Relics") as Chests
+	routes.spawner.timer.stop()
+	player.pickup_range = 0.0
+	for tick in 20:
+		await physics_frame
+	_key(KEY_D, true)
+	await _walk(KEY_S, Vector3.AXIS_Z, 37)
+	_key(KEY_D, false)
+	await _walk(KEY_D if player.position.x < 10 else KEY_A, Vector3.AXIS_X, 10)
+	_check(routes.active == -1 and routes.prompt.text.contains("1 relic"), "South shrine is optional")
+	await _tap(KEY_E)
+	if not is_instance_valid(routes.keeper):
+		_check(false, "Wake the south keeper")
+		return
+	routes.keeper.queue_free()
+	for tick in 4:
+		await physics_frame
+	_check(routes.active == -1 and not routes.spent[2] and loot.chests.size() == 1, "No reward for a despawn")
+	await _tap(KEY_E)
+	await _tap(KEY_E)
+	_check(not paused and routes.active == 2 and loot.chests.size() == 1, "No early coffin")
+	var order: Array[int] = []
+	var minimum := player.health
+	var crossed_wave := false
+	var cues: Array[int] = []
+	for tick in 800:
+		await physics_frame
+		var keeper := routes.keeper
+		if not is_instance_valid(keeper) or paused:
+			break
+		minimum = mini(minimum, player.health)
+		if keeper.state != Visitor.State.ATTACK:
+			continue
+		if order.is_empty() or order.back() != keeper.pattern:
+			order.append(keeper.pattern)
+		if not cues.has(keeper.pattern) and routes.prompt.text.contains(Routes.DODGES[keeper.pattern]):
+			cues.append(keeper.pattern)
+			_check(routes.prompt.get_minimum_size().x <= 1160, "Dodge cue fits the prompt")
+		# Take the first hit, strafe out of the fixed mark and jump the ring.
+		if keeper.pattern == Visitor.Species.SLIPJAW:
+			_key(KEY_A, keeper.age < 0.30)
+		if keeper.pattern == Visitor.Species.TOLLMAN:
+			_key(KEY_SPACE, keeper.age > 1.12 and keeper.age < 1.68)
+			crossed_wave = crossed_wave or not keeper.warning_active()
+	_key(KEY_A, false)
+	_key(KEY_SPACE, false)
+	_check(order == Visitor.SEALS and crossed_wave and minimum == 85, "Three casts, only the fork lands")
+	_check(cues == order, "Each cast shows the matching dodge")
+	_check(routes.spent == [false, false, true] and not has_group(Visitor.BUSY), "Unlock once and release attack slot")
+	_check(loot.chests.size() == 2 and loot._due == 150 and loot._drops == 0, "Preserve timed and visitor drops")
+	for tick in 45:
+		await physics_frame
+	await _walk(KEY_D, Vector3.AXIS_X, 10)
+	await _tap(KEY_E)
+	_check(paused and loot.choices.choosing_relic and loot.choices.pending == 0, "Open a relic hand without a charm")
+	await _tap(KEY_SPACE)
+	await _tap(KEY_1)
+	await _tap(KEY_E)
+	_check(not paused and loot.chests.size() == 1 and loot.effects.ranks.count(1) == 1, "Equip one relic")
+	_check(routes.active == -1 and player.level == 1 and player.auto_attack.bonus_targets == 0, "No farming or Twin jade")

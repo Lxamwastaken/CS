@@ -31,6 +31,8 @@ var _rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
 	choices.relic_picked.connect(_equip)
+	if shrines:
+		shrines.coffin_unlocked.connect(_spawn)
 	run.run_won.connect(prompt.hide)
 	player.died.connect(prompt.hide)
 	_sites = _layout(RandomNumberGenerator.new())

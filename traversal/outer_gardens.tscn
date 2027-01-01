@@ -27,11 +27,11 @@ scale = Vector3(1.6, 1.6, 1.6)
 script = ExtResource("2_terraces")
 
 [node name="Runup" parent="Hint"]
-text = "Gold to the north. Fangs for Slipjaw. Bell for Tollman."
+text = "Gold north. Fangs west. Bell east. Crown south."
 
 [node name="Shrines" parent="."]
-altar_sites = PackedVector2Array(37, 0, -37, 0)
-arrival_sites = PackedVector2Array(37, -9, -37, -9)
-cache_sites = PackedVector2Array(37, 18, -37, 18)
-west_keeper = 0
+altar_sites = PackedVector2Array(37, 0, -37, 0, 10, 37)
+arrival_sites = PackedVector2Array(37, -9, -37, -9, 10, 28)
+cache_sites = PackedVector2Array(37, 18, -37, 18, 10, 37)
+keepers = Array[int]([1, 0, 2])
 guide_radius = 26.0
