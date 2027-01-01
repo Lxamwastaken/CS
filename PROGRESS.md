@@ -2,9 +2,9 @@
 
 ## Resume here
 
-- Play **Gold Crest** on `m9/collected-gold` stacked on [#33](https://github.com/Lxamwastaken/CS/pull/33). **Outer Gardens** and **Begin run** still provide the original garden and flat comparisons.
+- Play **Gold Crest** on `m9/coffin-prices` stacked on [#34](https://github.com/Lxamwastaken/CS/pull/34). **Outer Gardens** and **Begin run** still provide the original garden and flat comparisons.
 - Slide north and hold jump at the gold band. The jade path on the right works both ways without jumping. After a miss turn right from the low court. Check whether players can spot the coffin and find the return under pressure. Keep this one ridge until players use it.
-- M9.02 controller feel is still open. Next is 9.06. Measure gold at later coffin arrivals before setting prices. Preserve free shrine rewards and show the offer before charging once.
+- M9.02 controller feel is still open. Next is 9.07. Place a discoverable boss gate, mark it after discovery and check access from every start. Keep activation for 9.08.
 - Earlier stack runs from #7 through #27 in numerical order. See [README](README.md) for controls and playtest routes.
 
 ## Evidence and open questions
@@ -37,9 +37,15 @@
 
 ## M9.05 evidence
 
-- Gold Crest only. Each enemy jade carries one gold regardless of XP. The counter sits above HP and resets on retry. No prices yet. Check whether players notice when they earn gold in crowds.
+- Gold Crest only. Each enemy jade carries one gold regardless of XP. The counter sits above HP and resets on retry. Check whether players notice when they earn gold in crowds.
 - Godot 4.8 fixed 60 Hz. All 18 headless suites passed against the Windows Desktop PCK. The gold test walked into pickup range and retried with Enter. Finish checked five boss choices on all four routes. An additional scripted Gold Crest boss-to-frenzy run finished with 299 collected gold and 31 minimum HP.
-- Three live-wave shortcut trials on layout 42 reached the opening coffin at 5.23 s with zero gold. Keep that opening free so a clean jump still pays off. Later income needs separate measurement.
+- Three live-wave shortcut trials on layout 42 reached the opening coffin at 5.23 s with zero gold. Keep that opening free so a clean jump still pays off.
+
+## M9.06 evidence
+
+- Gold Crest timed coffins cost 40 gold per relic. The first appears at 2:30. Press E to view three options, then choose one to pay or press Esc to leave. Reopening preserves the offer while ranks are unchanged. The starting coffin, keeper rewards and elite drops stay free.
+- Two scripted runs on layout 42 used live waves, no relics, jumps every 46 ticks and square routes turning every 85 or 170 ticks. At 90 s they held 85 and 43 gold. At 150 s they held 150 and 86. The initial price fits the lower 90 s income. Check whether later gold piles up and whether players take detours for these choices.
+- The price test covers a one-gold shortfall, exact payment, duplicate input with surplus gold, cancellation, a queued charm and the Pallbearer reward.
 
 ## Low-overhead workflow
 
@@ -48,6 +54,7 @@
 3. Reproduce the baseline, implement one playable step and test its affected systems. For movement, start with these commands from the imported project root.
 
 ```sh
+godot --headless --fixed-fps 60 --script res://tests/check_coffin_prices.gd
 godot --headless --fixed-fps 60 --script res://tests/check_gold.gd
 godot --headless --fixed-fps 60 --script res://tests/check_finish.gd
 godot --headless --fixed-fps 60 --script res://tests/check_crest_layout.gd -- --layout-seed=42

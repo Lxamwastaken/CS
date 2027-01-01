@@ -28,6 +28,14 @@ func collect_gold() -> void:
 		gold_changed.emit(gold)
 
 
+func try_spend_gold(price: int) -> bool:
+	if not running or not gold_enabled or price <= 0 or gold < price:
+		return false
+	gold -= price
+	gold_changed.emit(gold)
+	return true
+
+
 func _process(delta: float) -> void:
 	if not running:
 		return
