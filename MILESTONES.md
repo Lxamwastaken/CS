@@ -101,7 +101,7 @@ Work top to bottom. Don't start a milestone until the one before it is committed
 
 - [x] M7.1 Build a raised route with a slide-jump, a recovery lane and interrupted outer laps.
 - [x] M7.2 Speed up early picks, throwing and arrivals while keeping the original flat run available.
-- [ ] M7.3 Give players a reason to leave a safe route for an optional reward.
+- [x] M7.3 Add two optional shrines with a keeper fight and a chest beyond a broken wall.
 - [ ] Playtest the first five minutes. Record the first pick, when the build starts working and which detours feel worthwhile.
 
 ---

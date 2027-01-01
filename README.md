@@ -94,12 +94,23 @@ On High Road, levels 2–4 always offer Sharper Hits or Sweep alongside the othe
 
 Run `godot --headless --fixed-fps 60 --script res://tests/check_pace.gd` to check both modes, the opening attacks and the boss reward.
 
+### Optional shrine detours
+
+Look for floating jade on the ridge past the jump and on the west bank. Pass by freely or press **E** near a shrine before the boss arrives. A Crowned Tollman will answer. Jump its expanding wave to avoid 15 damage.
+
+Defeat it, then follow the distance and direction under the clock. The chest appears behind a broken wall. Run through the seal to gain one level while keeping your existing XP. **Twin jade** also lets you hit two extra enemies per throw for 18 seconds of play. Sweep stays permanent.
+
+Each shrine works once per run. Finish the first detour before waking the second. A second chest extends the timer without stacking more targets. Both chests are optional. The boss and frenzy still decide the run.
+
+Run `godot --headless --fixed-fps 60 --script res://tests/check_shrines.gd` to check the challenge, rewards, expiry and retry.
+
 ### Controls
 
 | Key | Action |
 |---|---|
 | WASD | Move relative to the camera |
 | Mouse | Look around |
+| E near a High Road shrine | Challenge its keeper |
 | Shift while moving | Slide. You can still take contact damage. |
 | Space | Tap for a short hop or hold for a higher jump |
 | Shift, then Space | Jump out of a slide and carry the speed |
