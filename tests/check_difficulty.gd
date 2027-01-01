@@ -11,7 +11,7 @@ func _run() -> void:
 	for path in ["res://scenes/main.tscn", "res://traversal/gold_crest.tscn"]:
 		change_scene_to_file(path)
 		await scene_changed
-		var run := current_scene.get_node("RunManager") as RunManager
+        var run = current_scene.get_node("RunManager")
 		var hud := current_scene.get_node("hud")
 		var waves := current_scene.get_node("Spawner")
 		run.elapsed = 20.0
@@ -38,7 +38,7 @@ func _run() -> void:
 		run.frenzy_spawned = 17
 		await physics_frame
 		_check(hud.threat_label.text.contains("FRENZY") and hud.threat_label.text.contains("283"), path + " frenzy")
-		var threat_rect := hud.threat_label.get_global_rect()
+        var threat_rect = hud.threat_label.get_global_rect()
 		var shrine_prompt := current_scene.get_node_or_null("Shrines/Guide/Prompt") as Label
 		if shrine_prompt:
 			_check(not threat_rect.intersects(shrine_prompt.get_global_rect()), path + " shrine prompt remains separate")
