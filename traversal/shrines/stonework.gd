@@ -99,3 +99,33 @@ func crown() -> MeshInstance3D:
 		_block(root, Vector3(0.17,0.43 if i%2 == 0 else 0.31,0.17), GOLD, 0.13)
 	_block(Vector3(0,0.1,0), Vector3(0.42,0.48,0.42), JADE, 0.15)
 	return _finish()
+
+func vault() -> MeshInstance3D:
+	_begin()
+	_block(Vector3(0,-0.42,0), Vector3(4.6,0.56,3.1), INK, 0.91)
+	_block(Vector3(0,0.14,0), Vector3(4.2,0.1,2.85), GOLD, 0.96)
+	for side in [-1,1]:
+		var foot := Vector3(side*1.67,0.24,0)
+		_block(foot, Vector3(0.72,1.48,0.82), BRASS, 0.76)
+		_block(foot + Vector3.UP*0.16, Vector3(0.74,1.06,0.84), INK, 0.86)
+		_block(foot + Vector3.UP*1.22, Vector3(0.68,0.14,0.81), GOLD)
+		_block(foot + Vector3.UP*1.48, Vector3(0.56,0.81,0.62), JADE, 0.04)
+	return _finish()
+
+# The three points transfer from the sealed coffin to its keeper.
+func diadem() -> MeshInstance3D:
+	_begin()
+	_block(Vector3.ZERO, Vector3(1.38,0.18,0.97), INK, 1.12)
+	_block(Vector3.UP*0.16, Vector3(1.54,0.09,1.08), GOLD)
+	for i in range(-1,2):
+		var base := Vector3(i*0.55,0.24,0)
+		var tip := Vector3(i*0.95,1.19 if i == 0 else 0.91,0)
+		var side := Vector3.RIGHT * 0.24
+		for face: int in [-1,1]:
+			var ridge := base + Vector3(0,0.18,face*0.31)
+			var left := base - side*face
+			var right := base + side*face
+			_face(left, tip, ridge, GOLD)
+			_face(ridge, tip, right, STONE if i == 0 else BRASS)
+			_face(left, ridge, right, JADE)
+	return _finish()

@@ -88,12 +88,15 @@ Choose **Outer Gardens** to try a 96 × 96 m course around the High Road jump. *
 1. Take the jump or go around it. Find the coffin under the gold beam on the north terrace and press **E**. Each run picks one of three spots in each of six regions. The north coffin uses the first slot early. The next timed coffin arrives at 2:30.
 2. Follow the **jade fangs** west for the Crowned Slipjaw or the **gold bell** east for the Crowned Tollman. Match the paving to the arch across the water. Press **E** at the small shrine on the terrace to start the fight. If both pursuer slots are full, clear one first.
 3. Keep moving while the waves continue. Beat the keeper and follow the jade chest cue south for a charm and 18 seconds of Twin jade. You can pass either shrine without starting a fight.
+4. For a relic, look for the **three-point crown** above the sealed coffin on the south terrace, just east of the middle. Press **E** to challenge the Crowned Pallbearer. Step between the two lanes, move off the marked circle, then jump as the wave reaches you. The sequence repeats while other enemies keep coming.
+
+After the Pallbearer falls, return to the gold beam at its shrine and press **E** to pick one of three relics. This extra coffin can be earned once per run and leaves timed coffins and visitor drops intact. Only one shrine fight can be active at a time. Start it before the eight-minute boss arrives.
 
 Compare a lap around the terraces with a shortcut through the centre. Check whether the shrines are easy to spot in a crowd and whether the corners make it too easy to outrun enemies.
 
 On all three maps, the gold beam marks a stationary Pallbearer coffin. Opening it pauses combat with the arena still in view. Press **Space** or click to skip the opening and see the same three choices. Press **1**, **2** or **3** or click a panel to equip one relic. Play resumes immediately unless you have level-up choices waiting. Jade shrine chests still grant a charm and Twin jade.
 
-Run `godot --headless --fixed-fps 60 --script res://tests/check_outer_gardens.gd` to exercise the jump, chest, both encounters and retry. Use `res://tests/check_chest_reveal.gd` for the layout and opening sequence.
+Run `godot --headless --fixed-fps 60 --script res://tests/check_outer_gardens.gd` to exercise the jump, chest, all three encounters and retry. Use `res://tests/check_chest_reveal.gd` for the layout and opening sequence.
 
 ### High Road pacing
 

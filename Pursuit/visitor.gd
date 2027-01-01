@@ -14,6 +14,7 @@ const REST := [0.86, 1.26, 1.12]
 const TAKEOFF := 0.26
 const WAVE_TIME := WarningMark.WAVE_TIME
 const CLEARANCE := 0.58
+const SEALS := [Species.PALLBEARER, Species.SLIPJAW, Species.TOLLMAN]
 
 @export var species: Species
 @export_range(0, 500, 1, "or_greater") var opening_hp: int = 0
@@ -23,6 +24,9 @@ const CLEARANCE := 0.58
 @onready var cue: AudioStreamPlayer3D = $Cue
 
 var state := State.HUNT
+var crowned := false
+var pattern: Species
+var _next_seal := 0
 var age := 0.0
 var origin := Vector3.ZERO
 var aim := Vector3.ZERO
@@ -109,6 +113,9 @@ func _ground_move(planar: Vector3, delta: float) -> void:
 	velocity = Vector3(planar.x, -1.0 if is_on_floor() else velocity.y - fall_acceleration * delta, planar.z)
 	move_and_slide()
 
+func warning_active() -> bool:
+	return state == State.ATTACK and not _sampled
+
 func _start_attack(player: Player) -> void:
 	state = State.ATTACK
 	age = 0.0
@@ -120,6 +127,12 @@ func _start_attack(player: Player) -> void:
 	aim.y = origin.y
 	var offset := aim - origin
 	_previous_distance = offset.length()
+	# The south keeper casts three floor patterns with the same Unseal motion.
+	# Only the real Slipjaw moves its body to the marked landing.
+	pattern = species
+	if crowned and species == Species.PALLBEARER:
+		pattern = SEALS[_next_seal]
+		_next_seal = (_next_seal + 1) % SEALS.size()
 	if species == Species.SLIPJAW:
 		# One prediction, then no homing. A reversal or a jump is always possible.
 		var lead := Vector3(player.velocity.x, 0, player.velocity.z) * 0.34
@@ -128,7 +141,7 @@ func _start_attack(player: Player) -> void:
 		aim.z = clampf(aim.z, -_limit, _limit)
 		if origin.distance_squared_to(aim) > 0.001:
 			pivot.look_at(pivot.global_position + aim - origin, Vector3.UP)
-	elif species == Species.PALLBEARER:
+	elif pattern == Species.PALLBEARER:
 		# Offset the fork so one lane covers the old position and the other cuts
 		# across the strafe. Its centre gap stays open throughout the strike.
 		var side := 1.0 if player.velocity.dot(pivot.global_basis.x) >= 0 else -1.0
@@ -136,15 +149,15 @@ func _start_attack(player: Player) -> void:
 	_mark = WarningMark.new()
 	add_child(_mark)
 	_mark.top_level = true
-	var centre := aim if species == Species.SLIPJAW else origin
+	var centre := aim if pattern == Species.SLIPJAW else origin
 	_mark.global_transform = Transform3D(pivot.global_basis, Vector3(centre.x, 0.058, centre.z))
 	if course:
 		_mark.global_position.y += course.height_at(centre)
 	_mark.reset_physics_interpolation()
-	_mark.draw_warning(species, 0.0, IMPACT[species])
+	_mark.draw_warning(pattern, 0.0, IMPACT[species])
 	_fx = Impact.new()
 	add_child(_fx)
-	_fx.bind_attack(species, _mark.global_transform, $Pivot/Model)
+	_fx.bind_attack(pattern, _mark.global_transform, $Pivot/Model)
 	var action := ACTIONS[species]
 	_duration = anim.get_animation(action).length
 	anim.play(action)
@@ -162,10 +175,10 @@ func _attack_tick(player: Player, delta: float) -> void:
 		global_position = origin.lerp(aim, f)
 		if course:
 			global_position.y = course.height_at(global_position) + 0.02
-	_mark.draw_warning(species, age, beat)
+	_mark.draw_warning(pattern, age, beat)
 	var pos := player.global_position
 	pos.y = origin.y
-	if species == Species.TOLLMAN:
+	if pattern == Species.TOLLMAN:
 		# Sweep the entire interval. A low frame rate cannot skip over a target.
 		var now := pos.distance_to(origin)
 		if not _sampled and age >= beat and before < beat + WAVE_TIME:
@@ -177,25 +190,25 @@ func _attack_tick(player: Player, delta: float) -> void:
 		_previous_distance = now
 	elif not _sampled and age >= beat:
 		_sampled = true
-		if species == Species.SLIPJAW:
+		if pattern == Species.SLIPJAW:
 			if pos.distance_to(aim) <= WarningMark.LANDING:
 				_hit_if_grounded(player)
 		elif WarningMark.in_lane(_mark.to_local(pos)):
 			_hit_if_grounded(player)
 	_fx.present(age - beat)
 	if age >= _duration:
-		# The bell animation ends before the far edge of its wave. Keep the
+		# The animation ends before the far edge of the wave. Keep the
 		# marker and the same hit test alive through that part of recovery.
 		if anim.current_animation != &"Idle":
 			anim.play(&"Idle", 0.08)
-		if species == Species.TOLLMAN and age < beat + WAVE_TIME:
+		if pattern == Species.TOLLMAN and age < beat + WAVE_TIME:
 			return
-		if species != Species.TOLLMAN:
+		if pattern != Species.TOLLMAN:
 			_fx.settle()
 			_fx = null
 		_cancel()
 		state = State.RECOVER
-		age = maxf(0.0, age - _duration) if species == Species.TOLLMAN else 0.0
+		age = maxf(0.0, age - _duration) if pattern == Species.TOLLMAN else 0.0
 
 func _hit_if_grounded(player: Player) -> void:
 	var ground := course.height_at(player.global_position) if course else origin.y
