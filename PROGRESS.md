@@ -129,3 +129,8 @@ godot --headless --fixed-fps 60 --script res://tests/check_outer_gardens.gd
 
 - Added Volatile elites after 2:00 on every eighth arrival. An orange ring and `VOLATILE` marker identify them; killing one detonates for 20 damage within 3.5 m. Moving away is the explicit counter, and ordinary enemies keep their existing stats.
 - Added `check_elite_modifier.gd` for marker visibility, safe-distance avoidance and one nearby detonation. Full Godot/export execution remains pending until the complete remote tree is available; human playtest must judge whether the marker reads in dense waves and whether the blast creates movement decisions.
+
+## M10.07 evidence
+
+- Added two selectable profiles using the same Thief silhouette: Vessel keeps the baseline; Swift Vessel moves at 11.5, jumps at 17.4, has 85 HP and 8 damage. The tradeoff is explicit in the title menu and persists through retry and stage transitions.
+- Added `check_character_select.gd` for both profiles. Full Godot/export execution remains pending until the complete remote tree is available; human playtest must judge whether the Swift Vessel creates a genuinely different route/combat plan rather than a mandatory upgrade.

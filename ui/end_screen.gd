@@ -76,6 +76,9 @@ func _on_stay() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _on_restart() -> void:
+	var carry = get_node_or_null("/root/StageCarry")
+	if carry:
+		carry.prepare_character()
 	get_tree().paused = false
 	get_tree().reload_current_scene()
 

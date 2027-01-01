@@ -17,6 +17,8 @@ var xp := 0
 var xp_needed := 5
 var relic_ranks: Array[int] = []
 var keeper_power := 0
+var selected_character := 0
+var character_profile_pending := false
 
 func capture(player: Player, relics: Node) -> void:
 	active = true
@@ -78,3 +80,19 @@ func apply_power(power: Node) -> void:
 func _finish_if_ready() -> void:
 	if _applied_player and _applied_relics and _applied_power:
 		active = false
+func select_character(id: int) -> void:
+	selected_character = clampi(id, 0, 1)
+
+func prepare_character() -> void:
+	character_profile_pending = true
+
+func apply_character_profile(player: Player) -> void:
+	if selected_character != 1:
+		return
+	player.speed = 11.5
+	player.jump_impulse = 17.4
+	player.max_health = 85
+	player.health = 85
+	player.auto_attack.damage = 8
+	player.auto_attack.attack_range = 9.0
+	player.health_changed.emit(player.health, player.max_health)

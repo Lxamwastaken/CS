@@ -58,6 +58,9 @@ func _ready() -> void:
 	var carry = get_node_or_null("/root/StageCarry")
 	if carry:
 		carry.apply_player(self)
+		if carry.character_profile_pending:
+			carry.apply_character_profile(self)
+			carry.character_profile_pending = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _enter_tree() -> void:

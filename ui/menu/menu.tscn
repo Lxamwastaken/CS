@@ -108,6 +108,30 @@ horizontal_alignment = 1
 custom_minimum_size = Vector2(0, 27)
 layout_mode = 2
 
+[node name="Character" type="VBoxContainer" parent="Center/Box/Home"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Heading" type="Label" parent="Center/Box/Home/Character"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.71, 0.91, 0.79, 1)
+theme_override_font_sizes/font_size = 24
+text = "Choose your vessel"
+horizontal_alignment = 1
+
+[node name="Vessel" type="Button" parent="Center/Box/Home/Character"]
+custom_minimum_size = Vector2(480, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+text = "Vessel  /  SELECTED"
+
+[node name="Swift" type="Button" parent="Center/Box/Home/Character"]
+custom_minimum_size = Vector2(480, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+text = "Swift Vessel  /  speed"
 [node name="Start" type="Button" parent="Center/Box/Home"]
 custom_minimum_size = Vector2(480, 88)
 layout_mode = 2
