@@ -75,6 +75,7 @@ attack_range = 10.0
 cooldown = 1.15
 
 [node name="Timer" type="Timer" parent="CrescentAttack"]
+one_shot = true
 wait_time = 1.15
 
 [node name="KeeperPower" type="Node3D" parent="." unique_id=105475753]

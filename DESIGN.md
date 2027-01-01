@@ -35,7 +35,7 @@ Before the snowball, standing still indefinitely or circling without looking sho
 ## Decisions that should matter
 
 - **Where do I go?** From a ridge, let the player spot two worthwhile destinations. A fast shortcut should reward skill. A missed jump should offer a way back.
-- **How do I fight?** Keep the kunai and returning crescent readable as separate attack rhythms. A kunai preview must own a short visual lifetime rather than disappear when a sub-frame attack timer expires; this is presentation only and must not delay damage, change target selection or alter attack speed. Give positioning, jumping and sliding offensive uses. Let the player choose when to release the stolen Tollman wave.
+- **How do I fight?** Keep the kunai and returning crescent readable as separate attack rhythms. After each return and cooldown the Crescent should acquire another live target automatically. A kunai preview must own a short visual lifetime rather than disappear when a sub-frame attack timer expires; this is presentation only and must not delay damage, change target selection or alter attack speed. Give positioning, jumping and sliding offensive uses. Let the player choose when to release the stolen Tollman wave.
 - **What does this build do differently?** A landing shockwave should make height valuable. Piercing knives should reward lining enemies up. Let exceptional combinations become powerful while keeping other routes viable.
 - **When do I leave?** Let the player weigh another detour against escalating danger. Make the cost of staying visible before they commit.
 

@@ -2,7 +2,7 @@
 
 ## Resume here
 
-Play `m11/sunfall-main` above #61. Begin run enters Sunfall Vale. Use `-- --comparison-routes` for internal routes. The baseline recorder enables them automatically. Test the free opening, 40-gold shop, three optional shrines and E beyond the southern crown. Confirm five picks, frenzy, encore, Endless and retry in rendered play.
+Play `m11/crescent-repeat` above #62. The repeating cooldown prevented a second automatic Crescent. With one-shot cooldown, `check_crescent.gd` on Vale passed three visible launch/return cycles and 24 credited damage on a stationary guard with kunai disabled. Verify readability with kunai active. Begin run enters Sunfall Vale. Use `-- --comparison-routes` for internal routes. The baseline recorder enables them automatically. Test the free opening, 40-gold shop, three optional shrines and E beyond the southern crown. Confirm five picks, frenzy, encore, Endless and retry in rendered play.
 
 Godot 4.8 headless with production scenes, scripts, sounds and art loaded through the connector. Vale passed keyboard start, shop classification, terrain, downhill travel and gate input. Open Gardens, Gold Crest, baseline recorder, character selection and accelerated Endless checks passed. Some runs reported footstep playback resources on exit and Vessel fallback to the scene path. No export or GPU measurements.
 
