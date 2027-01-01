@@ -29,7 +29,7 @@ Keep the existing Outer Gardens route available for comparison. Build the experi
 
 ## After M9 · In priority order
 
-- [ ] 01 Multiple weapons. Start with a returning crescent blade alongside kunai. Test targeting and readability before adding a third slot.
+- [x] 01 Multiple weapons. Add a returning crescent blade alongside kunai in [#41](https://github.com/Lxamwastaken/CS/pull/41). Test one-target damage, return cleanup and readability before adding a third slot.
 - [ ] 02 Relic interactions. Prototype a movement build and a projectile build. Bound repeated effects and measure crowd performance.
 - [ ] 03 Stolen powers. Let the Thief equip one earned keeper move, starting with the Tollman wave. Make replacement explicit.
 - [ ] 04 Multiple stages. Carry gear into a second region with a distinct traversal challenge. Reset local encounters.

@@ -7,7 +7,7 @@ This is the direction for future work. [Progress](PROGRESS.md) describes what is
 ## Decisions that should matter
 
 - **Where do I go?** From a ridge, let the player spot two worthwhile destinations. A fast shortcut should reward skill. A missed jump should offer a way back.
-- **How do I fight?** Keep automatic kunai. Give positioning, jumping and sliding offensive uses. Try a stolen keeper ability as the first deliberate combat action.
+- **How do I fight?** Keep automatic kunai and add one readable returning crescent blade as a second weapon rhythm. Give positioning, jumping and sliding offensive uses. Try a stolen keeper ability as the first deliberate combat action.
 - **What does this build do differently?** A landing shockwave should make height valuable. Piercing knives should reward lining enemies up. Let exceptional combinations become powerful while keeping other routes viable.
 - **When do I leave?** Let the player weigh another detour against escalating danger. Make the cost of staying visible before they commit.
 

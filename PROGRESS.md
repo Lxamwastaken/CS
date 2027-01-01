@@ -99,3 +99,8 @@ godot --headless --fixed-fps 60 --script res://tests/check_outer_gardens.gd
 
 - Victory now offers the existing leave/retry path plus Stay for more. Staying resumes a 60-second encore wave with two-enemy batches, bounded pressure up to 1.5x, and the same run-local rewards. The next clean victory returns to the result screen.
 - The focused finish check covers both victory buttons, the stay transition, and retry. Full Godot/export execution remains pending in this pruned workspace; human tuning must confirm the encore feels optional rather than mandatory.
+
+## M10.01 evidence
+
+- Added a returning crescent weapon beside kunai. It independently acquires the nearest enemy, travels out and back, deals one hit, and clears its visual before the next cooldown. The weapon starts at 8 damage, 10 m range and 1.15 s cooldown so it adds a distinct second rhythm without replacing the kunai build.
+- Added `check_crescent.gd` for presence, bounded values, exact-one-hit behavior and return cleanup. Full Godot/export execution remains pending until the complete remote tree is available; human playtest must judge target readability and whether the second weapon adds decisions instead of noise.
