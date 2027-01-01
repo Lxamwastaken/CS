@@ -129,6 +129,7 @@ func _test() -> void:
 	await scene_changed
 	_check(current_scene.scene_file_path == "res://traversal/outer_gardens.tscn", "Retry keeps map")
 	await _south_shrine()
+	await _corner_pounce()
 	current_scene.queue_free()
 	paused = false
 	await process_frame
@@ -191,24 +192,33 @@ func _south_shrine() -> void:
 	await _tap(KEY_E)
 	await _tap(KEY_E)
 	_check(not paused and routes.active == 2 and loot.chests.size() == 1, "No early coffin")
+	_check(routes.keeper.max_health == 320, "Crowned Pallbearer opening health")
 	var order: Array[int] = []
 	var minimum := player.health
 	var crossed_wave := false
 	var cues: Array[int] = []
-	for tick in 800:
+	var first_cast := -1
+	var first_hit := -1
+	for tick in 1200:
 		await physics_frame
 		var keeper := routes.keeper
 		if not is_instance_valid(keeper) or paused:
 			break
+		if first_hit < 0 and player.health < player.max_health:
+			first_hit = tick
 		minimum = mini(minimum, player.health)
 		if keeper.state != Visitor.State.ATTACK:
 			continue
+		if first_cast < 0:
+			first_cast = tick
 		if order.is_empty() or order.back() != keeper.pattern:
 			order.append(keeper.pattern)
-		if not cues.has(keeper.pattern) and routes.prompt.text.contains(Routes.DODGES[keeper.pattern]):
+		if cues.size() < order.size() and routes.prompt.text.contains(Routes.DODGES[keeper.pattern]):
 			cues.append(keeper.pattern)
 			_check(routes.prompt.get_minimum_size().x <= 1160, "Dodge cue fits the prompt")
-		# Take the first hit, strafe out of the fixed mark and jump the ring.
+		# Take the first hit. Strafe out of the marks and jump later forks and waves.
+		if keeper.pattern == Visitor.Species.PALLBEARER and order.size() > 1:
+			_key(KEY_SPACE, keeper.age > 0.50 and keeper.age < 1.10)
 		if keeper.pattern == Visitor.Species.SLIPJAW:
 			_key(KEY_A, keeper.age < 0.30)
 		if keeper.pattern == Visitor.Species.TOLLMAN:
@@ -216,7 +226,10 @@ func _south_shrine() -> void:
 			crossed_wave = crossed_wave or not keeper.warning_active()
 	_key(KEY_A, false)
 	_key(KEY_SPACE, false)
-	_check(order == Visitor.SEALS and crossed_wave and minimum == 85, "Three casts, only the fork lands")
+	_check(first_hit - first_cast in range(40, 44), "First impact follows a 0.70 s windup at 60 Hz")
+	_check(order.size() >= 7 and crossed_wave and minimum == 85, "Survive two cycles with one hit")
+	for i in order.size():
+		_check(order[i] == Visitor.SEALS[i % 3], "Repeat the three seals in order")
 	_check(cues == order, "Each cast shows the matching dodge")
 	_check(routes.spent == [false, false, true] and not has_group(Visitor.BUSY), "Unlock once and release attack slot")
 	_check(loot.chests.size() == 2 and loot._due == 150 and loot._drops == 0, "Preserve timed and visitor drops")
@@ -230,3 +243,22 @@ func _south_shrine() -> void:
 	await _tap(KEY_E)
 	_check(not paused and loot.chests.size() == 1 and loot.effects.ranks.count(1) == 1, "Equip one relic")
 	_check(routes.active == -1 and player.level == 1 and player.auto_attack.bonus_targets == 0, "No farming or Twin jade")
+
+func _corner_pounce() -> void:
+	var edge := routes.course.half_extent - 0.51
+	player.position = routes._ground(Vector2(edge, edge)) + Vector3.UP * 0.02
+	player.velocity = Vector3.ZERO
+	player.reset_physics_interpolation()
+	routes.run.elapsed = 120.0
+	routes.spawner._spawn_one()
+	var hp := player.health
+	var warned := false
+	for tick in 100:
+		await physics_frame
+		var leaper := get_first_node_in_group(Visitor.BUSY) as Visitor
+		if leaper and leaper.warning_active():
+			warned = leaper.origin.distance_to(leaper.aim) > 8.0
+		if player.health < hp:
+			break
+		hp = player.health
+	_check(warned and player.health == hp - 25, "The opening pounce reaches the corner after warning")

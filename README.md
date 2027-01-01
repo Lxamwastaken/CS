@@ -88,9 +88,11 @@ Choose **Outer Gardens** to try a 96 × 96 m course around the High Road jump. *
 1. Take the jump or go around it. Find the coffin under the gold beam on the north terrace and press **E**. Each run picks one of three spots in each of six regions. The north coffin uses the first slot early. The next timed coffin arrives at 2:30.
 2. Follow the **jade fangs** west for the Crowned Slipjaw or the **gold bell** east for the Crowned Tollman. Match the paving to the arch across the water. Press **E** at the small shrine on the terrace to start the fight. If both pursuer slots are full, clear one first.
 3. Keep moving while the waves continue. Beat the keeper and follow the jade chest cue south for a charm and 18 seconds of Twin jade. You can pass either shrine without starting a fight.
-4. For a relic, look for the **three-point crown** above the sealed coffin on the south terrace, just east of the middle. Press **E** to challenge the Crowned Pallbearer. Step between the two lanes, move off the marked circle, then jump as the wave reaches you. The sequence repeats while other enemies keep coming.
+4. For a relic, look for the **three-point crown** above the sealed coffin on the south terrace, just east of the middle. Press **E** to challenge the Crowned Pallbearer. It starts at 320 HP and gives about 0.70 seconds of warning before each strike. Step between the two lanes, move off the marked circle, then jump as the wave reaches you. The sequence repeats while other enemies keep coming.
 
 After the Pallbearer falls, return to the gold beam at its shrine and press **E** to pick one of three relics. This extra coffin can be earned once per run and leaves timed coffins and visitor drops intact. Only one shrine fight can be active at a time. Start it before the eight-minute boss arrives.
+
+From **2:00** in Outer Gardens, some Slipjaws can open with a 12 m pounce. They can leap from beyond your starting knife range. Step out of the orange circle or jump as it closes. These attacks become more frequent during the boss and frenzy.
 
 Compare a lap around the terraces with a shortcut through the centre. Check whether the shrines are easy to spot in a crowd and whether the corners make it too easy to outrun enemies.
 
@@ -107,13 +109,15 @@ Run `godot --headless --fixed-fps 60 --script res://tests/check_outer_gardens.gd
 | First three XP costs | 5, 11, 14 | 3, 4, 5 |
 | Total XP to reach level 20 | 662 | 273 |
 
-On High Road, levels 2–4 always offer Sharper Hits or Sweep alongside the other choices. Each Sweep adds one target. The XP cost rises more steeply after levels 10 and 20 to leave room for combat in the late waves. The eight-minute boss, its five picks and the final frenzy use the same rules on all three maps.
+On High Road, levels 2–4 always offer Sharper Hits or Sweep alongside the other choices. Each Sweep adds one target. The XP cost rises more steeply after levels 10 and 20 to leave room for combat in the late waves. All three maps keep the eight-minute boss, its five picks and the 300-enemy frenzy.
 
 Run `godot --headless --fixed-fps 60 --script res://tests/check_pace.gd` to check both modes, the opening attacks and the boss reward.
 
 ### Live frenzy check
 
 Run `godot --headless --fixed-fps 60 --script res://tests/check_live_frenzy.gd` to fight the boss and full frenzy on all three maps. The test starts at level 40 with four Tough Skin upgrades, Razor Feather, Orbiting Blades, Storm Pendant II and Chain Reaction II. It uses movement and menu inputs while normal attacks, damage and recovery stay active. It checks the five boss picks and a single win. Use `tests/check_crowd.gd` separately to force the 250-enemy cap.
+
+The same test repeats the Outer Gardens frenzy with 100 damage, seven Quick Strikes, 18 Sweep picks, Razor Feather and Storm Pendant. It compares standing still with jumping on the landing warning.
 
 For a desktop check, look for cyan lightning above the gold piercing trails. Overlapping Chain Reaction hits share nearby ground rings. Check that you can still spot a pursuer’s warning under the sparks and follow the orbiting blades as you turn.
 

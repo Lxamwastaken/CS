@@ -181,7 +181,8 @@ func _wake(i: int) -> void:
 	keeper = Pursuit.CAST[keepers[i]].instantiate() as Visitor
 	keeper.crowned = true
 	keeper.target = player
-	keeper.max_health = roundi(180 * (1.0 + floorf(run.elapsed / 30.0) * 0.5 * spawner.health_growth_per_minute))
+	var base_hp := 320 if keeper.species == Visitor.Species.PALLBEARER else 180
+	keeper.max_health = roundi(base_hp * (1.0 + floorf(run.elapsed / 30.0) * 0.5 * spawner.health_growth_per_minute))
 	keeper.attack_damage = 15
 	keeper.speed = 4.1
 	keeper.position = _ground(arrival_sites[i]) + Vector3.UP * 0.02

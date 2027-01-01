@@ -11,7 +11,9 @@ To test a particular opening, open one of these scenes under `Pursuit/` and pres
 
 The normal run and both test scenes share the spawner in `scenes/main.tscn`. Only the practice scene enables **Solo Opening**.
 
-After the three introductions, every fourth normal roll and every second tank roll can become a visitor. The spawner keeps the original enemy if two visitors are already alive or the minimum gap has not passed. Fast enemies keep their slots. Boss and frenzy waves use the original roster.
+After the three introductions, every fourth normal roll and every second tank roll can become a visitor. The spawner keeps the original enemy if two visitors are already alive or the minimum gap has not passed. Fast enemies keep their slots. The flat court and High Road keep the original boss and frenzy roster.
+
+Outer Gardens reserves an existing wave slot for a long-range Slipjaw from 2:00, at most once every eight seconds or every two seconds during the boss and frenzy. It waits for an available visitor slot and no other Slipjaw. Its base HP is 80 before wave scaling. Only its first pounce reaches 12 m. The same 0.77 s warning, damage, jump clearance and cancellation on death apply.
 
 To tune both maps, select **Spawner** in `scenes/main.tscn` and open **Mixed waves** in the Inspector. Lower either replacement interval for more visitors, or set it to zero to leave that enemy type alone. **Later Spacing** sets the minimum gap in seconds (1.5 by default).
 
