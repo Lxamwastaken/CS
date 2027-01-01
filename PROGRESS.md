@@ -6,6 +6,12 @@
 
 The short controlled trials below suggest movement helps. Every trial survived, so they tell us little about the point where a player must react. Leave density and damage unchanged until full-game evidence identifies the problem. Keep human observations separate from headless measurements.
 
+### Sunfall Vale environment experiment
+
+Choose **Sunfall Vale** from `m11/sunfall-vale` on [#57](https://github.com/Lxamwastaken/CS/pull/57). Slide downhill toward the sun ring. Compare the low meadow and the four slopes. Look for a northwest slate ridge, a southwest crescent of gold flowers and a southeast spring. All three can be crossed without jumping. Check whether the spring reads as passable and whether the flowers hide attack warnings. Can you find the same shrine after a chase without looking at a prompt? Keep the Open and Outer pair below separate from this playtest. No wave tuning.
+
+Godot 4.8 headless `tests/check_sunfall_vale.gd` passed keyboard entry, 96 rim rays, 96 floor samples, 960 spawn samples, site bounds and a 33.5 m downhill run over 150 ticks. With the interior landmarks, the peak sampled grade was 0.594. The player and a pursuing guard crossed each landmark on foot with player weapons disabled. A separate probe checked 96 Slipjaw deployments and predicted landings toward the edge. Open Gardens and wave rules passed. Reduced project with production terrain, garden assets, movement and base spawner, simplified menu art, actors, weapons and encounter nodes. Check rendered combat, title layout, memory, frame time and export in the full game.
+
 ### M11.03b playtest sheet
 
 1. Start with Vessel and normal health. On Open Gardens, run the perimeter using ordinary turns. Repeat while actively dodging, sliding and jumping. Repeat the pair on Outer Gardens. Keep live spawns, XP, automatic attacks and animations enabled. Use similar picks where possible and note differences. Alternate which strategy goes first.

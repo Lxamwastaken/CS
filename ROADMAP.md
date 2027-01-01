@@ -21,6 +21,11 @@ Each checkbox is a proposed playable change. Split large items into testable ste
 - [ ] 10 **Late attention check.** Replay a strong build stationary, on a fixed lap and with active dodges. Start with Volatile and the boss pulse. If passive play still clears sustained pressure, test one additional warning with a movement counter. Verify that active play can escape and still melt ordinary packs.
 - [ ] 11 **Validation.** Repeat with new and experienced players. Review deaths, HUD clarity, retries and voluntary exits. Close the M9/M10 checks below, run full regression and verify export before calling the milestone complete.
 
+### Environment experiment alongside M11
+
+- [x] Add Sunfall Vale on `m11/sunfall-vale`. Use deliberate continuous slopes, a rounded shoreline, a clear fighting floor and distinct landmarks. Keep Open Gardens as the flat comparison.
+- [ ] Compare a chase across the low meadow with a descent from a shrine. Check orientation without the hint, attack warnings on slopes, perimeter camera clearance and frame times. Avoid adding chokepoints until players identify a specific routing problem.
+
 ### After single-player validation
 
 - [ ] Multiplayer remains deferred. Start with a two-player encounter once single-player progression, performance and readability hold up.

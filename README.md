@@ -6,11 +6,11 @@ A single-player 3D survival roguelike built in Godot 4 with GDScript. Race throu
 
 [Run the project](#run-the-project) · [Controls](#controls) · [Roadmap](ROADMAP.md) · [Design](DESIGN.md) · [Test results](PROGRESS.md) · [Earlier milestones](MILESTONES.md)
 
-This is a solo learning project. This page describes the development branch through [PR #56](https://github.com/Lxamwastaken/CS/pull/56). The default branch and [Windows releases](https://github.com/Lxamwastaken/CS/releases) may trail it.
+This is a solo learning project. This page describes the development branch including the Sunfall Vale environment experiment. The default branch and [Windows releases](https://github.com/Lxamwastaken/CS/releases) may trail it.
 
 ## Run the project
 
-1. Check out the development branch you want to play. For the baseline described here, use [m11/mixed-escapes](https://github.com/Lxamwastaken/CS/tree/m11/mixed-escapes).
+1. Check out the development branch you want to play. For the new landscape use [m11/sunfall-vale](https://github.com/Lxamwastaken/CS/tree/m11/sunfall-vale).
 2. Install the standard [Godot editor](https://godotengine.org/download/). Development checks use Godot 4.8. The project declares Godot 4.7 and Forward+.
 3. Import [project.godot](project.godot), let the assets finish importing and press **F5**.
 4. Pick **Vessel** for the baseline or **Swift Vessel** for faster movement and higher jumps at the cost of health and damage. Clearing the frenzy unlocks **Lookout**, which trades throw frequency for range.
@@ -24,6 +24,7 @@ This is a solo learning project. This page describes the development branch thro
 | **Outer Gardens** | A 96 × 96 m course with terraces, shortcuts and three optional keeper encounters. |
 | **Gold Crest** | Choose a ridge shortcut or a walking route. Spend gold at timed coffins and decide when to summon the boss at the south gate. The layout seed covers sites only. |
 | **Open Gardens** | A flat 180 × 180 m arena with three shrines. Start here to test crowd pressure, then compare the same movement on Outer Gardens. |
+| **Sunfall Vale** | A rolling meadow with a curved shoreline. Slide north toward the sun ring for the first coffin. The twin spires mark the west, the bell marks the east and the crown marks the south. |
 
 ## How a run develops
 
@@ -54,6 +55,7 @@ Across five paired 20-second trials per map, the evasive route took fewer hits t
 See the [playtest sheet and evidence](PROGRESS.md). After importing, run these focused checks from the project root.
 
 ```sh
+godot --headless --fixed-fps 60 --script res://tests/check_sunfall_vale.gd
 godot --headless --fixed-fps 60 --script res://tests/check_open_gardens.gd
 godot --headless --fixed-fps 60 --script res://tests/measure_escapes.gd -- --pair=11
 godot --headless --fixed-fps 60 --script res://tests/check_endless.gd
