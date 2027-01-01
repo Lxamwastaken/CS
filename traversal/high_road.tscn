@@ -15,6 +15,7 @@ quick_start = true
 
 [node name="Spawner" parent="."]
 start_wait = 1.05
+boss_health_override = 4200
 
 [node name="Course" type="StaticBody3D" parent="." groups=["course"]]
 script = ExtResource("2_course")

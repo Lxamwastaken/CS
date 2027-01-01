@@ -15,7 +15,6 @@ const TAKEOFF := 0.26
 const WAVE_TIME := WarningMark.WAVE_TIME
 const CLEARANCE := 0.58
 const SEALS := [Species.PALLBEARER, Species.SLIPJAW, Species.TOLLMAN]
-const KEEPER_TEMPO := 1.35
 
 @export var species: Species
 @export var opening_pounce := 0.0
@@ -27,6 +26,7 @@ const KEEPER_TEMPO := 1.35
 
 var state := State.HUNT
 var crowned := false
+var attack_tempo := 1.0
 var pattern: Species
 var _next_seal := 0
 var age := 0.0
@@ -38,7 +38,6 @@ var _fx: Impact
 var _sampled := false
 var _previous_distance := 0.0
 var _duration := 0.0
-var _tempo := 1.0
 
 func _ready() -> void:
 	# The spawner already applied its growth curve. Raise only the opening floor.
@@ -49,9 +48,8 @@ func _ready() -> void:
 		minimum += 10
 	max_health = maxi(max_health, minimum)
 	super._ready()
-	if crowned and species == Species.PALLBEARER:
-		_tempo = KEEPER_TEMPO
-		cue.pitch_scale = _tempo
+	if crowned:
+		cue.pitch_scale = attack_tempo
 	add_to_group(&"pursuit_visitors")
 	died.connect(_cancel)
 	# Keep the pose, floor graphics and damage on the same paused physics clock.
@@ -109,9 +107,9 @@ func _physics_process(delta: float) -> void:
 			return
 	if state == State.ATTACK:
 		# Advance pose, warnings, damage and recovery together. Chase speed is unchanged.
-		_attack_tick(player, delta * _tempo)
+		_attack_tick(player, delta * attack_tempo)
 	else:
-		age += delta * _tempo
+		age += delta * attack_tempo
 		anim.advance(delta)
 		if age >= REST[species]:
 			state = State.HUNT

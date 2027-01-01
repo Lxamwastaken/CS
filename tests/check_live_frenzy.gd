@@ -63,6 +63,9 @@ func _clear() -> void:
 	OS.delay_msec(160)
 	await process_frame
 
+func _jump_window(foe: Visitor) -> bool:
+	return is_instance_valid(foe) and foe.pattern == Visitor.Species.SLIPJAW and foe.age >= 0.39 and foe.age < 0.88
+
 func _pounces(loot: Loot, dodge: bool) -> void:
 	# Same south terrace, seed and gear. Only the response to the mark changes.
 	var player := loot.player
@@ -94,7 +97,7 @@ func _pounces(loot: Loot, dodge: bool) -> void:
 		var jump := false
 		if foe:
 			reached = reached or foe.origin.distance_to(foe.aim) > player.auto_attack.attack_range
-			jump = dodge and foe.age >= 0.39 and foe.age < 0.88
+			jump = dodge and _jump_window(foe)
 		if jump != jumping:
 			_key(KEY_SPACE, jump)
 			jumping = jump
@@ -132,6 +135,8 @@ func _fight(loot: Loot) -> void:
 	var low := player.health
 	var peak_fx := 0
 	var movement := KEY_NONE
+	var gardens := current_scene.scene_file_path == GARDENS
+	var jumping := false
 	# Bounded even if a menu or a final survivor stalls the run.
 	for frame in 3600:
 		await physics_frame
@@ -146,10 +151,17 @@ func _fight(loot: Loot) -> void:
 				boss_picks = true
 			_pick(menu)
 			continue
-		if not run.frenzy:
+		if run.frenzy:
+			peak = maxi(peak, get_node_count_in_group(&"enemies"))
+			peak_fx = maxi(peak_fx, loot.effects.get_child_count() - loot.effects.blades.size())
+		elif not gardens:
 			continue
-		peak = maxi(peak, get_node_count_in_group(&"enemies"))
-		peak_fx = maxi(peak_fx, loot.effects.get_child_count() - loot.effects.blades.size())
+		# Long pounces start during the boss fight in Outer Gardens.
+		if gardens:
+			var jump := _jump_window(get_first_node_in_group(Visitor.BUSY) as Visitor)
+			if jump != jumping:
+				_key(KEY_SPACE, jump)
+				jumping = jump
 		low = mini(low, player.health)
 		if tick % 78 == 0:
 			if movement != KEY_NONE:
@@ -159,8 +171,8 @@ func _fight(loot: Loot) -> void:
 		match tick % 312:
 			5: _key(KEY_SHIFT, true)
 			12: _key(KEY_SHIFT, false)
-			40, 196: _key(KEY_SPACE, true)
-			46, 202: _key(KEY_SPACE, false)
+			40, 196 when not gardens: _key(KEY_SPACE, true)
+			46, 202 when not gardens: _key(KEY_SPACE, false)
 		tick += 1
 	for code in ROUTE + [KEY_SHIFT, KEY_SPACE]:
 		_key(code, false)
