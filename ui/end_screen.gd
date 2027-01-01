@@ -5,6 +5,7 @@ extends CanvasLayer
 @onready var charms: HBoxContainer = $Center/Box/Charms
 @onready var restart_button: Button = $Center/Box/RestartButton
 @onready var stay_button: Button = $Center/Box/StayButton
+@onready var next_stage_button: Button = $Center/Box/NextStageButton
 
 var run: RunManager
 var player: Player
@@ -18,6 +19,7 @@ func _ready() -> void:
 	run.run_won.connect(_show.bind(true))
 	restart_button.pressed.connect(_on_restart)
 	stay_button.pressed.connect(_on_stay)
+	next_stage_button.pressed.connect(_on_next_stage)
 	$Center/Box/MainMenu.pressed.connect(_on_main_menu)
 
 func _on_charm_picked(upgrade: Upgrade) -> void:
@@ -30,6 +32,7 @@ func _show(won: bool) -> void:
 	summary.text = "%s     /     Level %d" % [run.clock_text(), player.level]
 	restart_button.text = "Play again" if won else "Try again"
 	stay_button.visible = won
+	next_stage_button.visible = won and get_tree().current_scene.scene_file_path != "res://traversal/outer_gardens.tscn"
 	charms.visible = not _picks.is_empty()
 	for child in charms.get_children():
 		child.queue_free()
@@ -57,6 +60,14 @@ func _add_print(item: Upgrade, count: int) -> void:
 	charms.add_child(entry)
 	entry.add_child(icon)
 	entry.add_child(label)
+
+func _on_next_stage() -> void:
+	var carry = get_node_or_null("/root/StageCarry")
+	if carry:
+		carry.capture(player, get_tree().current_scene.get_node_or_null("Relics"))
+	get_tree().paused = false
+	visible = false
+	get_tree().change_scene_to_file("res://traversal/outer_gardens.tscn")
 
 func _on_stay() -> void:
 	get_tree().paused = false

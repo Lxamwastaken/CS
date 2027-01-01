@@ -19,7 +19,7 @@ Keep the environment visible during coffin choices. Let players skip the reveal 
 
 ## Guardrails for experiments
 
-- Keep the flat run and the existing Outer Gardens experience available as comparisons. Put major rule changes behind a separate playable route until evaluated.
+- Keep the flat run and the existing Outer Gardens experience available as comparisons. A stage transition must carry the build while resetting local encounters and making the new traversal challenge obvious. Put major rule changes behind a separate playable route until evaluated.
 - Preserve Sweep +1 per pick, voluntary shrine activation, distinct jade and relic rewards, five boss picks and reliable retry.
 - Reward skillful movement without making speed upgrades mandatory. Timed bunny hops should preserve momentum and beat sprinting or repeated slide and dash use on a comparable route. Allow a buffered jump or a press within 65 ms of landing to earn momentum. Repeated airborne presses should lose the bonus. Directional wall jumps should carry speed along the wall and push outward. Allow one kick per flight, even at corners. Compare wall exits and combined chains against both baselines at equal upgrades. Apply a shared 31 m/s horizontal cap to slides, hops, wall jumps, dashes and Swift Feet stacking. Test slopes, camera control, Swift Feet and missed jumps together.
 - Give threats a visible cue and a practical response. Show the current escalation and the next threat at the HUD edge, with enough room for shrine and coffin prompts. After a delayed gated boss, make overtime pressure rise in a capped ramp while keeping the gate route visible. Measure how long fights last across builds before raising HP. Avoid erasing the benefit of a good build through automatic scaling.

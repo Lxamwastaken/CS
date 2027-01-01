@@ -8,6 +8,10 @@
 
 config_version=5
 
+[autoload]
+
+StageCarry="*res://systems/stage_carry.gd"
+
 [application]
 
 config/name="CS"
