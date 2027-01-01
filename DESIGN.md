@@ -26,6 +26,8 @@ A new player should struggle to survive. A skilled player should recognize dange
 
 Keep ordinary enemies vulnerable to overwhelming damage. Use occasional threats with a clear warning and a counter that still matters when the pack dies quickly. First test the existing Volatile warning and boss pulse with a late build. If those fail, try one new pattern at a time. Avoid scaling health to cancel out the player's damage, unavoidable overlapping attacks and constant hazards that drown out the warning.
 
+Endless rounds may become safely AFK after a build has earned overwhelming power. Treat that as a late-run reward while measuring swarm frame time before moving the same density into early stages.
+
 Standing still indefinitely or circling without looking should eventually fail under sustained pressure. Short safe windows are a reward. If an attentive player cannot explain what hit them and name a move that would have worked, fix the cue or escape before increasing damage.
 
 ## Decisions that should matter
