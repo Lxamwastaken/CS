@@ -9,6 +9,7 @@ const CAST: Array[PackedScene] = [
 const KINDS := ["Slipjaw", "Tollman", "Pallbearer"]
 const NORMAL := preload("res://enemies/enemy.tscn")
 const TANK := preload("res://enemies/enemy_tank.tscn")
+const LONG_POUNCE := preload("res://Pursuit/LongPounce.tscn")
 
 @export var solo_opening := true
 @export var first_visitor := 0.0
@@ -21,12 +22,14 @@ const TANK := preload("res://enemies/enemy_tank.tscn")
 @export_range(0, 20, 1, "or_greater") var replace_every_nth_tank := 2
 ## Minimum seconds between visitors after the three introductions.
 @export_range(0.0, 20.0, 0.1, "or_greater") var later_spacing := 1.5
+@export var long_pounces := false
 
 var _normals := 0
 var _tanks := 0
 var _due := 0.0
 var _offered := 0
 var _last := -1
+var _last_pounce := -INF
 
 func _ready() -> void:
 	_due = first_visitor
@@ -52,9 +55,22 @@ func _replacement_slot(entry: SpawnEntry) -> bool:
 	return false
 
 func _pick_entry() -> SpawnEntry:
-	if run.frenzy or boss_spawned:
-		return super._pick_entry()
+	var finale := run.frenzy or boss_spawned
 	var blocked := run.elapsed < _due or get_tree().get_node_count_in_group(&"pursuit_visitors") >= 2
+	# Use an existing wave slot, including during frenzy. The landing locks
+	# before takeoff even when a player is outrunning the whole wave.
+	if long_pounces and run.elapsed >= 120.0 and not blocked and not get_tree().has_group(&"kind_Slipjaw"):
+		var spacing := 2.0 if finale else 8.0
+		if run.elapsed - _last_pounce >= spacing:
+			_last_pounce = run.elapsed
+			_last = 0
+			_due = run.elapsed + later_spacing
+			var leap := SpawnEntry.new()
+			leap.scene = LONG_POUNCE
+			leap.id = KINDS[0]
+			return leap
+	if finale:
+		return super._pick_entry()
 	var pick := _offered
 	if pick < CAST.size():
 		if blocked or get_tree().has_group("kind_" + KINDS[pick]):

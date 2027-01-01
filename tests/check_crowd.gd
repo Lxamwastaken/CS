@@ -3,6 +3,7 @@ extends SceneTree
 ## Append -- --compare to alternate slide limits in the same High Road crowd.
 ## Compare wall time on the same machine. Timing is diagnostic, never a pass threshold.
 const Waves := preload("res://systems/spawner.gd")
+const Choices := preload("res://ui/level_up.gd")
 var failures := 0
 var wins := 0
 
@@ -66,9 +67,14 @@ func _crowd() -> void:
 			"Hold the cap without losing enemies")
 	if waves.course and OS.get_cmdline_user_args().has("--compare") and has_group(&"enemies"):
 		await _compare_slides()
+	var menu := current_scene.get_node("level_up") as Choices
 	for frame in 420:
 		await physics_frame
 		if paused:
+			# Even with no pickup radius, jade can land directly on the player.
+			if run.running and menu.visible and menu.pending > 0 and not menu.choosing_relic:
+				(menu.buttons.get_child(0) as BaseButton).pressed.emit()
+				continue
 			break
 		if frame % 6 != 0:
 			continue

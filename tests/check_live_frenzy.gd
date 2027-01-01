@@ -4,6 +4,8 @@ extends SceneTree
 const Loot := preload("res://relics/relics.gd")
 const Relic := preload("res://relics/relic.gd")
 const Choices := preload("res://ui/level_up.gd")
+const Visitor := preload("res://Pursuit/visitor.gd")
+const GARDENS := "res://traversal/outer_gardens.tscn"
 const ROUTE := [KEY_W, KEY_D, KEY_S, KEY_A]
 var failures := 0
 var wins := 0
@@ -39,19 +41,70 @@ func _pick(menu: Choices) -> void:
 	_check(menu.pending == before - 1, "Spend one pick per keypress")
 
 func _test() -> void:
-	for path: String in ["res://scenes/main.tscn", "res://traversal/high_road.tscn",
-			"res://traversal/outer_gardens.tscn"]:
+	for path: String in ["res://scenes/main.tscn", "res://traversal/high_road.tscn", GARDENS]:
 		seed(42)
 		change_scene_to_file(path)
 		await scene_changed
 		await _fight(current_scene.get_node("Relics") as Loot)
-		current_scene.queue_free()
-		paused = false
-		await process_frame
-		OS.delay_msec(160)
-		await process_frame
+		await _clear()
+	for dodge in [false, true]:
+		seed(42)
+		change_scene_to_file(GARDENS)
+		await scene_changed
+		await _pounces(current_scene.get_node("Relics") as Loot, dodge)
+		await _clear()
 	print("Live frenzy failures: ", failures)
 	quit(1 if failures else 0)
+
+func _clear() -> void:
+	current_scene.queue_free()
+	paused = false
+	await process_frame
+	OS.delay_msec(160)
+	await process_frame
+
+func _pounces(loot: Loot, dodge: bool) -> void:
+	# Same south terrace, seed and gear. Only the response to the mark changes.
+	var player := loot.player
+	var run := loot.run
+	var build := {Upgrade.Stat.DAMAGE: 18, Upgrade.Stat.ATTACK_SPEED: 7, Upgrade.Stat.TARGET: 18}
+	for charm: Upgrade in loot.choices.pool:
+		for n in build.get(charm.stat, 0):
+			player.apply_upgrade(charm)
+			player.level += 1
+	player.xp_needed = player.level_cost(player.level)
+	loot.effects.equip(Relic.FEATHER)
+	loot.effects.equip(Relic.STORM)
+	player.position = loot.shrines.altars[2].position + Vector3.UP * 0.02
+	var waves := loot.shrines.spawner
+	waves.boss_spawned = true
+	run.elapsed = run.boss_time
+	run.start_frenzy()
+	waves.timer.start(waves.frenzy_wait)
+	var jumping := false
+	var reached := false
+	for frame in 1800:
+		await physics_frame
+		if not run.running:
+			break
+		if paused:
+			_pick(loot.choices)
+			continue
+		var foe := get_first_node_in_group(Visitor.BUSY) as Visitor
+		var jump := false
+		if foe:
+			reached = reached or foe.origin.distance_to(foe.aim) > player.auto_attack.attack_range
+			jump = dodge and foe.age >= 0.39 and foe.age < 0.88
+		if jump != jumping:
+			_key(KEY_SPACE, jump)
+			jumping = jump
+	_key(KEY_SPACE, false)
+	print("South terrace jumps ", dodge, " HP ", player.health, " arrivals ", run.frenzy_spawned)
+	_check(reached and not run.running, "Long pounce reaches the build and the run ends")
+	if dodge:
+		_check(player.health > 0 and run.frenzy_spawned == 300 and not has_group(&"enemies"), "Jump to clear")
+	else:
+		_check(player.health == 0, "Stationary throws alone cannot clear the frenzy")
 
 func _fight(loot: Loot) -> void:
 	var player := loot.player

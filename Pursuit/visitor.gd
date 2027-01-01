@@ -15,8 +15,10 @@ const TAKEOFF := 0.26
 const WAVE_TIME := WarningMark.WAVE_TIME
 const CLEARANCE := 0.58
 const SEALS := [Species.PALLBEARER, Species.SLIPJAW, Species.TOLLMAN]
+const KEEPER_TEMPO := 1.35
 
 @export var species: Species
+@export var opening_pounce := 0.0
 @export_range(0, 500, 1, "or_greater") var opening_hp: int = 0
 @export_range(1, 100, 1, "or_greater") var attack_damage: int = 25
 @onready var _limit := course.half_extent - 1.75 if course else 28.25
@@ -36,6 +38,7 @@ var _fx: Impact
 var _sampled := false
 var _previous_distance := 0.0
 var _duration := 0.0
+var _tempo := 1.0
 
 func _ready() -> void:
 	# The spawner already applied its growth curve. Raise only the opening floor.
@@ -46,6 +49,9 @@ func _ready() -> void:
 		minimum += 10
 	max_health = maxi(max_health, minimum)
 	super._ready()
+	if crowned and species == Species.PALLBEARER:
+		_tempo = KEEPER_TEMPO
+		cue.pitch_scale = _tempo
 	add_to_group(&"pursuit_visitors")
 	died.connect(_cancel)
 	# Keep the pose, floor graphics and damage on the same paused physics clock.
@@ -91,7 +97,7 @@ func _physics_process(delta: float) -> void:
 	if state == State.HUNT:
 		if diff.length_squared() > 0.0001:
 			pivot.look_at(pivot.global_position + diff, Vector3.UP)
-		if diff.length() <= RANGE[species] and is_on_floor() and not get_tree().has_group(BUSY):
+		if diff.length() <= maxf(RANGE[species], opening_pounce) and is_on_floor() and not get_tree().has_group(BUSY):
 			_start_attack(player)
 		else:
 			var travel := minf(speed, maxf(diff.length() - 1.1, 0.0) / delta)
@@ -102,9 +108,10 @@ func _physics_process(delta: float) -> void:
 			anim.advance(delta)
 			return
 	if state == State.ATTACK:
-		_attack_tick(player, delta)
+		# Advance pose, warnings, damage and recovery together. Chase speed is unchanged.
+		_attack_tick(player, delta * _tempo)
 	else:
-		age += delta
+		age += delta * _tempo
 		anim.advance(delta)
 		if age >= REST[species]:
 			state = State.HUNT
@@ -136,9 +143,13 @@ func _start_attack(player: Player) -> void:
 	if species == Species.SLIPJAW:
 		# One prediction, then no homing. A reversal or a jump is always possible.
 		var lead := Vector3(player.velocity.x, 0, player.velocity.z) * 0.34
-		aim = origin + (offset + lead).limit_length(7.6)
-		aim.x = clampf(aim.x, -_limit, _limit)
-		aim.z = clampf(aim.z, -_limit, _limit)
+		aim = origin + (offset + lead).limit_length(maxf(7.6, opening_pounce))
+		# The deployment margin leaves both walls of a corner out of reach.
+		# Keep the landing circle inside the court, flush against the wall.
+		var edge := course.half_extent - WarningMark.LANDING if course and opening_pounce > 0.0 else _limit
+		opening_pounce = 0.0
+		aim.x = clampf(aim.x, -edge, edge)
+		aim.z = clampf(aim.z, -edge, edge)
 		if origin.distance_squared_to(aim) > 0.001:
 			pivot.look_at(pivot.global_position + aim - origin, Vector3.UP)
 	elif pattern == Species.PALLBEARER:
