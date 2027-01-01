@@ -53,11 +53,11 @@ grow_vertical = 2
 
 [node name="Box" type="VBoxContainer" parent="Center" unique_id=1320128045]
 layout_mode = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 12
 alignment = 1
 
 [node name="Garden" type="TextureRect" parent="Center/Box"]
-custom_minimum_size = Vector2(684, 262)
+custom_minimum_size = Vector2(450, 150)
 layout_mode = 2
 size_flags_horizontal = 4
 texture = ExtResource("3_quiet")
@@ -102,6 +102,12 @@ text = "You survived"
 layout_mode = 2
 theme_override_colors/font_color = Color(0.67, 0.94, 0.83, 1)
 theme_override_font_sizes/font_size = 35
+horizontal_alignment = 1
+
+[node name="Report" type="Label" parent="Center/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.81, 1)
+theme_override_font_sizes/font_size = 23
 horizontal_alignment = 1
 
 [node name="Charms" type="HBoxContainer" parent="Center/Box"]

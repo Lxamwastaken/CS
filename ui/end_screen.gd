@@ -29,7 +29,12 @@ func _show(won: bool) -> void:
 	if visible:
 		return
 	message.text = "You survived" if won else "You fell"
-	summary.text = "%s     /     Level %d" % [run.clock_text(), player.level]
+	var seconds := floori(run.prior_seconds + run.elapsed)
+	summary.text = "%02d:%02d     /     Level %d" % [seconds / 60, seconds % 60, player.level]
+	if not won:
+		summary.text += "     /     Fell to %s" % run.death_cause
+	$Center/Box/Location/Place.text = _route().to_upper()
+	$Center/Box/Report.text = run.damage_report() + "\n" + _discoveries()
 	var notice: String = StageCarry.unlocks.record_result(won, run.frenzy)
 	if not notice.is_empty():
 		summary.text += "\n" + notice
@@ -45,6 +50,25 @@ func _show(won: bool) -> void:
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	restart_button.grab_focus()
+
+func _route() -> String:
+	var scene := get_tree().current_scene
+	var route := scene.scene_file_path.get_file().get_basename().capitalize()
+	if route == "Main":
+		route = "Spillway Gardens"
+	var loot := scene.get_node_or_null("Relics")
+	if loot and loot.get("site_rng") != null:
+		route += "  /  Layout seed %d" % loot.site_rng.seed
+	return route if run.prior_route.is_empty() else run.prior_route + "  →  " + route
+
+func _discoveries() -> String:
+	var names := PackedStringArray()
+	var effects := get_tree().current_scene.get_node_or_null("Relics/Effects")
+	if effects:
+		for id in effects.ranks.size():
+			if effects.ranks[id] > 0:
+				names.append(preload("res://relics/relic.gd").NAMES[id])
+	return "Relics discovered    " + ("None" if names.is_empty() else "  /  ".join(names))
 
 func _add_print(item: Upgrade, count: int) -> void:
 	var entry := VBoxContainer.new()
@@ -67,6 +91,8 @@ func _add_print(item: Upgrade, count: int) -> void:
 func _on_next_stage() -> void:
 	var carry = get_node_or_null("/root/StageCarry")
 	if carry:
+		carry.previous_result = {"route": _route(), "seconds": run.prior_seconds + run.elapsed,
+			"damage": run.damage_by_source.duplicate()}
 		carry.capture(player, get_tree().current_scene.get_node_or_null("Relics"))
 	get_tree().paused = false
 	visible = false

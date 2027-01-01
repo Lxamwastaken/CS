@@ -21,6 +21,36 @@ var encore := false
 var encore_elapsed := 0.0
 @export var encore_duration: float = 60.0
 
+var damage_by_source: Dictionary[String, int] = {}
+var death_cause := ""
+var prior_route := ""
+var prior_seconds := 0.0
+
+func _ready() -> void:
+	var carry = get_node_or_null("/root/StageCarry")
+	if carry and not carry.previous_result.is_empty():
+		var prior: Dictionary = carry.previous_result
+		damage_by_source.assign(prior.damage)
+		prior_route = prior.route
+		prior_seconds = prior.seconds
+		carry.previous_result = {}
+
+func record_damage(source: String, amount: int) -> void:
+	damage_by_source[source] = damage_by_source.get(source, 0) + amount
+
+func damage_report() -> String:
+	var sources := damage_by_source.keys()
+	sources.sort_custom(func(a, b): return damage_by_source[a] > damage_by_source[b])
+	var total := 0
+	var entries := PackedStringArray()
+	for source in sources:
+		total += damage_by_source[source]
+		entries.append("%s %d" % [source, damage_by_source[source]])
+	var lines := PackedStringArray()
+	for i in range(0, entries.size(), 4):
+		lines.append("    /    ".join(entries.slice(i, i + 4)))
+	return "Damage dealt  %d" % total + ("" if lines.is_empty() else "\n" + "\n".join(lines))
+
 func _enter_tree() -> void:
 	add_to_group("run_manager")
 

@@ -73,7 +73,7 @@ func _process(delta: float) -> void:
 		if not _hit and progress >= 0.5:
 			_hit = true
 			if is_instance_valid(_target) and _can_target(_target):
-				_target.take_damage(damage)
+				_target.take_damage(damage, "Crescent")
 		if progress >= 1.0:
 			_active = false
 			_blade.visible = false

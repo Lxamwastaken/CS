@@ -197,7 +197,7 @@ func _check_contact() -> void:
 		return
 	for body in hurtbox.get_overlapping_bodies():
 		if body is Enemy and not body.is_queued_for_deletion():
-			take_damage(contact_damage)
+			take_damage(contact_damage, "Contact")
 			return
 
 
@@ -215,7 +215,7 @@ func _recover(delta: float) -> void:
 	health_changed.emit(health, max_health)
 
 
-func take_damage(amount: int) -> void:
+func take_damage(amount: int, source: String = "Unknown") -> void:
 	if amount <= 0 or health <= 0 or (_run and not _run.running):
 		return
 	_recovery_time = -RECOVERY_DELAY
@@ -225,6 +225,7 @@ func take_damage(amount: int) -> void:
 	invuln_timer.start()        # begin the cooldown
 	if health == 0:
 		if _run:
+			_run.death_cause = source
 			_run.running = false
 		died.emit()
 
