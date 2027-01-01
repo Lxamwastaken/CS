@@ -55,6 +55,9 @@ func _ready() -> void:
 	xp_needed = level_cost(level)
 	if quick_start:
 		auto_attack.timer.wait_time = 0.40
+	var carry = get_node_or_null("/root/StageCarry")
+	if carry:
+		carry.apply_player(self)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _enter_tree() -> void:

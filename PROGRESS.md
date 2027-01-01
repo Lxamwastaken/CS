@@ -114,3 +114,8 @@ godot --headless --fixed-fps 60 --script res://tests/check_outer_gardens.gd
 
 - Added the first stolen power, Tollman Wave. A defeated Tollman unlocks it, Q activates one bounded radial wave, and R is reserved for explicit replacement when a later keeper power is offered. The wave deals 60% of current kunai damage in a 4.5 m radius with an 8 s cooldown.
 - Added `check_keeper_power.gd` for locked state, explicit equip, one activation, nearby damage and cooldown spam rejection. Full Godot/export execution remains pending until the complete remote tree is available; human playtest must judge telegraph readability and whether the power competes fairly with automatic weapons.
+
+## M10.04 evidence
+
+- Victory now offers Enter Outer Gardens. StageCarry transfers core weapon stats, movement, health, level progress, relic ranks and the equipped keeper power into Outer Gardens; the new RunManager starts at zero and encounters reset.
+- Added `check_stage_transition.gd` for damage, movement, relic, keeper-power and clock reset coverage. Full Godot/export execution remains pending until the complete remote tree is available; human playtest must confirm the carried build feels earned and the second region feels meaningfully different.

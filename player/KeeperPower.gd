@@ -15,6 +15,11 @@ var _watched: Array[Visitor] = []
 @onready var player: Player = get_parent() as Player
 @onready var run: RunManager = get_tree().get_first_node_in_group(&"run_manager") as RunManager
 
+func _ready() -> void:
+	var carry = get_node_or_null("/root/StageCarry")
+	if carry:
+		carry.apply_power(self)
+
 func _process(delta: float) -> void:
 	cooldown_left = maxf(0.0, cooldown_left - delta)
 	for node in get_tree().get_nodes_in_group(&"pursuit_visitors"):

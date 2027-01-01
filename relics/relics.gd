@@ -43,6 +43,10 @@ func _ready() -> void:
 	_sites = _layout(RandomNumberGenerator.new())
 	if opening_chest and not _sites.is_empty():
 		_place(0, true)
+	var carry = get_node_or_null("/root/StageCarry")
+	if carry:
+		carry.apply_relics(effects)
+		_refresh_inventory()
 
 func _layout(rng: RandomNumberGenerator) -> Array[Vector2]:
 	var points: Array[Vector2] = []
@@ -187,6 +191,9 @@ func _consume(chest: MeshInstance3D) -> void:
 
 func _equip(id: int) -> void:
 	effects.equip(id)
+	_refresh_inventory()
+
+func _refresh_inventory() -> void:
 	for child in inventory.get_children():
 		inventory.remove_child(child)
 		child.queue_free()
