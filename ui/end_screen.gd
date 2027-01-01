@@ -30,6 +30,9 @@ func _show(won: bool) -> void:
 		return
 	message.text = "You survived" if won else "You fell"
 	summary.text = "%s     /     Level %d" % [run.clock_text(), player.level]
+	var notice: String = StageCarry.unlocks.record_result(won, run.frenzy)
+	if not notice.is_empty():
+		summary.text += "\n" + notice
 	restart_button.text = "Play again" if won else "Try again"
 	stay_button.visible = won
 	next_stage_button.visible = won and get_tree().current_scene.scene_file_path != "res://traversal/outer_gardens.tscn"

@@ -17,6 +17,7 @@ var xp := 0
 var xp_needed := 5
 var relic_ranks: Array[int] = []
 var keeper_power := 0
+var unlocks = preload("res://systems/unlocks.gd").new()
 var selected_character := 0
 var jump_speed := 15.6
 
@@ -89,9 +90,13 @@ func _finish_if_ready() -> void:
 		active = false
 
 func select_character(id: int) -> void:
-	selected_character = clampi(id, 0, 1)
+	selected_character = id if id == 1 or (id == 2 and unlocks.lookout) else 0
 
 func apply_character_profile(player: Player) -> void:
+	if selected_character == 2 and unlocks.lookout:
+		player.auto_attack.attack_range += 4.0
+		player.auto_attack.timer.wait_time *= 1.25
+		return
 	if selected_character != 1:
 		return
 	player.speed = 11.5
