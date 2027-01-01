@@ -27,6 +27,8 @@ var chests: Array[MeshInstance3D] = []
 var _sites: Array[Vector2] = []
 var _due := 60.0
 var _drops := 0
+# Seeded routes isolate site order from the relic hand and combat RNG.
+var site_rng: RandomNumberGenerator
 var _rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
@@ -63,7 +65,8 @@ func _physics_process(_delta: float) -> void:
 			var site: Vector2 = _sites[i]
 			if site.distance_to(Vector2(player.position.x, player.position.z)) >= 10.0:
 				options.append(i)
-		var index := 0 if options.is_empty() else options[_rng.randi_range(0, options.size() - 1)]
+		var picker := site_rng if site_rng else _rng
+		var index := 0 if options.is_empty() else options[picker.randi_range(0, options.size() - 1)]
 		_place(index)
 	if chests.is_empty():
 		return
