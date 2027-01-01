@@ -11,6 +11,7 @@ extends CanvasLayer
 @onready var exit: Button = $Center/Box/Home/Exit
 @onready var character_box: HBoxContainer = $Center/Box/Home/Character
 @onready var vessel_button: Button = $Center/Box/Home/Character/Vessel
+@onready var lookout_button: Button = $Center/Box/Home/Character/Lookout
 @onready var swift_button: Button = $Center/Box/Home/Character/Swift
 
 func _ready() -> void:
@@ -23,6 +24,8 @@ func _ready() -> void:
 	if not in_run:
 		vessel_button.pressed.connect(_select.bind(0))
 		swift_button.pressed.connect(_select.bind(1))
+		lookout_button.disabled = not StageCarry.unlocks.lookout
+		lookout_button.pressed.connect(_select.bind(2))
 		_select(StageCarry.selected_character)
 	$Center/Box/Home/Outer.visible = not in_run
 	$Center/Box/Home/Outer.pressed.connect(_begin_outer)
@@ -105,6 +108,12 @@ func _select(id: int) -> void:
 	StageCarry.select_character(id)
 	vessel_button.text = "Vessel" + ("  ✓" if id == 0 else "")
 	swift_button.text = "Swift Vessel" + ("  ✓" if id == 1 else "")
+
+	lookout_button.text = "Lookout" + ("  ✓" if id == 2 else "")
+	var hint := "Clear the frenzy to unlock Lookout"
+	if StageCarry.unlocks.lookout:
+		hint = "Lookout gains 4 m reach with 25% longer between throws"
+	$Center/Box/Home/Details.text = "Swift gains speed, jump and reach for 15 less HP and 2 less damage.\n" + hint
 
 func _begin_run() -> void:
 	get_tree().change_scene_to_file("res://scenes/main.tscn")

@@ -2,9 +2,9 @@
 
 ## Resume here
 
-- Play **Gold Crest** on `m9/summon-boss` stacked on [#36](https://github.com/Lxamwastaken/CS/pull/36). **Outer Gardens** and **Begin run** still provide the original garden and flat comparisons.
+- Play `m10/lookout-unlock` on the character selection stack. Clear the frenzy, return to the title and try Lookout. Compare range against slower throws on the flat run and Outer Gardens.
 - Slide north and hold jump at the gold band. The jade path on the right works both ways without jumping. After a miss turn right from the low court. Check whether players can spot the coffin and find the return under pressure. Keep this one ridge until players use it.
-- M9.02 controller feel is still open. Next is 9.10. Test escalating overtime after a delayed boss while keeping the gate route open.
+- M9.02 controller feel is still open. Next is M10.09 visible equipment. Verify warning visibility in a rendered build.
 - Earlier stack runs from #7 through #27 in numerical order. See [README](README.md) for controls and playtest routes.
 
 ## Evidence and open questions
@@ -134,3 +134,7 @@ godot --headless --fixed-fps 60 --script res://tests/check_outer_gardens.gd
 
 - Added two selectable profiles using the same Thief silhouette: Vessel keeps the baseline; Swift Vessel moves at 11.5, jumps at 17.4, has 85 HP and 8 damage. The tradeoff is explicit in the title menu and persists through retry and stage transitions.
 - Godot 4.8 passed Enter selection, pause menu initialization, stage carry and retry in a fixture using the menu and StageCarry scripts with stand-in player and scenes. Check the full project, title layout and matched boss fights before balance signoff.
+
+## M10.08 evidence
+
+Godot 4.8 headless passed check_unlocks.gd and check_character_select.gd in a reduced project with the actual run manager, end screen, carry and menu scripts, simplified scenes and a stand-in player. Forced the frenzy completion condition, checked the notice, reloaded a temporary save with unrelated data, repeated the award and selected Lookout using Enter. Full game, export, controller and visual balance checks remain open.
