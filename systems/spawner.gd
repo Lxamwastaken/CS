@@ -22,6 +22,7 @@ var _arrivals := 0
 
 @onready var run: RunManager = get_tree().get_first_node_in_group("run_manager") as RunManager
 @onready var timer: Timer = $Timer
+@onready var course := get_tree().get_first_node_in_group(&"course") as HighRoad
 
 
 func _ready() -> void:
@@ -104,7 +105,9 @@ func _spawn_position(arrival: int = -1) -> Vector3:
 		pos = player.global_position + Vector3(cos(angle), 0.0, sin(angle)) * spawn_radius
 		pos.y = 0.02
 		if absf(pos.x) <= arena_half_size and absf(pos.z) <= arena_half_size:
-			return pos
+			break
 	pos.x = clampf(pos.x, -arena_half_size, arena_half_size)
 	pos.z = clampf(pos.z, -arena_half_size, arena_half_size)
+	if course:
+		pos.y += course.height_at(pos)
 	return pos

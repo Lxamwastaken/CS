@@ -60,7 +60,7 @@ func _trial(i: int, mode: String) -> void:
 	player.global_position = Vector3(0,0.01,0)
 	player.velocity = Vector3.ZERO
 	var unit := _make(i)
-	for j in 25:
+	for j in 60:
 		await physics_frame
 		if unit.state == Unit.State.ATTACK:
 			break
@@ -174,7 +174,181 @@ func _spawned(child: Node) -> void:
 func _count_defeat() -> void:
 	breaks += 1
 
+# Exercise the real menu and restart path, independently of the solo test scene.
+func _check_normal_run() -> void:
+	seed(42)
+	var title := preload("res://ui/menu/title.tscn").instantiate()
+	root.add_child(title)
+	current_scene = title
+	await process_frame
+	var begin := title.get_node("Menu/Center/Box/Home/Start") as Button
+	begin.pressed.emit()
+	await scene_changed
+	run = current_scene
+	var clock := run.get_node("RunManager") as RunManager
+	var arrivals: Dictionary = {}
+	var mixed := false
+	for frame in 780:
+		await physics_frame
+		if paused:
+			var menu := run.get_node("level_up") as CanvasLayer
+			if not menu.visible:
+				break
+			var choice := menu.get_node("Center/Box/Buttons").get_child(0) as BaseButton
+			choice.pressed.emit()
+		var visitors := get_nodes_in_group(&"pursuit_visitors")
+		for enemy: Node in visitors:
+			var unit := enemy as Unit
+			if not arrivals.has(unit.species):
+				arrivals[unit.species] = snappedf(clock.elapsed, 0.01)
+		if not visitors.is_empty() and get_node_count_in_group(&"enemies") > visitors.size():
+			mixed = true
+		if mixed and arrivals.size() == Spawn.CAST.size():
+			break
+	print("Begin run arrivals ",arrivals," mixed ",mixed)
+	_check(mixed,"Begin run mixes ordinary and Pursuit enemies")
+	_check(arrivals.has_all([0,1,2]),"Begin run introduces all three visitors")
+	var thief := run.get_node("Player") as Player
+	if thief.health > 0:
+		thief.take_damage(thief.health)
+	var restart := run.get_node("CanvasLayer/Center/Box/RestartButton") as Button
+	restart.pressed.emit()
+	await scene_changed
+	run = current_scene
+	for frame in 150:
+		await physics_frame
+		if has_group(&"pursuit_visitors"):
+			break
+	_check(has_group(&"pursuit_visitors"),"Try again restarts with a visitor")
+	await _clear()
+
+# Put the player on the spawn point so a single frame of early contact is observable.
+func _arrivals() -> void:
+	var scenes: Array[PackedScene] = []
+	for entry in spawner.entries:
+		scenes.append(entry.scene)
+	scenes.append(spawner.boss_scene)
+	scenes.append_array(Spawn.CAST)
+	player.global_position = Vector3(0,0.02,0)
+	var styles := {}
+	for scene in scenes:
+		var enemy := scene.instantiate() as Enemy
+		var layer := enemy.collision_layer
+		enemy.target = player
+		spawner.add_child(enemy)
+		enemy.global_position = player.global_position
+		if enemy is Unit:
+			enemy._deployed = true
+		styles[enemy.arrival_style] = true
+		var tag := scene.resource_path.get_file()
+		var fx := enemy._arrival
+		_check(enemy.is_spawning() and not enemy.pivot.visible,tag+" starts concealed")
+		_check(enemy.is_in_group(&"enemies"),tag+" counts toward the cap")
+		enemy.take_damage(1)
+		_check(enemy.health == enemy.max_health,tag+" ignores damage during entrance")
+		var posed := false
+		var safe := true
+		for frame in 75:
+			await physics_frame
+			if not enemy.is_spawning():
+				break
+			if frame == 5:
+				var time := fx.elapsed
+				paused = true
+				for j in 6:
+					await process_frame
+				paused = false
+				_check(is_equal_approx(time,fx.elapsed),tag+" pauses")
+			safe = safe and enemy.collision_layer == 0 and not player.hurtbox.overlaps_body(enemy)
+			safe = safe and player.auto_attack._nearest(1).is_empty() and not has_group(Unit.BUSY)
+			posed = posed or (enemy.pivot.visible and fx.mesh.get_surface_count() > 0
+				and not enemy.pivot.transform.is_equal_approx(fx._rest))
+		_check(posed and safe,tag+" moves with a visible, harmless floor effect")
+		_check(not enemy.is_spawning() and enemy.pivot.visible and enemy.collision_layer == layer,tag+" activates")
+		_check(player.auto_attack._nearest(1) == [enemy],tag+" can now be targeted")
+		await process_frame
+		_check(not is_instance_valid(fx),tag+" frees the effect")
+		for frame in 3:
+			await physics_frame
+		_check(player.hurtbox.overlaps_body(enemy) == (layer != 0),tag+" restores contact rules")
+		enemy.queue_free()
+		await process_frame
+	_check(styles.size() == scenes.size(),"each enemy has a distinct entrance")
+
+# Let the real spawner, throwing timer, enemy AI and damage checks run together.
+func _opening_hits(upgrades: int) -> void:
+	_start()
+	spawner.timer.stop()
+	for j in upgrades:
+		player.apply_upgrade(preload("res://upgrades/Sharper_Hits.tres"))
+	for i in Spawn.CAST.size():
+		player.health = player.max_health
+		player.invuln_timer.stop()
+		player.auto_attack.timer.stop()
+		player.auto_attack.focus = null
+		player.auto_attack.volley.clear()
+		spawner.run.elapsed = 1.0 + 6.0*i
+		spawner._spawn_one()
+		var unit := get_first_node_in_group(&"pursuit_visitors") as Unit
+		_check(unit != null and unit.species == i,"opening spawn "+Spawn.KINDS[i])
+		if not unit:
+			break
+		var initial := unit.health
+		_check(initial == [60,120,80][i],Spawn.KINDS[i]+" opening HP")
+		var damage := unit.attack_damage
+		for tick in 330:
+			await physics_frame
+			if not is_instance_valid(unit) or player.health < player.max_health:
+				break
+		var left := unit.health if is_instance_valid(unit) else 0
+		print("%s with %d damage per kunai: %d/%d HP at first hit" % [Spawn.KINDS[i],player.auto_attack.damage,left,initial])
+		_check(left > 0 and left < initial and player.health == player.max_health - damage,
+			Spawn.KINDS[i]+" survives focused fire through the first hit")
+		if is_instance_valid(unit):
+			unit.queue_free()
+		await process_frame
+	await _clear()
+
+
+# At two minutes the normal health curve exceeds each opening minimum.
+func _later_waves() -> void:
+	_start()
+	spawner.timer.stop()
+	player.auto_attack.process_mode = Node.PROCESS_MODE_DISABLED
+	for i in Spawn.CAST.size():
+		spawner.run.elapsed = 120.0 + i * 6.0
+		spawner._spawn_one()
+		var visitor := get_first_node_in_group(&"pursuit_visitors") as Unit
+		_check(visitor != null and visitor.health == [80,140,120][i],Spawn.KINDS[i]+" retains later scaling")
+		if visitor:
+			visitor.queue_free()
+		await process_frame
+
+	spawner.run.elapsed = spawner.run.boss_time
+	await process_frame
+	await process_frame
+	var boss := get_first_node_in_group(&"enemies") as Enemy
+	_check(spawner.boss_spawned and boss != null and boss.is_spawning(),"boss opens with an entrance")
+	if boss:
+		for frame in 70:
+			await physics_frame
+			if not boss.is_spawning():
+				break
+		boss.take_damage(boss.health)
+		await process_frame
+	_check(spawner.run.frenzy,"defeating the boss starts frenzy")
+	spawner.max_enemies = 2
+	spawner._on_timer_timeout()
+	_check(get_node_count_in_group(&"enemies") == 2 and spawner.run.frenzy_spawned == 2,"arrivals respect the frenzy cap")
+	for unit: Enemy in get_nodes_in_group(&"enemies"):
+		_check(unit.is_spawning(),"frenzy enemy animates")
+	await _clear()
+
+
 func _test() -> void:
+	await _opening_hits(0)
+	await _opening_hits(2)
+	await _later_waves()
 	seed(42)
 	_start()
 	_check(spawner != null and spawner.player == player, "scene inheritance")
@@ -183,6 +357,7 @@ func _test() -> void:
 	player.set_physics_process(false)
 	player.auto_attack.process_mode = Node.PROCESS_MODE_DISABLED
 	player.pickup_range = 0.0
+	await _arrivals()
 	for i in 3:
 		for mode in ["direct","escape","guarded","jump","pause","cancel"]:
 			await _trial(i,mode)
@@ -196,8 +371,10 @@ func _test() -> void:
 	player.global_position = Vector3(0,0,0)
 	var first := _make(0)
 	var second := _make(1)
-	for j in 8:
+	for j in 60:
 		await physics_frame
+		if has_group(Unit.BUSY) and not second.is_spawning():
+			break
 	_check(get_node_count_in_group(Unit.BUSY) == 1,"one windup only")
 	first.queue_free()
 	second.queue_free()
@@ -252,5 +429,6 @@ func _test() -> void:
 	_check(max_busy == 1,"only one special in the live encounter")
 	_check(breaks >= 1 and player.level >= 2 and choices > 0,"live attack, kill, pickup and level selection")
 	await _clear()
+	await _check_normal_run()
 	print("Pursuit checks: %d passed, %d failed" % [checks-fails,fails])
 	quit(1 if fails else 0)

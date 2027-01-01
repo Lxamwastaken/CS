@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://b7qvckpqe22a0" path="res://player/player.tscn" id="1_sugp2"]
 [ext_resource type="PackedScene" uid="uid://g1tgkucna4bc" path="res://ui/menu/menu.tscn" id="23_menu"]
-[ext_resource type="Script" uid="uid://ck8x7bph3eh67" path="res://systems/spawner.gd" id="2_jyhfs"]
+[ext_resource type="Script" uid="uid://dncg6la5crsjp" path="res://Pursuit/pursuit_spawner.gd" id="2_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://bnjg7sdvf0xce" path="res://ui/hud.tscn" id="2_tbgi4"]
 [ext_resource type="Script" uid="uid://dkdbkkisrn677" path="res://systems/spawn_entry.gd" id="4_dp3eg"]
 [ext_resource type="Resource" uid="uid://rtjwas2ohq5b" path="res://enemies/Fast.tres" id="5_0ld40"]
@@ -63,6 +63,7 @@ fov = 85.0
 [node name="Spawner" type="Node3D" parent="." unique_id=211642860 node_paths=PackedStringArray("player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2840734, -12.995378)
 script = ExtResource("2_jyhfs")
+solo_opening = false
 player = NodePath("../Player")
 start_wait = 1.3
 entries = Array[ExtResource("4_dp3eg")]([ExtResource("5_gqmmt"), ExtResource("5_0ld40"), ExtResource("6_gqmmt")])

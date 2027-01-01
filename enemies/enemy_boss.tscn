@@ -14,6 +14,7 @@ albedo_color = Color(0.79705787, 0.5496271, 0.9562592, 1)
 radius = 1.8835866
 
 [node name="Enemy" unique_id=578228100 instance=ExtResource("1_qf2do")]
+arrival_style = 3
 speed = 1.5
 max_health = 600
 xp_value = 250

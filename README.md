@@ -67,6 +67,20 @@ Full task lists are in [MILESTONES.md](MILESTONES.md).
 
 Press **Esc** to pause or resume. Leaving a run from the pause menu asks for confirmation. To test the arena directly, open `scenes/main.tscn` and press **F6**.
 
+### High Road movement playtest
+
+Choose **High Road** on the title screen to try the raised causeway with the same enemies and upgrades. **Begin run** keeps the flat court. **Try again** keeps your choice.
+
+1. Face straight ahead. Hold **W + Shift** down the arrows, then press and hold **Space** on the gold stripe. Aim for the turquoise edge across the gap.
+2. Release Space in flight and press it again just before landing to carry your speed into the next jump.
+3. If you fall short, jump up the broken face or turn out to either shoulder and run up the slope. The outer walls can also be jumped or skirted.
+
+![High Road routes and level 1 jump paths measured in Godot](tests/High-Road.png)
+
+Try both routes with a pack on your heels before level 20. If repeating the same lap still feels safest every time, the layout needs another pass.
+
+After importing the project, run `godot --headless --fixed-fps 60 --script res://tests/check_high_road.gd` from the project root to check traversal, pursuit, pickups and retry.
+
 **Controls** (may change as the game is built)
 
 | Key | Action |
@@ -77,7 +91,7 @@ Press **Esc** to pause or resume. Leaving a run from the pause menu asks for con
 | Space | Tap for a short hop or hold for a higher jump |
 | Shift, then Space | Jump out of a slide and carry the speed |
 | Click, 1–3, or arrows and Enter | Choose a charm |
-| Esc / left click | Release / recapture the mouse during play |
+| Esc | Pause or resume |
 | Automatic | Throw kunai at the nearest enemies |
 
 To keep moving through a crowd, jump early in the slide and steer in the air. Press Space just before landing to carry speed into the next jump.

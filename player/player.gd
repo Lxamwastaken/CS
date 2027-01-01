@@ -32,6 +32,7 @@ var _slide_buffer := 0.0
 var _jump_buffer := 0.0
 var _floor_grace := 0.0
 var _slide_direction := Vector3.ZERO
+var _bank_speed := 0.0
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -58,9 +59,12 @@ func _physics_process(delta: float) -> void:
 	_slide_buffer = JUMP_BUFFER if Input.is_action_just_pressed("slide") else _slide_buffer - delta
 	_floor_grace = FLOOR_GRACE if is_on_floor() else _floor_grace - delta
 
-	if is_on_floor() and _slide_buffer > 0.0 and not sliding and not wish.is_zero_approx():
+	var slope := get_floor_normal() if is_on_floor() else Vector3.UP
+	var carve := Input.is_action_pressed("slide") and slope.dot(wish) > 0.10
+	if is_on_floor() and (_slide_buffer > 0.0 or carve) and not sliding and not wish.is_zero_approx():
 		_slide_buffer = 0.0
 		_slide_left = SLIDE_TIME
+		_bank_speed = maxf(0.0, planar.dot(wish)) if carve else 0.0
 		_slide_direction = wish.normalized()
 		sliding = true
 		thief.call("dash")
@@ -69,7 +73,14 @@ func _physics_process(delta: float) -> void:
 		# A small amount of steering, with no invulnerability or stacking speed.
 		_slide_direction = _slide_direction.move_toward(wish, 2.5 * delta).normalized()
 		var drive := lerpf(1.04, slide_multiplier, _slide_left / SLIDE_TIME)
-		planar = _slide_direction * speed * drive
+		var descent := slope.dot(_slide_direction)
+		if carve and descent > 0.10:
+			# Hold speed briefly over the lip so the last jump input still counts.
+			_slide_left = maxf(_slide_left, 0.19)
+			_bank_speed = minf(speed * 2.25, maxf(_bank_speed, speed * drive) + 56.0 * descent * delta)
+		elif descent < -0.05 or not Input.is_action_pressed("slide"):
+			_bank_speed = 0.0
+		planar = _slide_direction * maxf(speed * drive, _bank_speed)
 		_slide_left -= delta
 		sliding = _slide_left > 0.0 and is_on_floor()
 	elif is_on_floor():

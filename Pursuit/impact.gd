@@ -36,6 +36,7 @@ var _rig: Skeleton3D
 var _paws: Array[int] = []
 var _sweeps: Array[PackedVector3Array] = []
 var _eye_axis := R
+@onready var _course := get_tree().get_first_node_in_group(&"course") as HighRoad
 
 func _ready() -> void:
 	name = "Impact"
@@ -77,10 +78,17 @@ func present(t: float) -> void:
 	_time = t
 	vertices.clear()
 	paints.clear()
+	if _kind == 0:
+		_claws(t)
+	# Paw trails and contact sparks already follow their actors in world space.
+	var first_floor_vertex := vertices.size()
 	match _kind:
 		0: _slipjaw(t)
 		1: _tollman(t)
 		2: _pallbearer(t)
+	if _course:
+		for i in range(first_floor_vertex, vertices.size()):
+			vertices[i] = _course.drape(global_transform, vertices[i])
 	if _touched and t - _when < 0.19:
 		_contact_sparks(t - _when)
 	_batch.clear_surfaces()
@@ -190,7 +198,6 @@ func _claws(t: float) -> void:
 			_quad(a+gap,b+gap,b+gap+w*s1*0.46,a+gap+w*s0*0.46,FIRE)
 
 func _slipjaw(t: float) -> void:
-	_claws(t)
 	if t < 0.0 or t >= SETTLE:
 		return
 	var kick := 1.0 - smoothstep(0.048,0.252,t)
