@@ -1,0 +1,110 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://traversal/open_gardens.tscn" id="1_run"]
+[ext_resource type="Script" path="res://traversal/sunfall_vale.gd" id="2_vale"]
+
+[ext_resource type="PackedScene" path="res://GroveColour/GroveColour/Nature/GroveTree.tscn" id="3_tree"]
+
+[node name="SunfallVale" instance=ExtResource("1_run")]
+
+[node name="Player" parent="."]
+position = Vector3(0, 6.7, 26)
+
+[node name="Course" parent="."]
+script = ExtResource("2_vale")
+
+[node name="FallenLeaves" parent="."]
+drifts = PackedVector2Array(-23, -16, -15, -19, 6, -22, 19, -14, 24, 5, -19, 9, 9, 14, 5, 21, -6, 23)
+
+[node name="Runup" parent="Hint"]
+text = "Sunfall Vale   /   Slide downhill toward the sun ring"
+
+[node name="Relics" parent="."]
+regions = Array[PackedVector2Array]([PackedVector2Array(0, 8), PackedVector2Array(-42, -40, -34, -52), PackedVector2Array(49, -39, 35, -49), PackedVector2Array(-48, 42, -35, 51), PackedVector2Array(43, 41, 36, 54), PackedVector2Array(0, -62, 12, -60)])
+
+[node name="Shrines" parent="."]
+altar_sites = PackedVector2Array(53, -6, -52, -13, -5, 58)
+arrival_sites = PackedVector2Array(44, -6, -43, -13, -5, 49)
+cache_sites = PackedVector2Array(51, 14, -54, 7, -5, 58)
+
+[node name="Woodland" type="Node3D" parent="."]
+
+[node name="Tree1" parent="Woodland" instance=ExtResource("3_tree")]
+position = Vector3(-53, 0, -77)
+rotation = Vector3(0, 0.00, 0)
+scale = Vector3(2.3, 2.3, 2.3)
+
+[node name="Tree2" parent="Woodland" instance=ExtResource("3_tree")]
+position = Vector3(-64, 0, -69)
+rotation = Vector3(0, 2.40, 0)
+scale = Vector3(1.4, 1.4, 1.4)
+
+[node name="Tree3" parent="Woodland" instance=ExtResource("3_tree")]
+position = Vector3(-34, 0, -87)
+rotation = Vector3(0, 4.80, 0)
+scale = Vector3(1.6, 1.6, 1.6)
+
+[node name="Tree4" parent="Woodland" instance=ExtResource("3_tree")]
+position = Vector3(41, 0, -81)
+rotation = Vector3(0, 1.20, 0)
+scale = Vector3(2.6, 2.6, 2.6)
+
+[node name="Tree5" parent="Woodland" instance=ExtResource("3_tree")]
+position = Vector3(53, 0, -77)
+rotation = Vector3(0, 3.60, 0)
+scale = Vector3(1.7, 1.7, 1.7)
+
+[node name="Tree6" parent="Woodland" instance=ExtResource("3_tree")]
+position = Vector3(84, 0, -42)
+rotation = Vector3(0, 0.00, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="Tree7" parent="Woodland" instance=ExtResource("3_tree")]
+position = Vector3(92, 0, 21)
+rotation = Vector3(0, 2.40, 0)
+scale = Vector3(2.2, 2.2, 2.2)
+
+[node name="Tree8" parent="Woodland" instance=ExtResource("3_tree")]
+position = Vector3(80, 0, 43)
+rotation = Vector3(0, 4.80, 0)
+scale = Vector3(1.3, 1.3, 1.3)
+
+[node name="Tree9" parent="Woodland" instance=ExtResource("3_tree")]
+position = Vector3(60, 0, 69)
+rotation = Vector3(0, 1.20, 0)
+scale = Vector3(2.3, 2.3, 2.3)
+
+[node name="Tree10" parent="Woodland" instance=ExtResource("3_tree")]
+position = Vector3(43, 0, 79)
+rotation = Vector3(0, 3.60, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="Tree11" parent="Woodland" instance=ExtResource("3_tree")]
+position = Vector3(-41, 0, 81)
+rotation = Vector3(0, 0.00, 0)
+scale = Vector3(2.4, 2.4, 2.4)
+
+[node name="Tree12" parent="Woodland" instance=ExtResource("3_tree")]
+position = Vector3(-65, 0, 65)
+rotation = Vector3(0, 2.40, 0)
+scale = Vector3(1.5, 1.5, 1.5)
+
+[node name="Tree13" parent="Woodland" instance=ExtResource("3_tree")]
+position = Vector3(-81, 0, 48)
+rotation = Vector3(0, 4.80, 0)
+scale = Vector3(2.2, 2.2, 2.2)
+
+[node name="Tree14" parent="Woodland" instance=ExtResource("3_tree")]
+position = Vector3(-89, 0, 32)
+rotation = Vector3(0, 1.20, 0)
+scale = Vector3(1.6, 1.6, 1.6)
+
+[node name="Tree15" parent="Woodland" instance=ExtResource("3_tree")]
+position = Vector3(-91, 0, 11)
+rotation = Vector3(0, 3.60, 0)
+scale = Vector3(2.3, 2.3, 2.3)
+
+[node name="Tree16" parent="Woodland" instance=ExtResource("3_tree")]
+position = Vector3(-85, 0, -43)
+rotation = Vector3(0, 0.00, 0)
+scale = Vector3(1.6, 1.6, 1.6)

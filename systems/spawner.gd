@@ -144,10 +144,17 @@ func _spawn_position(arrival: int = -1) -> Vector3:
 			angle = OPENING_BEARINGS[arrival]
 		pos = player.global_position + Vector3(cos(angle), 0.0, sin(angle)) * spawn_radius
 		pos.y = 0.02
+		if course and not pos.is_equal_approx(course.inside_rim(pos, 2.0)):
+			continue
 		if absf(pos.x) <= arena_half_size and absf(pos.z) <= arena_half_size:
 			break
 	pos.x = clampf(pos.x, -arena_half_size, arena_half_size)
 	pos.z = clampf(pos.z, -arena_half_size, arena_half_size)
 	if course:
+		# If every random bearing missed a curved edge, aim inward instead
+		# of collapsing the spawn onto the player's feet.
+		if not pos.is_equal_approx(course.inside_rim(pos, 2.0)):
+			var centre := Vector3(0, pos.y, 0)
+			pos = Vector3(player.global_position.x, pos.y, player.global_position.z).move_toward(centre, spawn_radius)
 		pos.y += course.height_at(pos)
 	return pos

@@ -62,6 +62,11 @@ func _profile(x: float, z: float) -> float:
 static func _parapet(along: float, across: float, reach: float, height: float) -> float:
 	return minf(1.0, minf(reach - absf(along), 2 - absf(across))) * height
 
+# Square courses already use the spawner and visitor axis limits.
+# Curved courses can further constrain a world-space point.
+func inside_rim(point: Vector3, _margin: float) -> Vector3:
+	return point
+
 func height_at(point: Vector3) -> float:
 	var x := clampf(point.x + half_extent, 0.0, _width - 1)
 	var z := clampf(point.z + half_extent, 0.0, _width - 1)

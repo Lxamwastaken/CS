@@ -68,6 +68,8 @@ func _deploy(player: Player) -> void:
 		var turn: float = [-0.28, 0.33, -0.19][species]
 		for angle: float in [turn, -turn, 0.0, 0.66, -0.66]:
 			var spot := player.global_position + forward.rotated(Vector3.UP, angle) * 11.3
+			if course and not spot.is_equal_approx(course.inside_rim(spot, 1.75)):
+				continue
 			if absf(spot.x) <= _limit and absf(spot.z) <= _limit:
 				spot.y = 0.02 + (course.height_at(spot) if course else 0.0)
 				global_position = spot
@@ -148,6 +150,8 @@ func _start_attack(player: Player) -> void:
 		opening_pounce = 0.0
 		aim.x = clampf(aim.x, -edge, edge)
 		aim.z = clampf(aim.z, -edge, edge)
+		if course:
+			aim = course.inside_rim(aim, course.half_extent - edge)
 		if origin.distance_squared_to(aim) > 0.001:
 			pivot.look_at(pivot.global_position + aim - origin, Vector3.UP)
 	elif pattern == Species.PALLBEARER:
