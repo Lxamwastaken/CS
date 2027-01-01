@@ -2,9 +2,9 @@
 
 ## Resume here
 
-- Play **Gold Crest** on `m9/coffin-prices` stacked on [#34](https://github.com/Lxamwastaken/CS/pull/34). **Outer Gardens** and **Begin run** still provide the original garden and flat comparisons.
+- Play **Gold Crest** on `m9/gate-discovery` stacked on [#35](https://github.com/Lxamwastaken/CS/pull/35). **Outer Gardens** and **Begin run** still provide the original garden and flat comparisons.
 - Slide north and hold jump at the gold band. The jade path on the right works both ways without jumping. After a miss turn right from the low court. Check whether players can spot the coffin and find the return under pressure. Keep this one ridge until players use it.
-- M9.02 controller feel is still open. Next is 9.07. Place a discoverable boss gate, mark it after discovery and check access from every start. Keep activation for 9.08.
+- M9.02 controller feel is still open. Next is 9.08. Let players summon the boss once at the gate and preserve all five picks.
 - Earlier stack runs from #7 through #27 in numerical order. See [README](README.md) for controls and playtest routes.
 
 ## Evidence and open questions
@@ -47,6 +47,11 @@
 - Two scripted runs on layout 42 used live waves, no relics, jumps every 46 ticks and square routes turning every 85 or 170 ticks. At 90 s they held 85 and 43 gold. At 150 s they held 150 and 86. The initial price fits the lower 90 s income. Check whether later gold piles up and whether players take detours for these choices.
 - The price test covers a one-gold shortfall, exact payment, duplicate input with surplus gold, cancellation, a queued charm and the Pallbearer reward.
 
+## M9.07 evidence
+
+- The south medallion beneath the gold arch reveals a return bearing within 6 m. Discovery is passive. The timed boss still arrives at 8:00 on this branch.
+- Godot 4.8 keyboard checks reached it on foot from spawn, the north coffin and the low court. All 256 seed layouts keep reward sites at least 9 m away. Frustum, terrain sightline and camera fade checks passed. Check if you notice the gate without a marker during a live run.
+
 ## Low-overhead workflow
 
 1. Read this file and the next unchecked step. Check the latest relevant GitHub head, new PRs and feedback. Inspect older history only for conflicts or dependencies.
@@ -54,6 +59,7 @@
 3. Reproduce the baseline, implement one playable step and test its affected systems. For movement, start with these commands from the imported project root.
 
 ```sh
+godot --headless --fixed-fps 60 --script res://tests/check_boss_gate.gd
 godot --headless --fixed-fps 60 --script res://tests/check_coffin_prices.gd
 godot --headless --fixed-fps 60 --script res://tests/check_gold.gd
 godot --headless --fixed-fps 60 --script res://tests/check_finish.gd

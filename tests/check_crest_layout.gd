@@ -54,12 +54,15 @@ func _layout(scene: Node, number: int) -> Array:
 
 func _run() -> void:
 	var scene := preload("res://traversal/gold_crest.tscn").instantiate()
+	var gate := scene.get_node("BossGate") as Node3D
+	var gate_site := Vector2(gate.position.x, gate.position.z)
 	var unique := {}
 	for number in scene.COUNT:
 		var sites := _layout(scene, number)
 		unique[str(sites)] = true
 		for i in sites.size():
 			goals[sites[i]] = false
+			_check(gate_site.distance_to(sites[i]) >= 9, "No overlap with gate discovery")
 			for j in i:
 				_check(sites[i].distance_to(sites[j]) >= 8.0, "Keep rewards and prompts apart")
 		var first: int = scene.get_node("Relics").site_rng.randi()
@@ -93,6 +96,7 @@ func _run() -> void:
 	await _walk(KEY_A, 0, -37)
 	await _walk(KEY_S, 2, 37)
 	await _walk(KEY_D, 0, 37)
+	_check(current_scene.get_node("BossGate").discovered, "Reach gate along the reward circuit")
 	await _walk(KEY_W, 2, 22)
 	await _walk(KEY_A, 0, 18)
 	for point in goals:
