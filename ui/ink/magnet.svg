@@ -1,6 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="440" viewBox="0 0 256 220">
-  <g transform="translate(120 116) scale(.88) rotate(36)" stroke="#102f36" stroke-width="10" stroke-linejoin="round">
-    <path fill="#ee532d" d="M-83-76H-34V18A34 34 0 0 0 34 18V-76H83V18A83 83 0 0 1-83 18Z"/>
-    <path fill="#fff6d8" d="M-83-76H-34V-34H-83ZM34-76H83V-34H34Z"/>
+  <!-- Tollman's bronze bell -->
+  <g transform="rotate(13 128 112)">
+    <path fill="#753924" fill-rule="evenodd" d="M102 57L101 28L118 10L144 13L158 32L149 58ZM115 50L114 32L124 24L138 26L143 37L139 53Z"/>
+    <path fill="#db873b" d="M101 28L118 10L144 13L119 20L107 37Z"/>
+    <path fill="#41222b" d="M28 155L59 123L75 65L108 45L145 42L182 58L205 122L228 147L220 174L151 186L71 179L31 169Z"/>
+    <path fill="#8d4f32" d="M59 123L75 65L108 45L145 42L182 58L205 122L164 133L103 134Z"/>
+    <path fill="#be6f34" d="M59 123L75 65L108 45L94 75L86 132Z"/>
+    <path fill="#533038" d="M86 132L94 75L147 73L164 133ZM161 69L182 58L205 122L190 126Z"/>
+    <path fill="#c47839" d="M75 65L108 45L145 42L182 58L144 73L98 76ZM28 155L59 123L103 134L164 133L205 122L228 147L166 165L91 163Z"/>
+    <path fill="#f7b456" d="M28 155L59 123L103 134L91 163ZM68 76L124 68L155 69L108 78ZM102 83L116 82L111 134L99 133Z"/>
+    <path fill="#ab5a2d" d="M120 90L136 89L148 131L128 133Z"/>
+    <path fill="#793c2b" d="M108 169L140 169L151 190L136 207L114 205L103 188Z"/>
+    <path fill="#ee9b40" d="M108 169L126 171L131 191L114 205L103 188Z"/>
   </g>
 </svg>

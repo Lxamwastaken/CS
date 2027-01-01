@@ -85,13 +85,13 @@ func _physics_process(_delta: float) -> void:
 		(chest.get_node("Lid") as MeshInstance3D).transparency = fade
 	prompt.show()
 	if distance <= REACH:
-		prompt.text = "E    Open ancient chest"
+		prompt.text = "E    Open Pallbearer coffin"
 		if Input.is_action_just_pressed(&"wake_shrine"):
 			_open(nearest)
 	else:
 		var offset := (nearest.position - player.position).rotated(Vector3.UP, -player.view_yaw)
 		var bearing := posmod(roundi(atan2(offset.x, -offset.z) / (PI * 0.25)), 8)
-		prompt.text = "Gold chest    /    %d m %s" % [ceili(distance), Shrines.DIRECTIONS[bearing]]
+		prompt.text = "Coffin    /    %d m %s" % [ceili(distance), Shrines.DIRECTIONS[bearing]]
 
 func _spawn(at: Vector3) -> void:
 	var chest := effects.art.chest()

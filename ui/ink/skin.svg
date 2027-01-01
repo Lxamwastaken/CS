@@ -1,5 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="440" viewBox="0 0 256 220">
-  <path fill="#49bfab" stroke="#102f36" stroke-width="11" stroke-linejoin="round" d="M128 16L212 45Q212 160 128 203Q44 160 44 45Z"/>
-  <path fill="#24756c" d="M128 22L206 49Q206 155 128 196Z"/>
-  <path fill="#fff2c7" stroke="#102f36" stroke-width="9" stroke-linejoin="round" d="M128 60L164 103L128 148L92 103Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="440" viewBox="0 0 256 220">
+  <!-- Slipjaw's split faceplate -->
+  <defs>
+    <g id="horn">
+      <path fill="#4a332d" d="M87 76L41 16L48 78L80 112Z"/>
+      <path fill="#a67a54" d="M87 76L41 16L63 80L80 112Z"/>
+      <path fill="#f9e8bf" d="M41 16L48 78L53 53L69 53Z"/>
+    </g>
+  </defs>
+  <path fill="#1a222e" d="M16 116L62 61L82 50L104 21L129 45L149 14L165 53L189 42L198 74L241 129L189 117L218 165L160 149L133 203L76 154L32 161L55 122Z"/>
+  <path fill="#41505d" d="M16 116L62 61L82 50L58 99ZM104 21L129 45L96 73ZM149 14L165 53L141 72ZM198 74L241 129L202 104Z"/>
+  <use xlink:href="#horn"/><use xlink:href="#horn" transform="translate(256) scale(-1 1)"/>
+  <path fill="#664933" d="M64 81L101 54L155 54L191 81L171 153L132 207L87 160Z"/>
+  <path fill="#ceac80" d="M64 81L101 54L127 51L119 189L87 160ZM134 51L155 54L191 81L168 151L133 195Z"/>
+  <path fill="#fff0c8" d="M64 81L101 54L127 51L119 189L107 111ZM134 51L155 54L191 81L151 95L133 195Z"/>
+  <path fill="#977d61" d="M64 81L85 143L87 110L109 121ZM191 81L168 151L169 110L151 118Z"/>
+  <path fill="#2c2330" d="M66 106L104 125L108 142L81 128ZM188 107L151 124L148 141L175 129ZM120 172L132 160L138 177L129 193Z"/>
+  <path fill="#de803a" d="M80 119L103 127L105 133ZM175 119L152 127L151 133Z"/>
 </svg>

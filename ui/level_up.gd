@@ -76,13 +76,13 @@ func offer_relics(options: Array[int], ranks: Array[int]) -> void:
 		card.setup_relic(id, ranks[id] + 1, buttons.get_child_count())
 		card.pressed.connect(_pick_relic.bind(id, ranks[id] + 1, card))
 		buttons.add_child(card)
-	heading.text = "ANCIENT CHEST"
+	heading.text = "PALLBEARER"
 	title.text = "Choose a relic"
 	$Center.hide()
 	reveal.play(options)
 	_open()
 
-func _pick_relic(id: int, rank: int, card: Control) -> void:
+func _pick_relic(id: int, rank: int, card: RelicCard) -> void:
 	if not choosing_relic or reveal.visible:
 		return
 	choosing_relic = false
@@ -90,7 +90,7 @@ func _pick_relic(id: int, rank: int, card: Control) -> void:
 	if reveal.skipped:
 		_continue()
 	else:
-		var origin := card.get_global_rect().get_center() + Vector2.UP * 78
+		var origin := card.icon_center()
 		$Center.hide()
 		reveal.claim(id, rank, origin)
 
