@@ -11,6 +11,10 @@ To test a particular opening, open one of these scenes under `Pursuit/` and pres
 
 The normal run and both test scenes share the spawner in `scenes/main.tscn`. Only the practice scene enables **Solo Opening**.
 
+After the three introductions, every fourth normal roll and every second tank roll can become a visitor. The spawner keeps the original enemy if two visitors are already alive or the minimum gap has not passed. Fast enemies keep their slots. Boss and frenzy waves use the original roster.
+
+To tune both maps, select **Spawner** in `scenes/main.tscn` and open **Mixed waves** in the Inspector. Lower either replacement interval for more visitors, or set it to zero to leave that enemy type alone. **Later Spacing** sets the minimum gap in seconds (1.5 by default).
+
 | Enemy | Opening HP | Dodge | Damage |
 | --- | ---: | --- | ---: |
 | Slipjaw | 60 | Leave the locked landing circle before the paving breaks at 0.77 s. | 25 HP |
@@ -29,4 +33,5 @@ The regression tests cover all seven entrances, combat, health scaling, frenzy, 
 
 ```sh
 godot --headless --fixed-fps 60 --script res://Pursuit/tests/verify.gd
+godot --headless --fixed-fps 60 --script res://tests/check_wave_mix.gd
 ```
