@@ -179,6 +179,8 @@ func _prime(duration: float) -> void:
 			_held = null
 		else:
 			_flights.append(_new_knife(_flights.size()))
+		var point := _contact(unit, _skeleton(unit))
+		_flights.back().launch_flight(_launch, point, maxf(_duration, Blade.FLIGHT_MIN))
 		if break_on_kill:
 			Shatter.prepare(_skeleton(unit), _cache)
 	_stow()
@@ -235,23 +237,15 @@ func _process(delta: float) -> void:
 	_wind_up(left, lead)
 	if not _winding and _held:
 		_stow()
-	if lead <= 0.0 or _timer.is_stopped() or _timer.paused or left > lead or left <= 0.0:
-		if _primed:
-			_clear_preview()
+	if lead <= 0.0 or _timer.paused or left > lead or (left <= 0.0 and not _primed):
 		return
 	if not _primed:
 		# An enemy may first enter range during the flight window.
 		_prime(minf(lead, left + delta))
 		if not _primed:
 			return
-	var progress := clampf(1.0 - left / maxf(_duration, 0.001), 0.0, 1.0)
-	for i: int in _marks.size():
-		var unit := _marks[i]
-		if not is_instance_valid(unit) or unit.is_queued_for_deletion() or not unit.is_inside_tree():
-			_flights[i].hide()
-			continue
-		_flights[i].show()
-		_flights[i].fly(_launch, _contact(unit, _skeleton(unit)), progress)
+	# Blade owns its flight lifetime. Do not tie rendering to timer.time_left:
+	# sub-frame cooldowns would otherwise clear the preview before it is seen.
 
 func _pieces(rig: Skeleton3D, away: Vector3, phase: float) -> void:
 	for i: int in range(_breaks.size() - 1, -1, -1):

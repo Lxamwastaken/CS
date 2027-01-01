@@ -18,7 +18,9 @@ func _ready() -> void:
 	timer.timeout.connect(_attack)
 
 func flight_time() -> float:
-	return minf(flight_seconds, timer.wait_time * 0.54)
+	# Keep the visual lead large enough to prime before sub-frame cooldowns.
+	# This changes scheduling of the kunai preview only; timer damage cadence is unchanged.
+	return minf(flight_seconds, maxf(timer.wait_time * 0.54, 0.08))
 
 func _process(_delta: float) -> void:
 	if timer.paused:
