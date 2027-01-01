@@ -91,12 +91,9 @@ func take_damage(amount: int) -> void:
 
 func _drop_gem() -> void:
 	var gem: Gem = gem_scene.instantiate()
-	if xp_levels > 0:
-		var p: Player = get_tree().get_first_node_in_group("player") as Player
-		gem.xp_value = p.xp_for_levels(xp_levels)
-		gem.always_pull = true
-	else:
-		gem.xp_value = xp_value
+	gem.xp_value = xp_value
+	gem.reward_levels = xp_levels
+	gem.always_pull = xp_levels > 0
 	get_tree().current_scene.add_child(gem)
 	gem.global_position = global_position + Vector3(0.0, 1.0, 0.0)
 	gem.reset_physics_interpolation()

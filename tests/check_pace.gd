@@ -60,9 +60,9 @@ func _boss_reward(p: Player) -> void:
 		p.level = start
 		p.xp_needed = p.level_cost(start)
 		p.xp = p.xp_needed - 1
-		var award := p.xp_for_levels(5)
-		p.add_xp(award)
-		_check(p.level == start + 5 and p.xp == 0 and menu.pending == 5, "Five picks from partial XP")
+		var spare := p.xp
+		p.add_xp(p.xp_for_levels(5))
+		_check(p.level == start + 5 and p.xp == spare and menu.pending == 5, "Five picks keep partial XP")
 		for n in 5:
 			_check(paused and menu.visible, "Each pick pauses the game")
 			var button := menu.buttons.get_child(0) as BaseButton

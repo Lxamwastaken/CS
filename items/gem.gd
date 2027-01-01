@@ -5,6 +5,7 @@ extends Area3D
 @export var pull_speed: float = 20.0
 
 var player: Player
+var reward_levels := 0
 var always_pull: bool = false
 var _pulling := false
 @onready var course := get_tree().get_first_node_in_group(&"course") as HighRoad
@@ -27,6 +28,8 @@ func _physics_process(delta: float) -> void:
 			global_position.y = maxf(global_position.y, course.height_at(global_position) + 0.34)
 
 func _on_body_entered(body: Node3D) -> void:
-	if body is Player:
-		(body as Player).add_xp(xp_value)
-		queue_free()
+	if body != player or is_queued_for_deletion():
+		return
+	queue_free()
+	# Other jade can level the player up while the boss drop is in flight.
+	player.add_xp(player.xp_for_levels(reward_levels) if reward_levels > 0 else xp_value)

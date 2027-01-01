@@ -18,6 +18,11 @@ func _ready() -> void:
 	visible = false
 	player = get_tree().get_first_node_in_group("player") as Player
 	player.leveled_up.connect(_on_leveled_up)
+	player.died.connect(_cancel_choices)
+
+func _cancel_choices() -> void:
+	pending = 0
+	hide()
 
 func _add_button(upgrade: Upgrade) -> void:
 	var button := Charm.new()
@@ -66,6 +71,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		(buttons.get_child(slot) as BaseButton).pressed.emit()
 
 func _on_picked(upgrade: Upgrade) -> void:
+	if not visible or pending <= 0:
+		return
 	player.apply_upgrade(upgrade)
 	charm_picked.emit(upgrade)
 	pending -= 1
