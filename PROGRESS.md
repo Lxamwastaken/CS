@@ -133,4 +133,4 @@ godot --headless --fixed-fps 60 --script res://tests/check_outer_gardens.gd
 ## M10.07 evidence
 
 - Added two selectable profiles using the same Thief silhouette: Vessel keeps the baseline; Swift Vessel moves at 11.5, jumps at 17.4, has 85 HP and 8 damage. The tradeoff is explicit in the title menu and persists through retry and stage transitions.
-- Added `check_character_select.gd` for both profiles. Full Godot/export execution remains pending until the complete remote tree is available; human playtest must judge whether the Swift Vessel creates a genuinely different route/combat plan rather than a mandatory upgrade.
+- Godot 4.8 passed Enter selection, pause menu initialization, stage carry and retry in a fixture using the menu and StageCarry scripts with stand-in player and scenes. Check the full project, title layout and matched boss fights before balance signoff.

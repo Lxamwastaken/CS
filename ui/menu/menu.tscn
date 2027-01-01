@@ -105,70 +105,72 @@ text = "Survivors"
 horizontal_alignment = 1
 
 [node name="Gap" type="Control" parent="Center/Box/Home"]
-custom_minimum_size = Vector2(0, 27)
+custom_minimum_size = Vector2(0, 0)
 layout_mode = 2
 
-[node name="Character" type="VBoxContainer" parent="Center/Box/Home"]
+[node name="Character" type="HBoxContainer" parent="Center/Box/Home"]
 layout_mode = 2
-theme_override_constants/separation = 4
+alignment = 1
 
 [node name="Heading" type="Label" parent="Center/Box/Home/Character"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.71, 0.91, 0.79, 1)
-theme_override_font_sizes/font_size = 24
-text = "Choose your vessel"
+theme_override_font_sizes/font_size = 20
+text = "Swift gains speed, jump and reach\nat the cost of 15 HP and 2 damage"
 horizontal_alignment = 1
 
 [node name="Vessel" type="Button" parent="Center/Box/Home/Character"]
-custom_minimum_size = Vector2(480, 56)
+custom_minimum_size = Vector2(168, 48)
+theme_override_font_sizes/font_size = 26
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
-text = "Vessel  /  SELECTED"
+text = "Vessel"
 
 [node name="Swift" type="Button" parent="Center/Box/Home/Character"]
-custom_minimum_size = Vector2(480, 56)
+custom_minimum_size = Vector2(168, 48)
+theme_override_font_sizes/font_size = 26
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
-text = "Swift Vessel  /  speed"
+text = "Swift Vessel"
 [node name="Start" type="Button" parent="Center/Box/Home"]
-custom_minimum_size = Vector2(480, 88)
+custom_minimum_size = Vector2(480, 72)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
 text = "Begin run"
 
 [node name="Trial" type="Button" parent="Center/Box/Home"]
-custom_minimum_size = Vector2(480, 88)
+custom_minimum_size = Vector2(480, 72)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
 text = "High Road"
 
 [node name="Outer" type="Button" parent="Center/Box/Home"]
-custom_minimum_size = Vector2(480, 88)
+custom_minimum_size = Vector2(480, 72)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
 text = "Outer Gardens"
 
 [node name="Crest" type="Button" parent="Center/Box/Home"]
-custom_minimum_size = Vector2(480, 88)
+custom_minimum_size = Vector2(480, 72)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
 text = "Gold Crest"
 
 [node name="Help" type="Button" parent="Center/Box/Home"]
-custom_minimum_size = Vector2(480, 88)
+custom_minimum_size = Vector2(480, 72)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
 text = "How to play"
 
 [node name="Exit" type="Button" parent="Center/Box/Home"]
-custom_minimum_size = Vector2(480, 88)
+custom_minimum_size = Vector2(480, 72)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
@@ -212,7 +214,7 @@ Pick a charm or relic
 Pause or resume"
 
 [node name="Back" type="Button" parent="Center/Box/Guide"]
-custom_minimum_size = Vector2(480, 88)
+custom_minimum_size = Vector2(480, 72)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
@@ -229,14 +231,14 @@ text = "You’ll lose this run and its charms."
 horizontal_alignment = 1
 
 [node name="Cancel" type="Button" parent="Center/Box/Confirm"]
-custom_minimum_size = Vector2(480, 88)
+custom_minimum_size = Vector2(480, 72)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
 text = "Stay here"
 
 [node name="Leave" type="Button" parent="Center/Box/Confirm"]
-custom_minimum_size = Vector2(480, 88)
+custom_minimum_size = Vector2(480, 72)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
