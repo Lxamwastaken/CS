@@ -6,6 +6,7 @@ const Relic := preload("res://relics/relic.gd")
 const Choices := preload("res://ui/level_up.gd")
 const Visitor := preload("res://Pursuit/visitor.gd")
 const GARDENS := "res://traversal/outer_gardens.tscn"
+const CREST := "res://traversal/gold_crest.tscn"
 const ROUTE := [KEY_W, KEY_D, KEY_S, KEY_A]
 var failures := 0
 var wins := 0
@@ -46,6 +47,13 @@ func _test() -> void:
 		change_scene_to_file(path)
 		await scene_changed
 		await _fight(current_scene.get_node("Relics") as Loot)
+		await _clear()
+	# Same gate, gear and turns. Compare reacting to pounces with regular jumps.
+	for jump_often in [false, true]:
+		seed(42)
+		change_scene_to_file(CREST)
+		await scene_changed
+		await _fight(current_scene.get_node("Relics") as Loot, jump_often)
 		await _clear()
 	for dodge in [false, true]:
 		seed(42)
@@ -109,7 +117,7 @@ func _pounces(loot: Loot, dodge: bool) -> void:
 	else:
 		_check(player.health == 0, "Stationary throws alone cannot clear the frenzy")
 
-func _fight(loot: Loot) -> void:
+func _fight(loot: Loot, jump_often := false) -> void:
 	var player := loot.player
 	var run := loot.run
 	var menu := loot.choices
@@ -129,16 +137,27 @@ func _fight(loot: Loot) -> void:
 	run.run_won.connect(func() -> void: wins += 1)
 	player.auto_attack.volley_landed.connect(func(_hits): volleys += 1)
 	run.elapsed = run.boss_time
+	if current_scene.scene_file_path == CREST:
+		player.position = current_scene.get_node("BossGate").position + Vector3.UP * 0.04
+		for frame in 6:
+			await physics_frame
+		_key(KEY_E, true)
+		await physics_frame
+		await physics_frame
+		_key(KEY_E, false)
+		_check(get_node_count_in_group("final_boss") == 1, "Gate summons one boss")
 	var tick := 0
 	var boss_picks := false
 	var peak := 0
 	var low := player.health
 	var peak_fx := 0
 	var movement := KEY_NONE
-	var gardens := current_scene.scene_file_path == GARDENS
+	var gardens := current_scene.scene_file_path in [GARDENS, CREST]
 	var jumping := false
 	# Bounded even if a menu or a final survivor stalls the run.
-	for frame in 3600:
+	# The south gate route can spend over 40 seconds on the boss alone.
+	var limit := 5400 if current_scene.scene_file_path == CREST else 3600
+	for frame in limit:
 		await physics_frame
 		if not run.running:
 			break
@@ -158,7 +177,7 @@ func _fight(loot: Loot) -> void:
 			continue
 		# Long pounces start during the boss fight in Outer Gardens.
 		if gardens:
-			var jump := _jump_window(get_first_node_in_group(Visitor.BUSY) as Visitor)
+			var jump := _jump_window(get_first_node_in_group(Visitor.BUSY) as Visitor) or (jump_often and tick % 46 < 5)
 			if jump != jumping:
 				_key(KEY_SPACE, jump)
 				jumping = jump
@@ -181,5 +200,10 @@ func _fight(loot: Loot) -> void:
 	_check(boss_picks and menu.pending == 0 and not menu.visible, "All picks resolved")
 	_check(player.max_health == 180, "Finish with the original four Tough Skin picks")
 	_check(volleys > 0 and peak > 0 and peak_fx > 0, "Live combat and relics")
+	if current_scene.scene_file_path == CREST and not jump_often and player.health == 0:
+		_check(run.frenzy_spawned == run.frenzy_total, "Reach the last batch before defeat")
+		_check(not run.running and paused and wins == 0 and current_scene.get_node("CanvasLayer").visible, "Defeat ends cleanly")
+		print("Gate reactive route ended in defeat")
+		return
 	_check(run.frenzy_spawned == run.frenzy_total and not has_group(&"enemies"), "Clear every arrival")
 	_check(paused and wins == 1 and not run.running and player.health > 0, "Finish alive and win once")

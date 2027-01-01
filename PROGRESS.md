@@ -2,9 +2,9 @@
 
 ## Resume here
 
-- Play **Gold Crest** on `m9/gate-discovery` stacked on [#35](https://github.com/Lxamwastaken/CS/pull/35). **Outer Gardens** and **Begin run** still provide the original garden and flat comparisons.
+- Play **Gold Crest** on `m9/summon-boss` stacked on [#36](https://github.com/Lxamwastaken/CS/pull/36). **Outer Gardens** and **Begin run** still provide the original garden and flat comparisons.
 - Slide north and hold jump at the gold band. The jade path on the right works both ways without jumping. After a miss turn right from the low court. Check whether players can spot the coffin and find the return under pressure. Keep this one ridge until players use it.
-- M9.02 controller feel is still open. Next is 9.08. Let players summon the boss once at the gate and preserve all five picks.
+- M9.02 controller feel is still open. Next is 9.09. Show rising world difficulty and the next threat without covering shrine cues.
 - Earlier stack runs from #7 through #27 in numerical order. See [README](README.md) for controls and playtest routes.
 
 ## Evidence and open questions
@@ -49,8 +49,14 @@
 
 ## M9.07 evidence
 
-- The south medallion beneath the gold arch reveals a return bearing within 6 m. Discovery is passive. The timed boss still arrives at 8:00 on this branch.
+- The south medallion beneath the gold arch reveals a return bearing within 6 m. Discovery is passive. On #36 the timed boss still arrives at 8:00.
 - Godot 4.8 keyboard checks reached it on foot from spawn, the north coffin and the low court. All 256 seed layouts keep reward sites at least 9 m away. Frustum, terrain sightline and camera fade checks passed. Check if you notice the gate without a marker during a live run.
+
+## M9.08 evidence
+
+- Press E within 3 m of the south medallion to summon the boss. Gold Crest now gives a search hint at 8:00 if the gate remains undiscovered. Other routes keep their timers. Active shrines must be resolved first and nearby coffins take priority.
+- Godot 4.8 tests summoned before one second using a repositioned player and after 8:30 using a clock jump. Repeated E produced one boss. The finish test kept five boss picks, victory and retry on all four routes.
+- Layout 42 with a scripted level 40 build at 8:00. Leaving north and jumping only for pounces ended in defeat after all 300 arrivals. Adding a jump every 46 ticks cleared with 5 HP. The east route also finished with 5 HP after the original 60-second test stopped too early. Test the gate under pressure before adjusting difficulty.
 
 ## Low-overhead workflow
 
@@ -59,6 +65,7 @@
 3. Reproduce the baseline, implement one playable step and test its affected systems. For movement, start with these commands from the imported project root.
 
 ```sh
+godot --headless --fixed-fps 60 --script res://tests/check_live_frenzy.gd -- --layout-seed=42
 godot --headless --fixed-fps 60 --script res://tests/check_boss_gate.gd
 godot --headless --fixed-fps 60 --script res://tests/check_coffin_prices.gd
 godot --headless --fixed-fps 60 --script res://tests/check_gold.gd

@@ -1,5 +1,6 @@
 extends SceneTree
 ## Run at fixed 60 Hz with mapped keys and real course collision.
+const Loot := preload("res://relics/relics.gd")
 var player: Player
 var failures := 0
 
@@ -18,6 +19,14 @@ func _key(code: Key, down: bool) -> void:
 	event.pressed = down
 	Input.parse_input_event(event)
 	Input.flush_buffered_events()
+
+func _tap(code: Key) -> void:
+	_key(code, true)
+	await physics_frame
+	await physics_frame
+	_key(code, false)
+	await physics_frame
+	await physics_frame
 
 func _walk(code: Key, axis: int, target: float) -> void:
 	var direction := signf(target - player.position[axis])
@@ -53,12 +62,8 @@ func _run() -> void:
 	await _walk(KEY_A, 0, 8)
 	_check(not gate.discovered, "Passing a shrine does not find the gate")
 	await _walk(KEY_A, 0, goal.x)
-	_check(gate.discovered and marker.visible and marker.text.contains("found"), "Walk from spawn to the medallion")
+	_check(gate.discovered and marker.visible and marker.text.contains("Summon"), "Walk from spawn to the medallion")
 	_check(gate.arch.transparency > 0.7, "Arch clears the chase camera")
-	_key(KEY_E, true)
-	await physics_frame
-	_key(KEY_E, false)
-	await physics_frame
 	_check(not paused and not spawner.boss_spawned and not run.frenzy, "Discovery alone starts no encounter")
 	await _walk(KEY_D, 0, 18)
 	_check(marker.visible and marker.text.ends_with("left"), "Gate remains marked after leaving")
@@ -87,10 +92,26 @@ func _run() -> void:
 		await _walk(KEY_A, 0, goal.x)
 		print("From z ", z, " ticks ", Engine.get_physics_frames() - began)
 		_check(player.position.distance_to(goal) < 1 and marker.visible, "Return without upgrades or jumps")
-	run.elapsed = run.boss_time
+	var loot := current_scene.get_node("Relics") as Loot
+	loot._spawn(goal)
+	await _tap(KEY_E)
+	_check(paused and loot.choices.choosing_relic and not spawner.boss_spawned, "Coffin takes priority over gate")
+	await _tap(KEY_SPACE)
+	await _tap(KEY_1)
+	_check(not paused and not spawner.boss_spawned, "Reward never summons")
+	loot.shrines.active = 0
+	await _tap(KEY_E)
+	_check(not spawner.boss_spawned and marker.text.contains("shrine"), "No overlap with an active shrine")
+	loot.shrines.active = -1
+	run.elapsed = run.boss_time + 30
 	for frame in 4:
 		await physics_frame
-	_check(not marker.visible and get_node_count_in_group("final_boss") == 1, "Retire marker at timed boss")
+	_check(not spawner.boss_spawned and marker.visible, "Wait past eight minutes for input")
+	_check(loot.shrines.seals[0].visible, "Keep unspent shrines available while waiting")
+	await _tap(KEY_E)
+	await _tap(KEY_E)
+	_check(not marker.visible and get_node_count_in_group("final_boss") == 1, "One late boss")
+	_check(not loot.shrines.seals[0].visible, "Retire idle shrines after activation")
 	reload_current_scene()
 	await scene_changed
 	await physics_frame

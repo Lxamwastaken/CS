@@ -12,6 +12,7 @@ const OPENING_BEARINGS := [-1.38, -2.36, -0.63]
 @export var speed_growth: float = 0.5      # +50% speed by the end of ramp_seconds
 @export var max_enemies: int = 250
 @export var entries: Array[SpawnEntry] = []
+@export var gate_required := false
 @export var boss_scene: PackedScene
 @export var boss_health_override := 0
 @export var frenzy_wait: float = 0.1
@@ -35,11 +36,13 @@ func _process(_delta: float) -> void:
 	timer.wait_time = lerpf(start_wait, min_wait, t)
 	if run.frenzy:
 		timer.wait_time = frenzy_wait
-	if not boss_spawned and run.elapsed >= run.boss_time:
-		boss_spawned = true
-		_spawn_boss()
+	if not gate_required and not boss_spawned and run.elapsed >= run.boss_time:
+		summon_boss()
 
-func _spawn_boss() -> void:
+func summon_boss() -> void:
+	if boss_spawned or run.frenzy or not run.running:
+		return
+	boss_spawned = true
 	var boss: Enemy = boss_scene.instantiate()
 	boss.target = player
 	if boss_health_override > 0:

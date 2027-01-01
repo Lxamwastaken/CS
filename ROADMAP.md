@@ -19,8 +19,8 @@ Keep the existing Outer Gardens route available for comparison. Build the experi
 - [x] 9.04 Vary Gold Crest coffins and shrines in [#33](https://github.com/Lxamwastaken/CS/pull/33). Reproduce 256 layouts by seed and verify a walking circuit through all 27 possible sites.
 - [x] 9.05 Gold Crest ([#34](https://github.com/Lxamwastaken/CS/pull/34)) grants one gold per collected enemy drop. Show gold separately from XP and reset on retry.
 - [x] 9.06 Show timed coffin prices and relic options before purchase in [#35](https://github.com/Lxamwastaken/CS/pull/35). Test leaving, insufficient funds, one charge per selection and free earned rewards.
-- [x] 9.07 Place the south boss gate on `m9/gate-discovery`. Verify access from spawn, the low court and opening coffin, plus a return marker after discovery.
-- [ ] 9.08 Let the player activate the gate. Prevent duplicate bosses and preserve the five picks.
+- [x] 9.07 Place the south boss gate in [#36](https://github.com/Lxamwastaken/CS/pull/36). Verify access from spawn, the low court and opening coffin, plus a return marker after discovery.
+- [x] 9.08 Summon one boss at the Gold Crest gate on `m9/summon-boss`. Verify early and delayed activation, overlapping rewards and five boss picks.
 - [ ] 9.09 Show rising world difficulty and explain the next threat. Keep the display readable during shrine fights.
 - [ ] 9.10 Test escalating overtime for players who delay the boss. Keep a route to the gate open.
 - [ ] 9.11 Offer a choice to leave after victory or stay for extra pressure and rewards. Test both exits and retry.

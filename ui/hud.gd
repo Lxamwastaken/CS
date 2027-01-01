@@ -55,7 +55,7 @@ func _process(_delta: float) -> void:
 		remaining_label.visible = true
 		var left := run.frenzy_total - run.frenzy_spawned + get_tree().get_node_count_in_group("enemies")
 		remaining_label.text = "Frenzy   /   %d left" % left
-	elif run.elapsed >= run.boss_time:
+	elif $"../Spawner".boss_spawned:
 		var boss := get_tree().get_first_node_in_group(&"final_boss") as Enemy
 		remaining_label.visible = is_instance_valid(boss)
 		if boss:
