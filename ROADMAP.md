@@ -23,7 +23,7 @@ Keep the existing Outer Gardens route available for comparison. Build the experi
 - [x] 9.08 Summon one boss at the Gold Crest gate on `m9/summon-boss`. Verify early and delayed activation, overlapping rewards and five boss picks.
 - [x] 9.09 Show rising world difficulty and the next threat in [#38](https://github.com/Lxamwastaken/CS/pull/38). Mirror Fast, Tank, boss, gate and frenzy states without covering shrine cues.
 - [x] 9.10 Test escalating overtime for players who delay the boss in [#39](https://github.com/Lxamwastaken/CS/pull/39). Cap the pressure ramp and keep the south-gate route open.
-- [ ] 9.11 Offer a choice to leave after victory or stay for extra pressure and rewards. Test both exits and retry.
+- [x] 9.11 Offer a choice to leave after victory or stay for extra pressure and rewards in [#40](https://github.com/Lxamwastaken/CS/pull/40). Test both exits and retry.
 
 **Playtest before expanding.** Compare two runs with different routes. Record the first detour, first purchase, when the player felt ready for the boss and why they stayed or left. Try one minute without enemies to judge traversal alone.
 

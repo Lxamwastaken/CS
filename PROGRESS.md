@@ -94,3 +94,8 @@ godot --headless --fixed-fps 60 --script res://tests/check_outer_gardens.gd
 5. Include the checklist and handoff update in the feature PR. Verify the remote base, head and file list. Record the verified link here or in the next handoff. Keep this file short by replacing stale status.
 6. Report the PR, branch to play, tests and one human playtest question. If blocked, preserve the next step and explain the blocker. Skip empty PRs.
 
+
+## M9.11 evidence
+
+- Victory now offers the existing leave/retry path plus Stay for more. Staying resumes a 60-second encore wave with two-enemy batches, bounded pressure up to 1.5x, and the same run-local rewards. The next clean victory returns to the result screen.
+- The focused finish check covers both victory buttons, the stay transition, and retry. Full Godot/export execution remains pending in this pruned workspace; human tuning must confirm the encore feels optional rather than mandatory.

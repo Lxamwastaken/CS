@@ -17,6 +17,9 @@ var frenzy: bool = false
 
 @export var frenzy_total: int = 300        # enemies spawned during the frenzy
 var frenzy_spawned: int = 0
+var encore := false
+var encore_elapsed := 0.0
+@export var encore_duration: float = 60.0
 
 func _enter_tree() -> void:
 	add_to_group("run_manager")
@@ -40,6 +43,13 @@ func _process(delta: float) -> void:
 	if not running:
 		return
 	elapsed += delta
+	if encore:
+		encore_elapsed += delta
+		if encore_elapsed >= encore_duration and get_tree().get_nodes_in_group("enemies").size() == 0:
+			running = false
+			encore = false
+			run_won.emit()
+		return
 	if frenzy:
 		frenzy_elapsed += delta
 		if frenzy_spawned >= frenzy_total and get_tree().get_nodes_in_group("enemies").size() == 0:
@@ -50,6 +60,14 @@ func _process(delta: float) -> void:
 func start_frenzy() -> void:
 	frenzy = true
 	frenzy_started.emit()
+
+func continue_after_victory() -> void:
+	if running or encore:
+		return
+	frenzy = false
+	encore = true
+	encore_elapsed = 0.0
+	running = true
 
 func clock_text() -> String:
 	return "%02d:%02d" % [floori(elapsed / 60.0), int(elapsed) % 60]
