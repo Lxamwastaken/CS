@@ -1,0 +1,104 @@
+class_name KeeperPower
+extends Node3D
+
+const Visitor := preload("res://Pursuit/visitor.gd")
+enum Power { NONE, TOLLMAN_WAVE }
+
+signal power_changed(label: String)
+@export var cooldown: float = 8.0
+@export var radius: float = 4.5
+@export var damage_ratio: float = 0.6
+var equipped_power: Power = Power.NONE
+var pending_power: Power = Power.NONE
+var cooldown_left := 0.0
+var _watched: Array[Visitor] = []
+@onready var player: Player = get_parent() as Player
+@onready var run: RunManager = get_tree().get_first_node_in_group(&"run_manager") as RunManager
+
+func _process(delta: float) -> void:
+	cooldown_left = maxf(0.0, cooldown_left - delta)
+	for node in get_tree().get_nodes_in_group(&"pursuit_visitors"):
+		var visitor := node as Visitor
+		if visitor and not _watched.has(visitor):
+			visitor.died.connect(_on_visitor_died.bind(visitor))
+			_watched.append(visitor)
+	if equipped_power == Power.NONE:
+		return
+	if Input.is_action_just_pressed(&"keeper_replace") and pending_power != Power.NONE:
+		replace_pending()
+	elif Input.is_action_just_pressed(&"keeper_power"):
+		activate()
+
+func _on_visitor_died(visitor: Visitor) -> void:
+	if visitor.species == Visitor.Species.TOLLMAN:
+		offer_power(Power.TOLLMAN_WAVE)
+
+func offer_power(power: Power) -> void:
+	if power == Power.NONE or power == equipped_power:
+		return
+	if equipped_power == Power.NONE:
+		equip_power(power)
+	else:
+		pending_power = power
+		power_changed.emit("R / REPLACE %s" % _name(power))
+
+func equip_power(power: Power) -> void:
+	equipped_power = power
+	pending_power = Power.NONE
+	power_changed.emit(_name(power))
+
+func replace_pending() -> void:
+	if pending_power == Power.NONE:
+		return
+	equip_power(pending_power)
+
+func activate() -> bool:
+	if equipped_power == Power.NONE or cooldown_left > 0.0 or not run.running:
+		return false
+	if equipped_power == Power.TOLLMAN_WAVE:
+		_fire_tollman_wave()
+	cooldown_left = cooldown
+	return true
+
+func _fire_tollman_wave() -> void:
+	var power := ceili(player.auto_attack.damage * damage_ratio)
+	for node in get_tree().get_nodes_in_group(&"enemies"):
+		var enemy := node as Enemy
+		if is_instance_valid(enemy) and not enemy.is_queued_for_deletion() and enemy.global_position.distance_to(global_position) <= radius:
+			enemy.take_damage(power)
+	var ring := MeshInstance3D.new()
+	var mesh := TorusMesh.new()
+	mesh.inner_radius = 0.08
+	mesh.outer_radius = 0.16
+	mesh.rings = 12
+	mesh.ring_segments = 8
+	ring.mesh = mesh
+	ring.material_override = _wave_material()
+	ring.global_position = global_position + Vector3.UP * 0.06
+	ring.rotation.x = PI * 0.5
+	add_child(ring)
+	var tween := create_tween()
+	tween.tween_property(ring, "scale", Vector3.ONE * radius, 0.28)
+	tween.parallel().tween_property(ring, "transparency", 1.0, 0.28)
+	tween.tween_callback(ring.queue_free)
+
+func _wave_material() -> StandardMaterial3D:
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color("#16beb8")
+	material.emission_enabled = true
+	material.emission = Color("#92fff2")
+	material.emission_energy_multiplier = 1.4
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	return material
+
+func hud_text() -> String:
+	if pending_power != Power.NONE:
+		return "Q / %s   |   R / REPLACE" % _name(pending_power)
+	if equipped_power == Power.NONE:
+		return ""
+	if cooldown_left > 0.0:
+		return "Q / %s   %.1f s" % [_name(equipped_power), cooldown_left]
+	return "Q / %s   READY" % _name(equipped_power)
+
+func _name(power: Power) -> String:
+	return "TOLLMAN WAVE" if power == Power.TOLLMAN_WAVE else "NONE"

@@ -6,6 +6,7 @@ extends CanvasLayer
 @onready var level_label: Label = $LevelLabel
 @onready var remaining_label: Label = $RemainingLabel
 @onready var threat_label: Label = $ThreatLabel
+@onready var power_label: Label = $PowerLabel
 @onready var health_bar: ProgressBar = $HealthBar
 @onready var health_text: Label = $HealthBar/HealthText
 @onready var player := get_tree().get_first_node_in_group("player") as Player
@@ -25,6 +26,7 @@ func _ready() -> void:
 		_show_gold(run.gold)
 	remaining_label.visible = false
 	threat_label.text = ""
+	power_label.text = ""
 
 func _show_gold(total: int) -> void:
 	$Gold.text = "%d Gold" % total
@@ -69,6 +71,8 @@ func _update_threat() -> void:
 
 func _process(_delta: float) -> void:
 	_update_threat()
+	var keeper = player.get_node_or_null("KeeperPower")
+	power_label.text = keeper.hud_text() if keeper else ""
 	if int(run.elapsed) != _second:
 		_second = int(run.elapsed)
 		clock.text = run.clock_text()

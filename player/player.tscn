@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://player/steps.gd" id="9_steps"]
 [ext_resource type="AudioStream" path="res://audio/foley/impactGlass_light_001.ogg" id="10_pickup"]
 [ext_resource type="Script" path="res://player/CrescentAttack.gd" id="11_crescent"]
+[ext_resource type="Script" path="res://player/KeeperPower.gd" id="12_keeper"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_stuq3"]
 
@@ -75,6 +76,9 @@ cooldown = 1.15
 
 [node name="Timer" type="Timer" parent="CrescentAttack"]
 wait_time = 1.15
+
+[node name="KeeperPower" type="Node3D" parent="." unique_id=105475753]
+script = ExtResource("12_keeper")
 
 [node name="Steps" type="AudioStreamPlayer" parent="."]
 script = ExtResource("9_steps")
