@@ -145,7 +145,7 @@ func _guide_keeper() -> void:
 
 func _offer() -> void:
 	prompt.hide()
-	if run.elapsed >= run.boss_time or run.frenzy or spawner.boss_spawned:
+	if spawner.boss_spawned or run.frenzy or (not spawner.gate_required and run.elapsed >= run.boss_time):
 		for seal in seals:
 			seal.hide()
 		return

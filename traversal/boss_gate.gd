@@ -1,11 +1,16 @@
 extends Node3D
-## A landmark only. Discovery never consumes the shared interaction key.
+## Discovery is passive. Require a fresh press at the south medallion.
 const Art := preload("res://traversal/gate_art.gd")
 const Directions := preload("res://traversal/shrines/shrines.gd").DIRECTIONS
+const Waves := preload("res://systems/spawner.gd")
+const Loot := preload("res://relics/relics.gd")
+const REACH := 3.0
 const DISCOVERY_RADIUS := 6.0
 
 @onready var player: Player = $"../Player"
 @onready var run: RunManager = $"../RunManager"
+@onready var waves := $"../Spawner" as Waves
+@onready var loot: Loot = $"../Relics"
 @onready var marker: Label = $Guide/Marker
 var discovered := false
 var arch: MeshInstance3D
@@ -33,7 +38,7 @@ func _process(delta: float) -> void:
 	arch.transparency = move_toward(arch.transparency, 0.86 if blocked else 0.0, delta * 10.0)
 	seal.transparency = arch.transparency
 	seal.rotation.y = run.elapsed * 1.6
-	if not run.running or run.elapsed >= run.boss_time or run.frenzy:
+	if not run.running or waves.boss_spawned or run.frenzy:
 		marker.hide()
 		return
 	var offset := (global_position - player.global_position).rotated(Vector3.UP, -player.view_yaw)
@@ -42,7 +47,31 @@ func _process(delta: float) -> void:
 			discovered = true
 			seal.scale = Vector3.ONE * 1.75
 		marker.text = "Boss gate found"
+		if offset.length() <= REACH:
+			if loot.shrines.active >= 0:
+				marker.text = "Finish the shrine first"
+			elif not _coffin_in_reach():
+				marker.text = "E    Summon boss"
 	elif discovered:
 		var index := posmod(roundi(atan2(offset.x, -offset.z) / (PI * 0.25)), 8)
 		marker.text = "Gate   /   %d m %s" % [ceili(offset.length()), Directions[index]]
-	marker.visible = discovered
+	elif run.elapsed >= run.boss_time:
+		marker.text = "Find the south gate"
+	marker.visible = discovered or run.elapsed >= run.boss_time
+
+func _coffin_in_reach() -> bool:
+	# An elite can drop a free reward on the medallion. Give that prompt priority.
+	for chest in loot.chests:
+		if chest.global_position.distance_to(player.global_position) <= Loot.REACH:
+			return true
+	return false
+
+func _physics_process(_delta: float) -> void:
+	if not discovered or waves.boss_spawned or not run.running or run.frenzy or get_tree().paused:
+		return
+	if not Input.is_action_just_pressed(&"wake_shrine") or loot.shrines.active >= 0:
+		return
+	if player.global_position.distance_to(global_position) <= REACH and not _coffin_in_reach():
+		waves.summon_boss()
+		seal.hide()
+		marker.hide()

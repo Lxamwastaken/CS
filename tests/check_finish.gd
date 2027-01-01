@@ -50,7 +50,22 @@ func _finish(path: String) -> void:
 	_check(current_scene.get_node("hud/Gold").visible == gold_route, "Only Gold Crest shows gold")
 	waves.timer.stop()
 	player.auto_attack.process_mode = Node.PROCESS_MODE_DISABLED
-	run.elapsed = run.boss_time
+	if gold_route:
+		player.position = current_scene.get_node("BossGate").position + Vector3.UP * 0.04
+		for tick in 6:
+			await physics_frame
+		for down in [true, false]:
+			var event := InputEventKey.new()
+			event.keycode = KEY_E
+			event.physical_keycode = KEY_E
+			event.pressed = down
+			Input.parse_input_event(event)
+			Input.flush_buffered_events()
+			await physics_frame
+			await physics_frame
+		_check(waves.boss_spawned and run.elapsed < 1, "Early gate summon")
+	else:
+		run.elapsed = run.boss_time
 	run.frenzy_total = 7
 	wins = 0
 	run.run_won.connect(func() -> void: wins += 1)
