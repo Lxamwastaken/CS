@@ -119,11 +119,51 @@ func _test() -> void:
 			await _tap(KEY_ENTER)
 		else:
 			await _tap(KEY_2)
+		if i == 0:
+			_check(paused and fx.visible and not menu.choosing_relic, "Show the equipped relic during pause")
+			_check(fx._icons.size() == 1 and fx._icons[0].region == hand[1].badge.region, "Show the chosen icon")
+			_check(loot.effects.ranks[fx._chosen] == 1 and fx._rank == 1, "Award before showing the rank")
+			for tick in 80:
+				await process_frame
+		else:
+			_check(not fx.visible, "Skipping the opening also skips the finish")
 		_check(not paused and not menu.visible, "One pick resumes combat")
 		_check(loot.effects.ranks.reduce(func(a, b): return a + b) == i + 1, "One rank per chest")
+	paused = false
+	await _max_rank()
 	current_scene.queue_free()
 	await process_frame
 	OS.delay_msec(160)
 	await process_frame
 	print("Chest reveal failures: ", failures)
 	quit(1 if failures else 0)
+
+func _max_rank() -> void:
+	change_scene_to_file("res://scenes/main.tscn")
+	await scene_changed
+	loot = current_scene.get_node("Relics") as Chests
+	var menu := loot.choices
+	var fx := menu.reveal
+	var storm := Chests.Relic.STORM
+	loot.effects.equip(storm)
+	loot.effects.equip(storm)
+	menu.offer_relics([Chests.Relic.FEATHER, storm, Chests.Relic.ORBIT], loot.effects.ranks)
+	for tick in 135:
+		await process_frame
+	await _tap(KEY_2)
+	_check(paused and fx.visible and fx._rank == 3 and loot.effects.ranks[storm] == 3, "Celebrate rank III")
+	loot.player.add_xp(loot.player.xp_for_levels(5))
+	_check(menu.pending == 5 and not menu.buttons.is_visible_in_tree(), "Boss choices wait for the finish")
+	await _tap(KEY_1)
+	_check(not fx.visible and menu.pending == 5 and menu.buttons.is_visible_in_tree(), "Skip does not spend a pick")
+	for i in 5:
+		await _tap(KEY_1)
+	_check(not paused and loot.effects.ranks[storm] == 3, "Five picks resume play without another award")
+	menu.offer_relics([Chests.Relic.FEATHER, Chests.Relic.CHAIN, Chests.Relic.ORBIT], loot.effects.ranks)
+	for tick in 135:
+		await process_frame
+	await _tap(KEY_1)
+	loot.player.take_damage(loot.player.health)
+	for tick in 80:
+		await process_frame
+	_check(paused and not fx.visible and not menu.visible, "Death cancels the finish and keeps results paused")

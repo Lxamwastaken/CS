@@ -1,19 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="440" viewBox="0 0 256 220">
-  <path fill="#ebba5d" d="M42 126C20 55 91 9 148 23Q223 36 214 121L217 105Q210 177 137 188Q80 193 46 140L59 148Z"/>
-  <path fill="#f9e4a9" d="M28 60Q81 95 132 152Q72 99 27 73ZM229 48Q195 100 125 146L230 57ZM96 18L122 22L126 142Z"/>
-  <path fill="#a42b20" d="M102 175C67 165 61 220 10 191L21 191L10 179C47 204 70 153 102 175ZM117 185Q138 218 209 192L198 205L227 197Q137 233 117 185Z"/>
-  <path fill="#e44526" d="M111 177C83 167 75 211 22 186L39 185L24 176C56 195 83 146 111 177ZM117 179C146 215 186 164 239 192L216 192L225 200C171 186 151 222 117 179Z"/>
-  <!-- Paired blades flank the upright cast. -->
-  <path fill="#17343b" d="M3 49L75 83L80 116L117 154L109 163L68 126L36 122ZM250 48L219 121L187 126L147 164L137 154L174 114L179 82Z"/>
-  <path fill="#438575" d="M3 49L80 116L75 83ZM250 48L187 126L219 121Z"/>
-  <path fill="#fff3ce" d="M8 56L40 117L66 121L41 110ZM244 57L183 85L178 109L191 88Z"/>
-  <path fill="#a2d2a3" d="M13 57L67 87L73 109ZM244 57L213 112L195 118Z"/>
-  <path fill="none" stroke="#18363a" stroke-width="7" d="M122 167a12 12 0 1 1-24 0a12 12 0 1 1 24 0M158 167a12 12 0 1 1-24 0a12 12 0 1 1 24 0"/>
-  <path fill="#142f35" stroke="#fff1c8" stroke-width="3" d="M126 2L159 84L137 116V157A21 21 0 1 1 115 157V115L94 84Z"/>
-  <path fill="#457f71" d="M126 5L126 104L155 84Z"/>
-  <path fill="#a4d1a8" d="M128 21L131 89L149 81Z"/>
-  <path fill="#fff5cf" d="M123 25L98 84L118 106L107 81ZM126 164a10 10 0 1 0 .1 0"/>
-  <path fill="#cf3f26" d="M109 110H143L141 120L110 117ZM117 124L135 129V135L117 130ZM117 136L135 143V149L117 142ZM65 128L81 111L86 116L70 133ZM169 115L175 109L191 125L186 132Z"/>
-  <path fill="#fff4c5" d="M114 111H134L114 114Z"/>
-  <path fill="#387467" d="M70 23L75 39L86 44L75 47L71 62L67 48L55 45L67 40ZM187 11L190 24L199 28L190 31L186 43L183 31L174 27L183 24ZM220 139L225 148L234 150L225 154L222 164L219 154L211 151L219 148Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="440" viewBox="0 0 256 220">
+  <defs>
+    <g id="kunai" stroke="#102f36" stroke-linejoin="round" stroke-width="9">
+      <path fill="#ffbd40" d="M-9-12H9V21H-9Z"/>
+      <path fill="#fff5d6" d="M0-135L33-57L0-8L-33-57Z"/>
+      <path fill="#49bfab" stroke="none" d="M0-122L28-57L0-16Z"/>
+    </g>
+  </defs>
+  <g transform="translate(128 167)">
+    <use xlink:href="#kunai" transform="rotate(-51) scale(.9)"/>
+    <use xlink:href="#kunai" transform="rotate(51) scale(.9)"/>
+    <use xlink:href="#kunai" y="-15"/>
+    <circle r="24" fill="#ef532e" stroke="#102f36" stroke-width="9"/>
+    <circle r="9" fill="#102f36"/>
+  </g>
 </svg>

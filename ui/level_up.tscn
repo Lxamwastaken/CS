@@ -13,6 +13,8 @@
 
 [ext_resource type="Script" path="res://relics/reveal.gd" id="10_reveal"]
 [ext_resource type="AudioStream" path="res://audio/foley/impactGlass_light_001.ogg" id="11_burst"]
+[ext_resource type="AudioStream" path="res://audio/hit.ogg" id="12_hit"]
+[ext_resource type="AudioStream" path="res://audio/foley/footstep_snow_002.ogg" id="13_rush"]
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=1105048587]
 process_mode = 3
@@ -86,5 +88,15 @@ script = ExtResource("10_reveal")
 
 [node name="Burst" type="AudioStreamPlayer" parent="Reveal"]
 stream = ExtResource("11_burst")
-volume_db = -9.0
-pitch_scale = 1.43
+volume_db = -10.0
+pitch_scale = 1.1
+
+[node name="Impact" type="AudioStreamPlayer" parent="Reveal"]
+stream = ExtResource("12_hit")
+volume_db = -5.5
+pitch_scale = 0.54
+
+[node name="Rush" type="AudioStreamPlayer" parent="Reveal"]
+stream = ExtResource("13_rush")
+volume_db = -14.0
+pitch_scale = 0.72
