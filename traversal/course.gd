@@ -3,19 +3,21 @@ extends StaticBody3D
 ## One metre grid in world space. The same triangles drive the stonework,
 ## physical floor, spawn points and attack warnings. No invisible boxes.
 
-const HALF := 30
-const WIDTH := 2 * HALF + 1
 const FLOOR := 0.024
 const SAND := Color("#edd5a4")
 const INK := Color("#254849")
 const VERDIGRIS := Color("#4c8d80")
 const GOLD := Color("#ffb333")
+var half_extent: int
+var _width: int
 var _heights := PackedFloat32Array()
 
-func _init() -> void:
+func _init(extent := 30) -> void:
+	half_extent = extent
+	_width = 2 * half_extent + 1
 	# The garden dresses the ground before this node receives _ready.
-	for z in range(-HALF, HALF + 1):
-		for x in range(-HALF, HALF + 1):
+	for z in range(-half_extent, half_extent + 1):
+		for x in range(-half_extent, half_extent + 1):
 			_heights.append(_profile(x, z))
 
 func _ready() -> void:
@@ -29,7 +31,7 @@ func _ready() -> void:
 static func _bank(across: float, half_width: float, grade: float) -> float:
 	return maxf(0.0, half_width - absf(across)) * grade
 
-static func _profile(x: float, z: float) -> float:
+func _profile(x: float, z: float) -> float:
 	# South launch. Ten metres of downhill feed a two metre takeoff lip.
 	var runup := clampf(2.2 + (z - 11.0) * 0.30, 2.2, 5.2)
 	var south := minf(runup, _bank(x + 3, 13, 0.53))
@@ -61,16 +63,16 @@ static func _parapet(along: float, across: float, reach: float, height: float) -
 	return minf(1.0, minf(reach - absf(along), 2 - absf(across))) * height
 
 func height_at(point: Vector3) -> float:
-	var x := clampf(point.x + HALF, 0.0, WIDTH - 1)
-	var z := clampf(point.z + HALF, 0.0, WIDTH - 1)
-	var i := mini(int(x), WIDTH - 2)
-	var j := mini(int(z), WIDTH - 2)
-	var a := j * WIDTH + i
+	var x := clampf(point.x + half_extent, 0.0, _width - 1)
+	var z := clampf(point.z + half_extent, 0.0, _width - 1)
+	var i := mini(int(x), _width - 2)
+	var j := mini(int(z), _width - 2)
+	var a := j * _width + i
 	var u := x - i
 	var v := z - j
 	if u + v <= 1.0:
-		return _heights[a] * (1.0 - u - v) + _heights[a + 1] * u + _heights[a + WIDTH] * v
-	return _heights[a + WIDTH + 1] * (u + v - 1.0) + _heights[a + WIDTH] * (1.0 - u) + _heights[a + 1] * (1.0 - v)
+		return _heights[a] * (1.0 - u - v) + _heights[a + 1] * u + _heights[a + _width] * v
+	return _heights[a + _width + 1] * (u + v - 1.0) + _heights[a + _width] * (1.0 - u) + _heights[a + 1] * (1.0 - v)
 
 func surface_tilt(point: Vector3) -> Basis:
 	# Average over a small patch so a leaf or an arrival seal can straddle a join.
@@ -87,24 +89,24 @@ func drape(frame: Transform3D, vertex: Vector3) -> Vector3:
 
 func _build() -> void:
 	var points := PackedVector3Array()
-	for z in range(-HALF, HALF + 1):
-		for x in range(-HALF, HALF + 1):
+	for z in range(-half_extent, half_extent + 1):
+		for x in range(-half_extent, half_extent + 1):
 			points.append(Vector3(x, _heights[points.size()], z))
 
 	var faces := PackedVector3Array()
 	var stone := SurfaceTool.new()
 	stone.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for z in WIDTH - 1:
-		for x in WIDTH - 1:
-			var i := z * WIDTH + x
+	for z in _width - 1:
+		for x in _width - 1:
+			var i := z * _width + x
 			var a := points[i]
 			var b := points[i + 1]
-			var c := points[i + WIDTH]
-			var d := points[i + WIDTH + 1]
+			var c := points[i + _width]
+			var d := points[i + _width + 1]
 			faces.append_array(PackedVector3Array([a, b, c, d, c, b]))
 			if maxf(maxf(a.y, b.y), maxf(c.y, d.y)) <= FLOOR + 0.001:
 				continue  # Keep the original court visible in the low lanes.
-			var colour := _tile(x - HALF, z - HALF)
+			var colour := _tile(x - half_extent, z - half_extent)
 			_face(stone, a, b, c, colour)
 			_face(stone, d, c, b, colour)
 	_inlays(stone)
@@ -122,7 +124,7 @@ func _build() -> void:
 	collider.shape = shape
 	add_child(collider)
 
-static func _tile(x: int, z: int) -> Color:
+func _tile(x: int, z: int) -> Color:
 	# Irregular flagstone blocks, with a dark cap on the broken walls.
 	var joint := floori((x + (z & 2)) / 3.0)
 	var wear := posmod(joint * 19 + floori(z / 2.0) * 7, 5) * 0.022

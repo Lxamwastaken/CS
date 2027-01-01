@@ -13,12 +13,12 @@ const IMPACT := [0.77, 1.12, 0.94]
 const REST := [0.86, 1.26, 1.12]
 const TAKEOFF := 0.26
 const WAVE_TIME := WarningMark.WAVE_TIME
-const MAX_XZ := 28.25
 const CLEARANCE := 0.58
 
 @export var species: Species
 @export_range(0, 500, 1, "or_greater") var opening_hp: int = 0
 @export_range(1, 100, 1, "or_greater") var attack_damage: int = 25
+@onready var _limit := course.half_extent - 1.75 if course else 28.25
 @onready var anim: AnimationPlayer = $Pivot/Model/AnimationPlayer
 @onready var cue: AudioStreamPlayer3D = $Cue
 
@@ -60,7 +60,7 @@ func _deploy(player: Player) -> void:
 		var turn: float = [-0.28, 0.33, -0.19][species]
 		for angle: float in [turn, -turn, 0.0, 0.66, -0.66]:
 			var spot := player.global_position + forward.rotated(Vector3.UP, angle) * 11.3
-			if absf(spot.x) <= MAX_XZ and absf(spot.z) <= MAX_XZ:
+			if absf(spot.x) <= _limit and absf(spot.z) <= _limit:
 				spot.y = 0.02 + (course.height_at(spot) if course else 0.0)
 				global_position = spot
 				reset_physics_interpolation()
@@ -124,8 +124,8 @@ func _start_attack(player: Player) -> void:
 		# One prediction, then no homing. A reversal or a jump is always possible.
 		var lead := Vector3(player.velocity.x, 0, player.velocity.z) * 0.34
 		aim = origin + (offset + lead).limit_length(7.6)
-		aim.x = clampf(aim.x, -MAX_XZ, MAX_XZ)
-		aim.z = clampf(aim.z, -MAX_XZ, MAX_XZ)
+		aim.x = clampf(aim.x, -_limit, _limit)
+		aim.z = clampf(aim.z, -_limit, _limit)
 		if origin.distance_squared_to(aim) > 0.001:
 			pivot.look_at(pivot.global_position + aim - origin, Vector3.UP)
 	elif species == Species.PALLBEARER:

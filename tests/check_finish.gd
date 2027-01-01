@@ -27,7 +27,8 @@ func _choose(menu: Choices) -> void:
 
 func _test() -> void:
 	seed(42)
-	for path: String in ["res://scenes/main.tscn", "res://traversal/high_road.tscn"]:
+	for path: String in ["res://scenes/main.tscn", "res://traversal/high_road.tscn",
+			"res://traversal/outer_gardens.tscn"]:
 		change_scene_to_file(path)
 		await scene_changed
 		await _finish(path)

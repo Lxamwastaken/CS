@@ -15,7 +15,8 @@ func _check(ok: bool, reason: String) -> void:
 		push_error(reason)
 
 func _test() -> void:
-	for path: String in ["res://scenes/main.tscn", "res://traversal/high_road.tscn"]:
+	for path: String in ["res://scenes/main.tscn", "res://traversal/high_road.tscn",
+			"res://traversal/outer_gardens.tscn"]:
 		seed(42)
 		change_scene_to_file(path)
 		await scene_changed

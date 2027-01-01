@@ -81,6 +81,18 @@ Try both routes with a pack on your heels before level 20. If repeating the same
 
 After importing the project, run `godot --headless --fixed-fps 60 --script res://tests/check_high_road.gd` from the project root to check traversal, pursuit, pickups and retry.
 
+### Outer Gardens playtest
+
+Choose **Outer Gardens** to try a 96 × 96 m course around the High Road jump. **Begin run** and **High Road** still use the 60 × 60 m court.
+
+1. Take the jump or go around it. Continue straight north to the gold beam and press **E**. This uses the first of six chest slots early. The next timed chest arrives at 2:30.
+2. Follow the jade borders left to the Crowned Slipjaw or right to the Crowned Tollman. **E** starts a fight at the shrine. If both pursuer slots are full, clear one first.
+3. Keep moving while the waves continue. Beat the keeper and follow the jade chest cue south for a charm and 18 seconds of Twin jade. You can pass either shrine without starting a fight.
+
+Compare a lap around the terraces with a shortcut through the centre. Check whether the shrines are easy to spot in a crowd and whether the corners make it too easy to outrun enemies.
+
+Run `godot --headless --fixed-fps 60 --script res://tests/check_outer_gardens.gd` to exercise the jump, chest, both encounters and retry.
+
 ### High Road pacing
 
 | Starting values | Begin run | High Road |
@@ -90,11 +102,11 @@ After importing the project, run `godot --headless --fixed-fps 60 --script res:/
 | First three XP costs | 5, 11, 14 | 3, 4, 5 |
 | Total XP to reach level 20 | 662 | 273 |
 
-On High Road, levels 2–4 always offer Sharper Hits or Sweep alongside the other choices. Each Sweep adds one target. The XP cost rises more steeply after levels 10 and 20 to leave room for combat in the late waves. The eight-minute boss, its five picks and the final frenzy use the same rules on both maps.
+On High Road, levels 2–4 always offer Sharper Hits or Sweep alongside the other choices. Each Sweep adds one target. The XP cost rises more steeply after levels 10 and 20 to leave room for combat in the late waves. The eight-minute boss, its five picks and the final frenzy use the same rules on all three maps.
 
 Run `godot --headless --fixed-fps 60 --script res://tests/check_pace.gd` to check both modes, the opening attacks and the boss reward.
 
-### Optional shrine detours
+### Optional High Road shrine detours
 
 Look for floating jade on the ridge past the jump and on the west bank. Pass by freely or press **E** near a shrine before the boss arrives. A Crowned Tollman will answer. Jump its expanding wave to avoid 15 damage.
 
@@ -110,7 +122,7 @@ Run `godot --headless --fixed-fps 60 --script res://tests/check_shrines.gd` to c
 |---|---|
 | WASD | Move relative to the camera |
 | Mouse | Look around |
-| E near a High Road shrine | Challenge its keeper |
+| E | Open a gold chest or challenge a shrine keeper |
 | Shift while moving | Slide. You can still take contact damage. |
 | Space | Tap for a short hop or hold for a higher jump |
 | Shift, then Space | Jump out of a slide and carry the speed |

@@ -3,13 +3,20 @@ extends Node3D
 const Stonework := preload("res://traversal/shrines/stonework.gd")
 const Visitor := preload("res://Pursuit/visitor.gd")
 const Spawner := preload("res://systems/spawner.gd")
-const KEEPER := preload("res://Pursuit/Tollman.tscn")
+const Pursuit := preload("res://Pursuit/pursuit_spawner.gd")
 const ALTARS := [Vector2(-5,-15.5), Vector2(-22,6)]
 const ARRIVALS := [Vector2(4,-14), Vector2(-22,-2)]
 const CACHES := [Vector2(22,11), Vector2(-25,-22)]
 const DIRECTIONS := ["ahead", "ahead right", "right", "back right", "behind", "back left", "left", "ahead left"]
 const DURATION := 18.0
 enum State { IDLE, HUNT, OPEN }
+
+## Pairs in world X/Z, in the same order for each route.
+@export var altar_sites := PackedVector2Array(ALTARS)
+@export var arrival_sites := PackedVector2Array(ARRIVALS)
+@export var cache_sites := PackedVector2Array(CACHES)
+@export var west_keeper := Visitor.Species.TOLLMAN
+@export var guide_radius := 0.0
 
 @onready var player: Player = $"../Player"
 @onready var spawner: Spawner = $"../Spawner"
@@ -29,16 +36,20 @@ var lids: Array[MeshInstance3D] = []
 var expires := 0.0
 var art := Stonework.new()
 
+func _species(i: int) -> int:
+	return west_keeper if i == 1 else Visitor.Species.TOLLMAN
+
 func _ground(spot: Vector2) -> Vector3:
 	var point := Vector3(spot.x, 0, spot.y)
 	point.y = course.height_at(point)
 	return point
 
 func _ready() -> void:
-	for i in ALTARS.size():
+	assert(altar_sites.size() == spent.size() and arrival_sites.size() == spent.size() and cache_sites.size() == spent.size())
+	for i in altar_sites.size():
 		var altar := art.shrine()
 		add_child(altar)
-		altar.position = _ground(ALTARS[i])
+		altar.position = _ground(altar_sites[i])
 		altars.append(altar)
 		var seal := art.seal()
 		add_child(seal)
@@ -46,7 +57,7 @@ func _ready() -> void:
 		seals.append(seal)
 		var chest := art.coffer()
 		add_child(chest)
-		chest.position = _ground(CACHES[i])
+		chest.position = _ground(cache_sites[i])
 		chest.rotation.y = PI if i == 0 else 0.0
 		chest.hide()
 		chests.append(chest)
@@ -100,12 +111,12 @@ func _physics_process(_delta: float) -> void:
 		State.HUNT:
 			if not is_instance_valid(keeper) or keeper.is_queued_for_deletion():
 				# A removed enemy (e.g. a fall) cannot strand the route or grant loot.
-				_seat(seals[active], _ground(ALTARS[active]))
+				_seat(seals[active], _ground(altar_sites[active]))
 				active = -1
 				state = State.IDLE
 				prompt.hide()
 			else:
-				_point_to("Crowned Tollman", keeper.global_position)
+				_point_to("Crowned " + Pursuit.KINDS[keeper.species], keeper.global_position)
 		State.OPEN:
 			var chest := chests[active]
 			var delta_pos := player.global_position - chest.global_position
@@ -119,15 +130,20 @@ func _offer() -> void:
 		for seal in seals:
 			seal.hide()
 		return
-	for i in ALTARS.size():
-		if spent[i] or player.global_position.distance_squared_to(altars[i].position) > 4.0 * 4.0:
+	for i in altar_sites.size():
+		if spent[i]:
+			continue
+		var distance := player.global_position.distance_to(altars[i].position)
+		if distance > 4.0:
+			if distance <= guide_radius:
+				_point_to("Optional shrine", altars[i].position)
 			continue
 		prompt.show()
 		if (get_tree().get_node_count_in_group(&"enemies") >= spawner.max_enemies
 				or get_tree().get_node_count_in_group(&"pursuit_visitors") >= 2):
 			prompt.text = "Clear a pursuer to wake the shrine"
 			return
-		prompt.text = "E    Challenge the Crowned Tollman    /    1 charm + Twin jade"
+		prompt.text = "E    Challenge the Crowned %s    /    1 charm + Twin jade" % Pursuit.KINDS[_species(i)]
 		if Input.is_action_just_pressed(&"wake_shrine"):
 			_wake(i)
 		return
@@ -136,16 +152,16 @@ func _wake(i: int) -> void:
 	active = i
 	state = State.HUNT
 	seals[i].hide()
-	keeper = KEEPER.instantiate() as Visitor
+	keeper = Pursuit.CAST[_species(i)].instantiate() as Visitor
 	keeper.target = player
 	keeper.max_health = roundi(180 * (1.0 + floorf(run.elapsed / 30.0) * 0.5 * spawner.health_growth_per_minute))
 	keeper.attack_damage = 15
 	keeper.speed = 4.1
-	keeper.position = _ground(ARRIVALS[i]) + Vector3.UP * 0.02
+	keeper.position = _ground(arrival_sites[i]) + Vector3.UP * 0.02
 	keeper._deployed = true
 	keeper.died.connect(_open)
 	add_child(keeper)
-	keeper.add_to_group(&"kind_Tollman")
+	keeper.add_to_group("kind_" + Pursuit.KINDS[keeper.species])
 	keeper.reset_physics_interpolation()
 	var crown := art.crown()
 	keeper.pivot.add_child(crown)

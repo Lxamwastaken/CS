@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://traversal/high_road.tscn" id="1_road"]
+[ext_resource type="Script" path="res://traversal/outer_gardens.gd" id="2_terraces"]
+
+[node name="OuterGardens" instance=ExtResource("1_road")]
+
+[node name="Ground" parent="."]
+position = Vector3(0, -1.6, 0)
+scale = Vector3(1.6, 1.6, 1.6)
+
+[node name="Spawner" parent="."]
+arena_half_size = 46.0
+
+[node name="Relics" parent="."]
+sites = PackedVector2Array(-3, -37, 37, -21, -37, -21, 0, 37, -22, 6, 16, -14)
+opening_chest = true
+
+[node name="ArenaWalls" parent="."]
+scale = Vector3(1.6, 1.6, 1.6)
+
+[node name="SpillwayGardens" parent="."]
+position = Vector3(0, -0.0108, 0)
+scale = Vector3(1.6, 1.6, 1.6)
+
+[node name="Course" parent="."]
+script = ExtResource("2_terraces")
+
+[node name="Runup" parent="Hint"]
+text = "Gold chest ahead. Follow the jade path to either shrine."
+
+[node name="Shrines" parent="."]
+altar_sites = PackedVector2Array(37, 0, -37, 0)
+arrival_sites = PackedVector2Array(37, -9, -37, -9)
+cache_sites = PackedVector2Array(37, 18, -37, 18)
+west_keeper = 0
+guide_radius = 26.0
