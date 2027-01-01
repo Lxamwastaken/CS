@@ -2,9 +2,9 @@
 
 ## Resume here
 
-- Play `m10/lookout-unlock` on the character selection stack. Clear the frenzy, return to the title and try Lookout. Compare range against slower throws on the flat run and Outer Gardens.
+- Play `m10/visible-relics` on #48. Compare flat and Outer Gardens with Razor Feather, Storm Pendant and Chain Reaction. Check enemy rings during slides, throws and tight camera turns.
 - Slide north and hold jump at the gold band. The jade path on the right works both ways without jumping. After a miss turn right from the low court. Check whether players can spot the coffin and find the return under pressure. Keep this one ridge until players use it.
-- M9.02 controller feel is still open. Next is M10.09 visible equipment. Verify warning visibility in a rendered build.
+- M9.02 controller feel is still open. M10.09 needs a rendered visibility check. Next implementation is M10.10 run statistics.
 - Earlier stack runs from #7 through #27 in numerical order. See [README](README.md) for controls and playtest routes.
 
 ## Evidence and open questions
@@ -138,3 +138,9 @@ godot --headless --fixed-fps 60 --script res://tests/check_outer_gardens.gd
 ## M10.08 evidence
 
 Godot 4.8 headless passed check_unlocks.gd and check_character_select.gd in a reduced project with the actual run manager, end screen, carry and menu scripts, simplified scenes and a stand-in player. Forced the frenzy completion condition, checked the notice, reloaded a temporary save with unrelated data, repeated the award and selected Lookout using Enter. Full game, export, controller and visual balance checks remain open.
+
+## M10.09 visible relics
+
+Razor Feather reveals DivineFeather on the back, Storm Pendant reveals GodsEye on the chest, and Chain Reaction reveals both TempleChains. Orbiting Blades already has world visuals. No new effects or rank multipliers.
+
+Godot 4.8 headless passed check_equipment.gd, check_character_select.gd and check_unlocks.gd in a reduced fixture using the Thief skeleton and gear methods, the relevant equip logic and stage carry. Verified stacking, unchanged animation overlay and node count, transfer and retry. Stand-in scenes and player, no rendered meshes. Full project, export and warning visibility remain unverified.
