@@ -12,6 +12,12 @@ Choose **Sunfall Vale** from `m11/sunfall-vale` on [#57](https://github.com/Lxam
 
 Godot 4.8 headless `tests/check_sunfall_vale.gd` passed keyboard entry, 96 rim rays, 96 floor samples, 960 spawn samples, site bounds and a 33.5 m downhill run over 150 ticks. Peak sampled grade was 0.547. A separate probe checked 96 Slipjaw deployments and predicted landings toward the edge. Open Gardens and wave rules passed. Reduced project with production terrain, garden assets, movement and base spawner, simplified menu art, actors, weapons and encounter nodes. Check rendered combat, title layout, memory, frame time and export in the full game.
 
+### M11.03c swarm-load probe
+
+Human playtest reported that Endless wave 11 at level 100 remained AFK-capable while the dense swarms were especially fun. This is evidence for preserving late-run power fantasy. It does not justify early density or a nerf.
+
+Added `tests/measure_swarm_load.gd` to sample 100, 250 and 500 live enemies for 60 physics frames with attacks and spawning paused. It logs wall time and average frame time without changing normal wave budgets. Full project execution remains pending because this workspace lacks the complete runtime assets.
+
 ### M11.03b playtest sheet
 
 On `m11/baseline-recorder` above #58, run `godot --script res://tests/record_baseline.gd` from the project root. Keep the terminal open. Choose Open or Outer Gardens and tap F9 when you first feel forced to dodge. Repeat to mark later threats. Record the cue and reason separately. No marker is recorded as -1. Launch normally to play without recording.
