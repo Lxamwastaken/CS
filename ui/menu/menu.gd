@@ -9,6 +9,9 @@ extends CanvasLayer
 @onready var start: Button = $Center/Box/Home/Start
 @onready var help: Button = $Center/Box/Home/Help
 @onready var exit: Button = $Center/Box/Home/Exit
+@onready var character_box: VBoxContainer = $Center/Box/Home/Character
+@onready var vessel_button: Button = $Center/Box/Home/Character/Vessel
+@onready var swift_button: Button = $Center/Box/Home/Character/Swift
 
 func _ready() -> void:
 	visible = not in_run
@@ -16,6 +19,10 @@ func _ready() -> void:
 	$Center/Box/Home/Logo.visible = not in_run
 	$Center/Box/Home/Trial.visible = not in_run
 	$Center/Box/Home/Trial.pressed.connect(_begin_trial)
+	character_box.visible = not in_run
+	vessel_button.pressed.connect(_select_vessel)
+	swift_button.pressed.connect(_select_swift)
+	_select_vessel()
 	$Center/Box/Home/Outer.visible = not in_run
 	$Center/Box/Home/Outer.pressed.connect(_begin_outer)
 	$Center/Box/Home/Crest.visible = not in_run
@@ -93,16 +100,39 @@ func _resume() -> void:
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
+func _select_vessel() -> void:
+	var carry = get_node_or_null("/root/StageCarry")
+	if carry:
+		carry.select_character(0)
+		vessel_button.text = "Vessel  /  SELECTED"
+		swift_button.text = "Swift Vessel  /  speed"
+
+func _select_swift() -> void:
+	var carry = get_node_or_null("/root/StageCarry")
+	if carry:
+		carry.select_character(1)
+		vessel_button.text = "Vessel  /  balanced"
+		swift_button.text = "Swift Vessel  /  SELECTED"
+
+func _prepare_character() -> void:
+	var carry = get_node_or_null("/root/StageCarry")
+	if carry:
+		carry.prepare_character()
+
 func _begin_run() -> void:
+	_prepare_character()
 	get_tree().change_scene_to_file("res://scenes/main.tscn")
 
 func _begin_trial() -> void:
+	_prepare_character()
 	get_tree().change_scene_to_file("res://traversal/high_road.tscn")
 
 func _begin_outer() -> void:
+	_prepare_character()
 	get_tree().change_scene_to_file("res://traversal/outer_gardens.tscn")
 
 func _begin_crest() -> void:
+	_prepare_character()
 	get_tree().change_scene_to_file("res://traversal/gold_crest.tscn")
 
 func _leave_run() -> void:
