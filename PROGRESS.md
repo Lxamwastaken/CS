@@ -2,7 +2,29 @@
 
 ## Resume here
 
-- Play `m11/mixed-escapes` on #55. Compare full live waves on Open and Outer Gardens with the controlled results below. Check corner escape readability and whether running straight avoids too much pressure. No tuning yet.
+**Next is M11.03b, full-game playtesting.** [#56](https://github.com/Lxamwastaken/CS/pull/56) on `m11/mixed-escapes` is the gameplay baseline for this planning update. Use the newest compatible head containing that work. The [roadmap](ROADMAP.md) gives the order and [design guide](DESIGN.md) explains the intended difficulty curve.
+
+The short controlled trials below suggest movement helps. Every trial survived, so they tell us little about the point where a player must react. Leave density and damage unchanged until full-game evidence identifies the problem. Keep human observations separate from headless measurements.
+
+### M11.03b playtest sheet
+
+1. Start with Vessel and normal health. On Open Gardens, run the perimeter using ordinary turns. Repeat while actively dodging, sliding and jumping. Repeat the pair on Outer Gardens. Keep live spawns, XP, automatic attacks and animations enabled. Use similar picks where possible and note differences. Alternate which strategy goes first.
+2. Compare the first 20 seconds with the controlled trials, then continue into progression. Record hits and arrivals over equal time windows. A player who dies early has a shorter exposure. Report time to death separately. Note any corner with no visible exit.
+3. Once the build clears ordinary packs effortlessly, record the level, weapons and relics. In comparable encounters try standing still, repeating a lap and reacting to warnings. Record the longest safe interval, the first forced move and whether the cue was visible. Continue through the boss and frenzy where possible. Check whether staying after victory is an interesting risk.
+4. Before explaining a shrine to a new player, ask what they think it does and whether they would approach. After the encounter ask what they would do differently. Keep those answers separate from balance data.
+
+| Route and strategy | Window / arrivals | Hits / survival | First forced move and cue | First power spike | Death or exit reason |
+|---|---|---|---|---|---|
+| Open, fixed lap | | | | | |
+| Open, active | | | | | |
+| Outer, fixed lap | | | | | |
+| Outer, active | | | | | |
+
+**Decision after testing.** If a fixed lap stays safe, try M11.04 at unchanged counts. If active players have no readable escape, fix that overlap before adding pressure. If both strategies work only because a strong build deletes ordinary mobs, first check the existing late threats. Document the build and observations before deciding. No target win rate has been established.
+
+### Maintenance alongside playtests
+
+Keep gameplay changes out of cleanup PRs. Start with the empty timer script and hidden player visuals. Preserve the working timer, collision shapes, Thief rig and VesselAttack relay. Check inherited scenes and dynamic references before deleting assets. Split later player, weapon and relic refactors by responsibility and compare behaviour before and after. Avoid broad file moves during live comparisons.
 
 ### M11.03a matched mixed groups
 
@@ -14,6 +36,8 @@ Run `godot --headless --fixed-fps 60 --script res://tests/measure_escapes.gd -- 
 | Open | 1, 1, 0, 3, 1 | 0, 0, 0, 1, 0 | 1392 / 1282 |
 
 Godot 4.8 at 60 Hz. All 20 trials survived all 40 arrivals. Each evasive trial logged 14 jumps and slides and one additional turn. Seed 11 reproduced on repeat. Reduced project used production movement, attack logic, enemy AI, collision geometry and spawn positioning. Simplified presentation, 1.5 s placeholder visitor animations, inert drops and no live spawn selection. Extra distance changes encounters. This measures a route strategy, not the isolated effect of jump timing. Full project, export and human trials remain open.
+
+### Earlier playtest notes
 
 - Play `m11/open-gardens` on #52 via Open Gardens on the title screen. Compare the flat 180 m square with Outer Gardens. Check whether the opening coffin is visible, whether the three shrines are easy to find, and how long a player can safely run straight or circle the perimeter. Keep spawn timing unchanged until measured.
 - Godot 4.8 check_open_gardens.gd passed Enter, four wall rays, corner floors, 400 spawn samples and site data in a reduced fixture using the menu script, course, production collision shapes and base spawner. Stand-ins for art, player and encounter nodes. Verify 1080p menu fit, terrain visuals, live encounters and export in the full project.
@@ -104,7 +128,7 @@ Godot 4.8 reduced fixture used the player, enemy, arrival, course and base spawn
 
 ## Low-overhead workflow
 
-1. Read this file and the next unchecked step. Check the latest relevant GitHub head, new PRs and feedback. Inspect older history only for conflicts or dependencies.
+1. Read this file and the active M11 step in ROADMAP.md. Check the latest relevant GitHub head, new PRs and feedback. Inspect older history only for conflicts or dependencies.
 2. Branch from the newest compatible tested work, including these guides. Use the GitHub connector for remote changes and the complete remote tree as the base. Preserve others’ edits. Leave main untouched. No force-pushes, merges, releases, purchases or usage changes.
 3. Reproduce the baseline, implement one playable step and test its affected systems. For movement, start with these commands from the imported project root.
 

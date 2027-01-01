@@ -4,10 +4,34 @@
 
 This is the direction for future work. [Progress](PROGRESS.md) describes what is playable today.
 
+## Earn the snowball
+
+A new player should struggle to survive. A skilled player should recognize danger sooner, take bigger risks and build enough power to tear through a crowd. Even the strongest build should occasionally need a well-timed move. Judge difficulty by the decisions a player makes under pressure.
+
+| Part of the run | What the player should experience | What to watch |
+|---|---|---|
+| Opening | A vulnerable start with an early chance to change the run. | Did the player choose between safety and a reward before the first upgrade became routine? |
+| Building momentum | A risky detour can bring the first big combination forward. | Which pick changed how they moved or what they could kill? |
+| Snowball | Ordinary packs collapse quickly. The player can take risks that would have killed them earlier. | Can they actually feel and use the advantage they earned? |
+| Boss and frenzy | Keep the damage payoff. Ask the player to read a cue, reposition and attack again. | Could they see a safe response through their own effects? |
+| Encore and Endless | The player chooses how far to push a winning build. | What made them leave, or what finally caught them? |
+
+### Three ways to improve at the game
+
+- **Knowledge.** Give each unfamiliar object a consistent silhouette, sound or marking. Let a player suspect that a shrine is dangerous before they know exactly what it summons. A second encounter should reward what they learned. Never trigger a shrine by walking past it. Show irreversible costs and keep priced offers explicit.
+- **Movement.** A runner holding one direction or repeating the same perimeter lap should eventually have to react. Leave a readable gap, a jumpable wave or a route around danger. Test the escape at base speed. Sliding still risks contact. Give the player breathing room after a successful dodge.
+- **Strategy.** A detour should compete with a plausible safer route. Let the player leave a fight unstarted, postpone the boss where the gate allows it, or risk another round. Ask why they chose that option.
+
+### What must survive a powerful build
+
+Keep ordinary enemies vulnerable to overwhelming damage. Use occasional threats with a clear warning and a counter that still matters when the pack dies quickly. First test the existing Volatile warning and boss pulse with a late build. If those fail, try one new pattern at a time. Avoid scaling health to cancel out the player's damage, unavoidable overlapping attacks and constant hazards that drown out the warning.
+
+Standing still indefinitely or circling without looking should eventually fail under sustained pressure. Short safe windows are a reward. If an attentive player cannot explain what hit them and name a move that would have worked, fix the cue or escape before increasing damage.
+
 ## Decisions that should matter
 
 - **Where do I go?** From a ridge, let the player spot two worthwhile destinations. A fast shortcut should reward skill. A missed jump should offer a way back.
-- **How do I fight?** Keep automatic kunai and add one readable returning crescent blade as a second weapon rhythm. Give positioning, jumping and sliding offensive uses. Try a stolen keeper ability as the first deliberate combat action.
+- **How do I fight?** Keep the kunai and returning crescent readable as separate attack rhythms. Give positioning, jumping and sliding offensive uses. Let the player choose when to release the stolen Tollman wave.
 - **What does this build do differently?** A landing shockwave should make height valuable. Piercing knives should reward lining enemies up. Let exceptional combinations become powerful while keeping other routes viable.
 - **When do I leave?** Let the player weigh another detour against escalating danger. Make the cost of staying visible before they commit.
 
