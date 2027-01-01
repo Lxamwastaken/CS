@@ -18,6 +18,8 @@ func _ready() -> void:
 	$Center/Box/Home/Trial.pressed.connect(_begin_trial)
 	$Center/Box/Home/Outer.visible = not in_run
 	$Center/Box/Home/Outer.pressed.connect(_begin_outer)
+	$Center/Box/Home/Crest.visible = not in_run
+	$Center/Box/Home/Crest.pressed.connect(_begin_crest)
 	if in_run:
 		$Center.offset_right = 0.0
 		start.text = "Resume"
@@ -99,6 +101,9 @@ func _begin_trial() -> void:
 
 func _begin_outer() -> void:
 	get_tree().change_scene_to_file("res://traversal/outer_gardens.tscn")
+
+func _begin_crest() -> void:
+	get_tree().change_scene_to_file("res://traversal/gold_crest.tscn")
 
 func _leave_run() -> void:
 	get_tree().paused = false

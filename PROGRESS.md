@@ -2,8 +2,9 @@
 
 ## Resume here
 
-- Play `m9/landing-control` on [#30](https://github.com/Lxamwastaken/CS/pull/30), which includes #29 and #27. Choose **Outer Gardens** or **Begin run** for the flat comparison.
-- M9.02 corrects the slide baseline and removes repeat airborne jumps. Check timing and wall exits by hand during playtesting. Next terrain step is 9.03.
+- Play **Gold Crest** on `m9/gold-crest` stacked on [#31](https://github.com/Lxamwastaken/CS/pull/31). **Outer Gardens** and **Begin run** still provide the original garden and flat comparisons.
+- Slide north and hold jump at the gold band. The jade path on the right works both ways without jumping. After a miss turn right from the low court. Check whether players can spot the coffin and find the return under pressure. Keep this one ridge until players use it.
+- M9.02 controller feel is still open. Next implementation is 9.04, reproducible reward sites with tested return paths. Keep the opening destination visible.
 - Earlier stack runs from #7 through #27 in numerical order. See [README](README.md) for controls and playtest routes.
 
 ## Evidence and open questions
@@ -24,6 +25,11 @@
 - Buffered hops took 507 and 286 ticks. Late jumps matched sprint. The 65 ms landing window rewards the first four physics ticks. Keep the 31 m/s limit just above the ×5 downhill launch.
 - Human check needed on keyboard and controller. Can you consistently time the hop, exit a garden wall and recover from a missed ridge without fighting the camera?
 
+## M9.03 evidence
+
+- Godot 4.8 at 60 Hz, project and Windows Desktop PCK. The camera frustum and collision ray cleared the opening coffin. With waves disabled, keyboard routes including stop/turn waits took 320 ticks via the jump, 628 walking, 647 recovering after a miss and 178 jumping with Swift Feet ×5. The walk back reached spawn. These are scripted checks, not live combat times.
+- Slide, High Road and Outer Gardens passed from source. Visual readability, live pressure and native Windows play still need a person.
+
 ## Low-overhead workflow
 
 1. Read this file and the next unchecked step. Check the latest relevant GitHub head, new PRs and feedback. Inspect older history only for conflicts or dependencies.
@@ -31,6 +37,7 @@
 3. Reproduce the baseline, implement one playable step and test its affected systems. For movement, start with these commands from the imported project root.
 
 ```sh
+godot --headless --fixed-fps 60 --script res://tests/check_gold_crest.gd
 godot --headless --fixed-fps 60 --script res://tests/check_speed_compare.gd
 godot --headless --fixed-fps 60 --script res://tests/check_momentum.gd
 godot --headless --fixed-fps 60 --script res://tests/check_slide.gd
@@ -41,4 +48,3 @@ godot --headless --fixed-fps 60 --script res://tests/check_outer_gardens.gd
 4. Run broader regression and export checks at milestones or for changes spanning systems. Keep test failures visible. Describe missing hardware or blocked checks accurately.
 5. Include the checklist and handoff update in the feature PR. Verify the remote base, head and file list. Record the verified link here or in the next handoff. Keep this file short by replacing stale status.
 6. Report the PR, branch to play, tests and one human playtest question. If blocked, preserve the next step and explain the blocker. Skip empty PRs.
-
