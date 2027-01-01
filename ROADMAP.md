@@ -34,7 +34,7 @@ Keep the existing Outer Gardens route available for comparison. Build the experi
 - [x] 03 Stolen powers. Equip the Tollman wave after an earned keeper defeat in [#43](https://github.com/Lxamwastaken/CS/pull/43). Make replacement explicit and bound the active cooldown.
 - [x] 04 Multiple stages. Carry the build into Outer Gardens in [#44](https://github.com/Lxamwastaken/CS/pull/44), reset local encounters, and keep the next-region choice explicit.
 - [x] 05 Boss mechanics. Add one readable pulse and repositioning window in [#45](https://github.com/Lxamwastaken/CS/pull/45). Compare grounded and moving responses before adding another pattern.
-- [ ] 06 Elite modifiers. Start with one clearly visible modifier and an obvious counter.
+- [x] 06 Elite modifiers. Add the visible Volatile modifier and move-away counter in [#46](https://github.com/Lxamwastaken/CS/pull/46).
 - [ ] 07 Character selection. Prove a second character changes movement and combat choices.
 - [ ] 08 Permanent unlocks. Reward specific feats with new options and verify saved progress survives updates.
 - [ ] 09 Visible progression. Reflect equipment on the character without hiding enemy warnings.

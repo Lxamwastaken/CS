@@ -124,3 +124,8 @@ godot --headless --fixed-fps 60 --script res://tests/check_outer_gardens.gd
 
 - Added a final-boss radial pulse with a 0.9 s expanding warning, 5 m radius, 30 damage and grounded-only resolution. Jumping or moving outside the ring is the intended counter; the pulse has a 4.5 s cooldown and short recovery.
 - Added `check_boss_attack.gd` for telegraph bounds, activation, one grounded hit and recovery state. Full Godot/export execution remains pending until the complete remote tree is available; human playtest must compare standing, sprinting and jump responses against the same boss.
+
+## M10.06 evidence
+
+- Added Volatile elites after 2:00 on every eighth arrival. An orange ring and `VOLATILE` marker identify them; killing one detonates for 20 damage within 3.5 m. Moving away is the explicit counter, and ordinary enemies keep their existing stats.
+- Added `check_elite_modifier.gd` for marker visibility, safe-distance avoidance and one nearby detonation. Full Godot/export execution remains pending until the complete remote tree is available; human playtest must judge whether the marker reads in dense waves and whether the blast creates movement decisions.
