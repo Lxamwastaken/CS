@@ -2,6 +2,8 @@
 
 ## Resume here
 
+- `m11/perimeter-baseline` on #53 adds a controlled chase benchmark. Keep Open Gardens and Outer Gardens available. Next, repeat with normal HP, weapons and mixed waves. Log survival and whether changing direction, jumping or sliding avoids hits at equal spawn counts. Check live corner escapes before tuning density.
+
 - Play `m11/open-gardens` on #52 via Open Gardens on the title screen. Compare the flat 180 m square with Outer Gardens. Check whether the opening coffin is visible, whether the three shrines are easy to find, and how long a player can safely run straight or circle the perimeter. Keep spawn timing unchanged until measured.
 - Godot 4.8 check_open_gardens.gd passed Enter, four wall rays, corner floors, 400 spawn samples and site data in a reduced fixture using the menu script, course, production collision shapes and base spawner. Stand-ins for art, player and encounter nodes. Verify 1080p menu fit, terrain visuals, live encounters and export in the full project.
 
@@ -13,6 +15,19 @@
 - Earlier stack runs from #7 through #27 in numerical order. See [README](README.md) for controls and playtest routes.
 
 ## Evidence and open questions
+
+### M11.02 perimeter baseline
+
+Run `godot --headless --fixed-fps 60 --script tests/measure_perimeter.gd`. Start at the midpoint of the south edge, turn four metres inside each wall, and return to the start using movement actions only. Spawn two ordinary guards per second using the production spawn position function. Disable attacks and give the runner 10,000 HP to finish even after potentially lethal contact. Count HP decreases after the normal invulnerability window. A corner hit is within 12 m of both walls.
+
+| Map | First turn | Lap | Hits per seed (11, 22, 33, 44, 55) | Corner hits | Hits/min |
+| --- | ---: | ---: | --- | ---: | ---: |
+| Outer Gardens | 4.93 s | 39.62 s | 7, 8, 6, 9, 11 | 12 of 41 | 12.4 |
+| Open Gardens | 9.60 s | 76.88 s | 18, 21, 10, 15, 12 | 9 of 76 | 11.9 |
+
+Median first contact was 4.25 s on both maps. Two Outer runs reached the first turn untouched. No Open run did. Longer laps accumulated more guards (154 vs 80). Five paired seeds cannot establish a balance difference or safe kiting. Test whether a deliberate escape beats holding direction before increasing pressure.
+
+Godot 4.8 reduced fixture used the player, enemy, arrival, course and base spawner scripts with production collision shapes and input actions. Art, weapons and encounter dependencies were simplified. These are contact measurements, not normal survival times. Full game and export still need verification.
 
 - M10.11 makes the existing repeatable encore explicit. After the first encore, choose numbered 60-second rounds or leave at results. Existing spawn limits and elapsed HP growth remain. Godot 4.8 check_endless.gd passed 100 accelerated loops with Enter, a final enemy gate and retry in a reduced scene using the real run manager and results script, placeholder player and no art or live spawner. Full combat and export pending.
 
