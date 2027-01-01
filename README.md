@@ -6,20 +6,26 @@ A single-player 3D survival roguelike built in Godot 4 with GDScript. Race throu
 
 [Run the project](#run-the-project) · [Controls](#controls) · [Roadmap](ROADMAP.md) · [Design](DESIGN.md) · [Test results](PROGRESS.md) · [Earlier milestones](MILESTONES.md)
 
-This is a solo learning project. This page describes the development branch including the Sunfall Vale environment experiment. The default branch and [Windows releases](https://github.com/Lxamwastaken/CS/releases) may trail it.
+This is a solo learning project. This page describes the development branch with Sunfall Vale as the main run. The default branch and [Windows releases](https://github.com/Lxamwastaken/CS/releases) may trail it.
 
 ## Run the project
 
-1. Check out the development branch you want to play. For the new landscape use [m11/sunfall-vale](https://github.com/Lxamwastaken/CS/tree/m11/sunfall-vale).
+1. Check out the development branch you want to play. Use the latest compatible branch in [the handoff](PROGRESS.md).
 2. Install the standard [Godot editor](https://godotengine.org/download/). Development checks use Godot 4.8. The project declares Godot 4.7 and Forward+.
 3. Import [project.godot](project.godot), let the assets finish importing and press **F5**.
 4. Pick **Vessel** for the baseline or **Swift Vessel** for faster movement and higher jumps at the cost of health and damage. Clearing the frenzy unlocks **Lookout**, which trades throw frequency for range.
 
-## Choose a route
+## Begin run
+
+Choose Begin run to enter Sunfall Vale. The first coffin is free. Timed coffins cost 40 gold. Find the gate beyond the southern crown and press E to summon the boss.
+
+### Internal comparisons
+
+Launch with `godot -- --comparison-routes` to expose the following routes for testing.
 
 | Title menu | What to try |
 |---|---|
-| **Begin run** | The original flat 60 × 60 m arena. Learn the basic combat loop. |
+| **Spillway Gardens** | The original flat 60 × 60 m arena. Learn the basic combat loop. |
 | **High Road** | A raised causeway and a faster opening. Slide downhill and jump at the gold stripe. |
 | **Outer Gardens** | A 96 × 96 m course with terraces, shortcuts and three optional keeper encounters. |
 | **Gold Crest** | Choose a ridge shortcut or a walking route. Spend gold at timed coffins and decide when to summon the boss at the south gate. The layout seed covers sites only. |
@@ -30,9 +36,9 @@ This is a solo learning project. This page describes the development branch incl
 
 Collect jade for XP and choose charms as you level. Sweep adds one target per pick. Coffins offer relics that can change how your weapons and movement work together. Defeat a Tollman to earn a shockwave you can trigger yourself.
 
-The boss normally arrives at eight minutes. On Gold Crest you summon it yourself and overtime pressure rises if you wait. Defeating the boss grants five picks and starts a 300-enemy frenzy. Clear the remaining enemies to win.
+In Sunfall Vale and Gold Crest you summon the boss yourself and overtime pressure rises if you wait. Defeating the boss grants five picks and starts a 300-enemy frenzy. Clear the remaining enemies to win.
 
-From victory you can leave, play again or choose **Stay for more** for a 60-second encore. Clear that wave to opt into numbered Endless rounds, one at a time. **Enter Outer Gardens** carries your build forward when you are on another route. Results track the route, damage sources, discovered relics and lethal hit.
+From victory you can leave, play again or choose **Stay for more** for a 60-second encore. Clear that wave to opt into numbered Endless rounds, one at a time. Internal comparison routes retain the Outer Gardens transfer where available. Results track the route, damage sources, discovered relics and lethal hit.
 
 ## Controls
 
@@ -41,7 +47,7 @@ From victory you can leave, play again or choose **Stay for more** for a 60-seco
 | WASD / mouse | Move relative to the camera / look around |
 | Shift while moving | Slide. Contact still hurts. |
 | Space | Tap for a short hop or hold for height. Jump during a slide to carry speed. |
-| E | Open a marked coffin, challenge a keeper or use the Gold Crest boss gate |
+| E | Open a marked coffin, challenge a keeper or use the south boss gate |
 | Q | Release the equipped Tollman wave when ready |
 | Click, 1–3 or arrows and Enter | Select an upgrade |
 | Esc | Pause or resume |

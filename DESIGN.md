@@ -6,7 +6,7 @@ This is the direction for future work. [Progress](PROGRESS.md) describes what is
 
 ## Earn the snowball
 
-A new player should struggle to survive. A skilled player should recognize danger sooner, take bigger risks and build enough power to tear through a crowd. Even the strongest build should occasionally need a well-timed move. Judge difficulty by the decisions a player makes under pressure.
+A new player should struggle to survive. A skilled player should recognize danger sooner, take bigger risks and build enough power to tear through a crowd. Exceptional Endless builds can earn sustained safety. Judge difficulty by the decisions a player makes under pressure.
 
 | Part of the run | What the player should experience | What to watch |
 |---|---|---|
@@ -28,7 +28,9 @@ Keep ordinary enemies vulnerable to overwhelming damage. Use occasional threats 
 
 Endless rounds may become safely AFK after a build has earned overwhelming power. Treat that as a late-run reward while measuring swarm frame time before moving the same density into early stages.
 
-Standing still indefinitely or circling without looking should eventually fail under sustained pressure. Short safe windows are a reward. If an attentive player cannot explain what hit them and name a move that would have worked, fix the cue or escape before increasing damage.
+Sunfall Vale is the single player-facing map. Keep comparison scenes accessible for tests. Prioritize pressure from surrounding crowds and recovery between swarms. Keep health, damage, special attacks and Endless balance fixed during pacing experiments.
+
+Before the snowball, standing still indefinitely or circling without looking should eventually fail under sustained pressure. Short safe windows are a reward. If an attentive player cannot explain what hit them and name a move that would have worked, fix the cue or escape before increasing damage.
 
 ## Decisions that should matter
 

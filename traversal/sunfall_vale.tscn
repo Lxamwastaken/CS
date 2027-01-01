@@ -5,7 +5,20 @@
 
 [ext_resource type="PackedScene" path="res://GroveColour/GroveColour/Nature/GroveTree.tscn" id="3_tree"]
 
+[ext_resource type="Script" path="res://traversal/boss_gate.gd" id="4_gate"]
+[ext_resource type="FontFile" path="res://ui/type/Fraunces_700Bold.ttf" id="5_font"]
+
+[ext_resource type="Script" path="res://traversal/vale_layout.gd" id="6_layout"]
+
 [node name="SunfallVale" instance=ExtResource("1_run")]
+script = ExtResource("6_layout")
+region_name = "Sunfall Vale"
+
+[node name="Spawner" parent="."]
+gate_required = true
+
+[node name="RunManager" parent="."]
+gold_enabled = true
 
 [node name="Player" parent="."]
 position = Vector3(0, 6.7, 26)
@@ -108,3 +121,23 @@ scale = Vector3(2.3, 2.3, 2.3)
 position = Vector3(-85, 0, -43)
 rotation = Vector3(0, 0.00, 0)
 scale = Vector3(1.6, 1.6, 1.6)
+
+[node name="BossGate" type="Node3D" parent="."]
+position = Vector3(0, 0, 69)
+script = ExtResource("4_gate")
+
+[node name="Guide" type="CanvasLayer" parent="BossGate"]
+
+[node name="Marker" type="Label" parent="BossGate/Guide"]
+visible = false
+offset_left = 44.0
+offset_top = 80.0
+offset_right = 372.0
+offset_bottom = 118.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.71, 1, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.12, 0.14, 1)
+theme_override_constants/outline_size = 7
+

@@ -15,8 +15,10 @@ func _test() -> void:
 	change_scene_to_file("res://ui/menu/title.tscn")
 	await scene_changed
 	await process_frame
-	var button: Button = current_scene.get_node("Menu/Center/Box/Home/Vale")
-	button.grab_focus()
+	var button: Button = current_scene.get_node("Menu/Center/Box/Home/Start")
+	_check(button.has_focus(), "Default title focus")
+	for route in ["Trial", "Vale", "Outer", "OpenGardens", "Crest"]:
+		_check(not button.get_parent().get_node(route).visible, "Hidden comparison " + route)
 	for down in [true, false]:
 		var key := InputEventKey.new()
 		key.keycode = KEY_ENTER
@@ -26,6 +28,13 @@ func _test() -> void:
 	var course = current_scene.get_node("Course")
 	var player: Player = current_scene.get_node("Player")
 	var waves = current_scene.get_node("Spawner")
+	_check(current_scene.scene_file_path == "res://traversal/sunfall_vale.tscn", "Enter starts Vale")
+	_check(waves.gate_required and current_scene.has_node("BossGate"), "Manual gate")
+	var loot = current_scene.get_node("Relics")
+	_check(loot.site_rng != null and loot.chests.size() == 1 and loot._shops.is_empty(), "Free opening")
+	_check(loot.run.gold_enabled and loot.regions.size() == 6, "Gold economy")
+	loot._place(0)
+	_check(loot._shops.size() == 1, "Priced timed coffin")
 	waves.timer.stop()
 	await physics_frame
 	var space := player.get_world_3d().direct_space_state
@@ -74,5 +83,26 @@ func _test() -> void:
 		await physics_frame
 	var travel := spawn.z - player.global_position.z
 	_check(travel > 20 and player.is_on_floor(), "Downhill run")
+	for action in ["move_forward", "slide"]:
+		Input.action_release(action)
+	var gate = current_scene.get_node("BossGate")
+	player.global_position = gate.global_position + Vector3.UP
+	player.velocity = Vector3.ZERO
+	for tick in 30:
+		await physics_frame
+	_check(gate.discovered and not waves.boss_spawned, "Discovery is passive")
+	for down in [true, false]:
+		var summon := InputEventKey.new()
+		summon.physical_keycode = KEY_E
+		summon.keycode = KEY_E
+		summon.pressed = down
+		Input.parse_input_event(summon)
+		Input.flush_buffered_events()
+		await physics_frame
+		await physics_frame
+	_check(waves.boss_spawned, "E summons boss")
 	print("Sunfall Vale failures: ", failures, "  max grade: ", steepest, "  travel: ", travel)
+	player.get_node("Steps").stop()
+	current_scene.queue_free()
+	await process_frame
 	quit(1 if failures else 0)

@@ -6,6 +6,11 @@ Each checkbox is a proposed playable change. Split large items into testable ste
 
 ## M11 · Difficulty, discovery and survival
 
+**Sunfall Vale is the primary run.** Keep alternate landscapes for internal comparisons.
+- [x] [Unify the Vale run](https://github.com/Lxamwastaken/CS/pull/62). Start, gold, timed shops, seeded shrine sites and a voluntary south gate.
+- [ ] Verify repeat Crescent attacks, rapid kunai in live crowds and upgrade accounting. Play through the gate, five picks, frenzy and Endless on Vale.
+- [ ] After matched baselines, compare alternating swarms and recovery in the first five minutes on Vale before interception or special attack tuning. Preserve Endless.
+
 **Active work starts here.** Follow the first open M11 step. M9 and M10 below retain outstanding playtests. Keep routine cleanup in separate PRs so it cannot change the comparison. The aim is a hard opening, an earned snowball and late threats that still demand attention.
 
 - [x] 01 [Open Gardens](https://github.com/Lxamwastaken/CS/pull/53). Add a flat 180 × 180 m comparison route.
@@ -13,9 +18,9 @@ Each checkbox is a proposed playable change. Split large items into testable ste
 - [x] 03a [Controlled mixed waves](https://github.com/Lxamwastaken/CS/pull/56). Compare starter weapons and normal HP with matched groups. All 20 short trials survived. See [test limitations](PROGRESS.md).
 - [x] 03b preparation. Add the opt-in 20-second playtest recorder and keyboard check. See `tests/record_baseline.gd`.
 - [x] 03c Swarm-load probe. Add `measure_swarm_load.gd` for 100, 250 and 500 live enemies without changing spawn budgets.
-- [x] 03d [Kunai visual continuity](https://github.com/Lxamwastaken/CS/pull/61). Keep thrown kunai visible at 250, 100, 92, 50, 20 and 10 ms intervals without changing damage or timer cadence. Verify with `tests/check_kunai_visual_continuity.gd` in dense crowds.
+- [ ] 03d [Kunai visual continuity](https://github.com/Lxamwastaken/CS/pull/61). Keep thrown kunai visible at 250, 100, 92, 50, 20 and 10 ms intervals without changing damage or timer cadence. Verify with `tests/check_kunai_visual_continuity.gd` in dense crowds.
 - [ ] 03b **Full-game baseline.** Use the paired runs in [the handoff](PROGRESS.md) with live spawns, real animations, XP and weapons. Include a late build. Identify the first forced dodge and longest safe stretch before changing timing or density.
-- [ ] 04 **Interception.** On Open Gardens, redirect a few existing arrivals ahead of sustained travel. Telegraph the approach and leave a gap. Compare holding course, turning and jumping at equal spawn counts. Reject immediate contact spawns and trapped corners.
+- [ ] 04 **Interception.** On Sunfall Vale, redirect a few existing arrivals ahead of sustained travel. Telegraph the approach and leave a gap. Compare holding course, turning and jumping at equal spawn counts. Reject immediate contact spawns and trapped corners.
 - [ ] 05 **Directional swarms.** Try one clearly signalled flank followed by a lull. Compare it with steady pressure at the same total count. Retain it only if players change their route and can explain why.
 - [ ] 06 **Escape routes.** Test edges, all four corners and overlapping keeper attacks at starter speed. Verify a visible exit without a rare upgrade. Check that an experienced player can exploit momentum to take a faster line.
 - [ ] 07 **Crowd cost.** Measure frame times, memory and active enemy counts during the same route, frenzy and repeated Endless rounds. Profile before raising the cap. Recheck controls and warnings under load.
