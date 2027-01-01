@@ -6,6 +6,7 @@ const FLOOR_GRACE := 0.08
 const SLIDE_TIME := 0.35
 const MAX_TRAVERSAL_SPEED := 31.0
 const WALL_JUMP_COOLDOWN := 0.16
+const BUNNY_HOP_BOOST := 1.12
 const RECOVERY_DELAY := 5.0
 const RECOVERY_RATE := 2
 const SlidePose := preload("res://player/slide_pose.gd")
@@ -112,9 +113,9 @@ func _physics_process(delta: float) -> void:
 		sliding = _slide_left > 0.0 and is_on_floor()
 	elif is_on_floor():
 		var acceleration := 118.0 if planar.dot(wish) >= 0.0 else 175.0
-		if _jump_buffer > 0.0 and planar.length() > speed:
-			# A well-timed landing jump keeps the previous stride.
-			planar = _steer_air(planar, wish, delta)
+		if _jump_buffer > 0.0 and planar.length() >= speed * 0.98:
+			# A clean landing jump rewards the timing with a small, capped burst.
+			planar = _steer_air(planar, wish, delta) * BUNNY_HOP_BOOST
 		else:
 			planar = planar.move_toward(wish * speed, acceleration * delta)
 	else:

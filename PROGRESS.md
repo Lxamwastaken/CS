@@ -19,7 +19,7 @@
 ## M9.01 evidence
 
 - Godot 4.8 at fixed 60 Hz. Flat launch speeds measured 14.4 m/s with the base route and 26.4 m/s after five Swift Feet upgrades. Downhill launches preserved 20.25 m/s and 30.98 m/s respectively. Nine additional Swift Feet upgrades capped the launch at 31 m/s.
-- `check_momentum.gd` uses actual input actions to compare flat, uphill and downhill launches, Swift Feet stacking, wall-jump redirection and the cap. `check_slide.gd` and `check_high_road.gd` remain green.
+- On a matched 44 m route, timed hops took 283 frames, repeated sliding 288 and sprinting 296. `check_momentum.gd` uses actual input actions to compare flat, uphill and downhill launches, Swift Feet stacking, wall-jump redirection and the cap. `check_speed_compare.gd` asserts hops beat both baselines.
 - Human playtest still needed for whether bunny hops feel faster than slide or dash spam, whether the cap feels too low, and whether wall-jump timing reads on the garden walls.
 
 ## Low-overhead workflow
