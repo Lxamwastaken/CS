@@ -46,4 +46,5 @@ Keep the existing Outer Gardens route available for comparison. Build the experi
 ## M11 — Swarm movement experiments
 
 - [x] 01 Open Gardens. Add a flat 180 × 180 m comparison with local spawns, coffins and voluntary shrines. Run check_open_gardens.gd.
-- [ ] 02 Compare escape routes and uninterrupted straight runs against Outer Gardens before changing swarm behaviour. Check the perimeter and all four corners under live pressure.
+- [x] 02 Compare straight runs and four perimeter turns against Outer Gardens under controlled guard pursuit. See `tests/measure_perimeter.gd` and PROGRESS.md.
+- [ ] 03 Verify live mixed-wave escapes on both maps with normal HP and attacks. Compare uninterrupted movement with deliberate evasive inputs at equal spawn counts before tuning swarm behaviour.
