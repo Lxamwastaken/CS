@@ -4,6 +4,8 @@ extends CharacterBody3D
 const JUMP_BUFFER := 0.12
 const FLOOR_GRACE := 0.08
 const SLIDE_TIME := 0.35
+const RECOVERY_DELAY := 5.0
+const RECOVERY_RATE := 2
 const SlidePose := preload("res://player/slide_pose.gd")
 
 @export var speed: float = 9.0
@@ -36,6 +38,8 @@ var _jump_buffer := 0.0
 var _floor_grace := 0.0
 var _slide_direction := Vector3.ZERO
 var _bank_speed := 0.0
+var recovering := false
+var _recovery_time := 0.0
 
 func _ready() -> void:
 	add_child(SlidePose.new())
@@ -59,6 +63,7 @@ func _physics_process(delta: float) -> void:
 	_check_contact()
 	if health <= 0:
 		return
+	_recover(delta)
 	var axes := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var wish := Vector3(axes.x, 0.0, axes.y).rotated(Vector3.UP, view_yaw)
 	var planar := Vector3(velocity.x, 0.0, velocity.z)
@@ -140,9 +145,25 @@ func _check_contact() -> void:
 			return
 
 
-func take_damage(amount: int) -> void:
-	if health <= 0 or (_run and not _run.running):
+func _recover(delta: float) -> void:
+	if health >= max_health or (_run and not _run.running):
 		return
+	_recovery_time += delta
+	# Keep partial points between ticks. Ignore rounding noise at whole HP.
+	var points := floori(_recovery_time * RECOVERY_RATE + 0.000001)
+	if points <= 0:
+		return
+	_recovery_time -= float(points) / RECOVERY_RATE
+	health = mini(max_health, health + points)
+	recovering = health < max_health
+	health_changed.emit(health, max_health)
+
+
+func take_damage(amount: int) -> void:
+	if amount <= 0 or health <= 0 or (_run and not _run.running):
+		return
+	_recovery_time = -RECOVERY_DELAY
+	recovering = false
 	health = maxi(0, health - amount)                # subtract, but never go below 0 (maxi)
 	health_changed.emit(health, max_health)
 	invuln_timer.start()        # begin the cooldown

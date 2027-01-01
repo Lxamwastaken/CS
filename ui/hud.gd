@@ -7,12 +7,12 @@ extends CanvasLayer
 @onready var remaining_label: Label = $RemainingLabel
 @onready var health_bar: ProgressBar = $HealthBar
 @onready var health_text: Label = $HealthBar/HealthText
+@onready var player := get_tree().get_first_node_in_group("player") as Player
 var run: RunManager
 var _pulse: Tween
 var _second := -1
 
 func _ready() -> void:
-	var player := get_tree().get_first_node_in_group("player") as Player
 	player.xp_changed.connect(_on_xp_changed)
 	player.health_changed.connect(_on_health_changed)
 	_on_health_changed(player.health, player.max_health)
@@ -37,6 +37,8 @@ func _on_health_changed(current: int, maximum: int) -> void:
 	health_text.text = "%d / %d HP" % [current, maximum]
 	if current > 0 and current * 4 <= maximum:
 		health_text.text += "   LOW"
+	if player.recovering:
+		health_text.text += "   +%d/s" % Player.RECOVERY_RATE
 
 func _process(_delta: float) -> void:
 	if int(run.elapsed) != _second:
