@@ -58,7 +58,7 @@ func _update_threat() -> void:
 		var seconds := ceili(run.encore_duration - run.encore_elapsed)
 		threat_label.text = phase + ("  /  %d s" % seconds if seconds > 0 else "  /  CLEAR THE WAVE")
 	elif run.frenzy:
-		threat_label.text = "FRENZY  /  %d LEFT" % (run.frenzy_total - run.frenzy_spawned)
+		threat_label.text = "FRENZY  /  %d LEFT" % run.frenzy_spawns_left()
 	elif waves.boss_spawned:
 		threat_label.text = "BOSS ACTIVE"
 	elif waves.gate_required and run.elapsed >= run.boss_time:
@@ -82,7 +82,7 @@ func _process(_delta: float) -> void:
 		clock.text = run.clock_text()
 	if run.frenzy:
 		remaining_label.visible = true
-		var left := run.frenzy_total - run.frenzy_spawned + get_tree().get_node_count_in_group("enemies")
+		var left := run.frenzy_spawns_left() + get_tree().get_node_count_in_group("enemies")
 		remaining_label.text = "Frenzy   /   %d left" % left
 	elif run.encore:
 		remaining_label.visible = false
