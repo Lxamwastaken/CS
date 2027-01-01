@@ -69,7 +69,7 @@ Press **Esc** to pause or resume. Leaving a run from the pause menu asks for con
 
 ### High Road movement playtest
 
-Choose **High Road** on the title screen to try the raised causeway with the same enemies and upgrades. **Begin run** keeps the flat court. **Try again** keeps your choice.
+Choose **High Road** on the title screen to try the raised causeway and faster opening. **Begin run** keeps the flat court. **Try again** keeps your choice.
 
 1. Face straight ahead. Hold **W + Shift** down the arrows, then press and hold **Space** on the gold stripe. Aim for the turquoise edge across the gap.
 2. Release Space in flight and press it again just before landing to carry your speed into the next jump.
@@ -81,7 +81,20 @@ Try both routes with a pack on your heels before level 20. If repeating the same
 
 After importing the project, run `godot --headless --fixed-fps 60 --script res://tests/check_high_road.gd` from the project root to check traversal, pursuit, pickups and retry.
 
-**Controls** (may change as the game is built)
+### High Road pacing
+
+| Starting values | Begin run | High Road |
+|---|---:|---:|
+| Seconds between throws | 0.48 | 0.40 |
+| Opening spawn interval after the first arrival | 1.30 s | 1.05 s |
+| First three XP costs | 5, 11, 14 | 3, 4, 5 |
+| Total XP to reach level 20 | 662 | 273 |
+
+On High Road, levels 2–4 always offer Sharper Hits or Sweep alongside the other choices. Each Sweep adds one target. The XP cost rises more steeply after levels 10 and 20 to leave room for combat in the late waves. The eight-minute boss, its five picks and the final frenzy use the same rules on both maps.
+
+Run `godot --headless --fixed-fps 60 --script res://tests/check_pace.gd` to check both modes, the opening attacks and the boss reward.
+
+### Controls
 
 | Key | Action |
 |---|---|

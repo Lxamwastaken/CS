@@ -35,7 +35,12 @@ var _duration := 0.0
 
 func _ready() -> void:
 	# The spawner already applied its growth curve. Raise only the opening floor.
-	max_health = maxi(max_health, opening_hp)
+	# High Road's faster timer can fit one more throw before impact.
+	# Give that opening one extra base hit without multiplying late HP.
+	var minimum := opening_hp
+	if target is Player and (target as Player).quick_start:
+		minimum += 10
+	max_health = maxi(max_health, minimum)
 	super._ready()
 	add_to_group(&"pursuit_visitors")
 	died.connect(_cancel)
