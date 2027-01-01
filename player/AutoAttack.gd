@@ -1,6 +1,8 @@
 class_name AutoAttack
 extends Node3D
 
+signal volley_landed(hits: Array[Enemy])
+
 @export var damage: int = 10
 @export var attack_range: float = 8.0
 @export var targets: int = 1
@@ -83,7 +85,9 @@ func _attack() -> void:
 	volley = []
 	for i in range(hits.size() - 1, -1, -1):
 		var enemy := hits[i]
-		if not _can_target(enemy):
+		# A relic can kill a locked target mid-flight. A freed object cannot
+		# even be passed to a function typed as Enemy.
+		if not is_instance_valid(enemy) or not _can_target(enemy):
 			hits.remove_at(i)
 	if hits.is_empty():
 		focus = null
@@ -96,5 +100,6 @@ func _attack() -> void:
 		var next := _nearest(1)
 		focus = null if next.is_empty() else next[0]
 	$ThrowingKnives.call("land", hits, hits.size())
+	volley_landed.emit(hits)
 	hit_sound.pitch_scale = randf_range(0.94, 1.09)
 	hit_sound.play()

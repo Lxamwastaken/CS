@@ -1,27 +1,35 @@
 extends CanvasLayer
 
 signal charm_picked(upgrade: Upgrade)
+signal relic_picked(id: int)
 
 const Charm := preload("res://ui/charm.gd")
+const RelicCard := preload("res://relics/card.gd")
 
 @export var pool: Array[Upgrade] = []
 @export var choices: int = 3
 
 @onready var buttons: HBoxContainer = $Center/Box/Buttons
 @onready var heading: Label = $Center/Box/Header/Level
+@onready var title: Label = $Center/Box/Title
 
 var player: Player
 var pending: int = 0
 var _choosing_level: int
+var choosing_relic := false
 
 func _ready() -> void:
 	visible = false
 	player = get_tree().get_first_node_in_group("player") as Player
 	player.leveled_up.connect(_on_leveled_up)
 	player.died.connect(_cancel_choices)
+	var run := get_tree().get_first_node_in_group(&"run_manager") as RunManager
+	if run:
+		run.run_won.connect(_cancel_choices)
 
 func _cancel_choices() -> void:
 	pending = 0
+	choosing_relic = false
 	hide()
 
 func _add_button(upgrade: Upgrade) -> void:
@@ -34,7 +42,8 @@ func _on_leveled_up(level: int) -> void:
 	pending += 1
 	if pending == 1:
 		_choosing_level = level
-		_show_choices()
+		if not choosing_relic:
+			_show_choices()
 
 func _roll_choices(for_level: int) -> Array[Upgrade]:
 	var options: Array[Upgrade] = pool.duplicate()
@@ -49,13 +58,39 @@ func _roll_choices(for_level: int) -> Array[Upgrade]:
 				break
 	return options.slice(0, choices)
 
-func _show_choices() -> void:
+func _clear_buttons() -> void:
 	for child in buttons.get_children():
 		buttons.remove_child(child)
 		child.queue_free()
+
+func offer_relics(options: Array[int], ranks: Array[int]) -> void:
+	choosing_relic = true
+	_clear_buttons()
+	for id in options:
+		var card := RelicCard.new()
+		card.setup_relic(id, ranks[id] + 1, buttons.get_child_count())
+		card.pressed.connect(_pick_relic.bind(id))
+		buttons.add_child(card)
+	heading.text = "ANCIENT CHEST"
+	title.text = "Choose a relic"
+	_open()
+
+func _pick_relic(id: int) -> void:
+	if not choosing_relic:
+		return
+	choosing_relic = false
+	relic_picked.emit(id)
+	_continue()
+
+func _show_choices() -> void:
+	_clear_buttons()
 	for option in _roll_choices(_choosing_level):
 		_add_button(option)
 	heading.text = "LEVEL  %d" % _choosing_level
+	title.text = "Choose a charm"
+	_open()
+
+func _open() -> void:
 	visible = true
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -71,13 +106,16 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		(buttons.get_child(slot) as BaseButton).pressed.emit()
 
 func _on_picked(upgrade: Upgrade) -> void:
-	if not visible or pending <= 0:
+	if not visible or choosing_relic or pending <= 0:
 		return
 	player.apply_upgrade(upgrade)
 	charm_picked.emit(upgrade)
 	pending -= 1
+	_choosing_level += 1
+	_continue()
+
+func _continue() -> void:
 	if pending > 0:
-		_choosing_level += 1
 		_show_choices()
 		return
 	visible = false

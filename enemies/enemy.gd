@@ -6,6 +6,7 @@ const Arrival := preload("res://enemies/arrival.gd")
 
 @export var speed: float = 4.0
 @export var target: Node3D
+var lure: Node3D
 @export var fall_acceleration: float = 75.0
 @export var stop_distance: float = 0.9
 @export var max_health: int = 30
@@ -30,7 +31,8 @@ func _physics_process(delta: float) -> void:
 		return
 	if target == null or not target.is_inside_tree():
 		return
-	var direction: Vector3 = target.global_position - global_position # arrow pointing from this enemy to the target
+	var goal := lure if is_instance_valid(lure) else target
+	var direction: Vector3 = goal.global_position - global_position
 	direction.y = 0.0             # stay on the ground, don't fly up at the player
 	if direction.length_squared() > 0.0001:
 		pivot.look_at(pivot.global_position + direction, Vector3.UP)
@@ -86,6 +88,7 @@ func take_damage(amount: int) -> void:
 	_show_damage(amount)
 	if health == 0:
 		died.emit()
+		get_tree().call_group(&"relics", &"on_enemy_defeated", self)
 		_drop_gem()
 		queue_free()
 

@@ -1,0 +1,145 @@
+extends Node3D
+## Timed gold chests and two visitor drops share the same run-local inventory.
+const Relic := preload("res://relics/relic.gd")
+const Effects := preload("res://relics/effects.gd")
+const Choices := preload("res://ui/level_up.gd")
+const Visitor := preload("res://Pursuit/visitor.gd")
+const Shrines := preload("res://traversal/shrines/shrines.gd")
+const SITES := [Vector2(-3, 22), Vector2(16, -1), Vector2(-16, -20),
+		Vector2(14, 17), Vector2(-11, 3), Vector2(18, -14)]
+const ELITE_TIMES := [120, 300]
+const REACH := 2.7
+
+@onready var run: RunManager = $"../RunManager"
+@onready var player: Player = $"../Player"
+@onready var choices: Choices = $"../level_up"
+@onready var course := get_tree().get_first_node_in_group(&"course") as HighRoad
+@onready var effects: Effects = $Effects
+@onready var prompt: Label = $Guide/Nearest
+@onready var inventory: HBoxContainer = $Guide/Inventory
+var chests: Array[MeshInstance3D] = []
+var _sites := SITES.duplicate()
+var _drops := 0
+var _rng := RandomNumberGenerator.new()
+
+func _ready() -> void:
+	choices.relic_picked.connect(_equip)
+	run.run_won.connect(prompt.hide)
+	player.died.connect(prompt.hide)
+
+func _physics_process(_delta: float) -> void:
+	if not run.running or get_tree().paused:
+		return
+	var due := 60 + (SITES.size() - _sites.size()) * 90
+	if not run.frenzy and not _sites.is_empty() and run.elapsed >= due:
+		# Keep site and reward rolls independent of enemy spawns and charm hands.
+		var options: Array[int] = []
+		for i in _sites.size():
+			var site: Vector2 = _sites[i]
+			if site.distance_to(Vector2(player.position.x, player.position.z)) >= 10.0:
+				options.append(i)
+		var index := 0 if options.is_empty() else options[_rng.randi_range(0, options.size() - 1)]
+		var spot: Vector2 = _sites.pop_at(index)
+		_spawn(Vector3(spot.x, 0, spot.y))
+	if chests.is_empty():
+		return
+	var nearest := chests[0]
+	var distance := INF
+	var forward := Vector3.FORWARD.rotated(Vector3.UP, player.view_yaw)
+	for chest in chests:
+		var d := chest.position.distance_to(player.position)
+		if d < distance:
+			nearest = chest
+			distance = d
+		var seal := chest.get_node("Seal") as Node3D
+		seal.rotation.y = 1.7 * run.elapsed
+		seal.position.y = 1.46 + 0.12 * sin(run.elapsed * 3.0)
+		# Keep the marker out of the chase camera when passing through it.
+		var behind := d < 9.0 and forward.dot(chest.position - player.position) < 0.0
+		chest.get_node("Beam").visible = d > 4.0 and not behind
+		seal.visible = d > REACH and not behind
+		var fade := 0.8 * (1.0 - smoothstep(0.8, REACH, d))
+		chest.transparency = fade
+		(chest.get_node("Lid") as MeshInstance3D).transparency = fade
+	prompt.show()
+	if distance <= REACH:
+		prompt.text = "E    Open ancient chest"
+		if Input.is_action_just_pressed(&"wake_shrine"):
+			_open(nearest)
+	else:
+		var offset := (nearest.position - player.position).rotated(Vector3.UP, -player.view_yaw)
+		var bearing := posmod(roundi(atan2(offset.x, -offset.z) / (PI * 0.25)), 8)
+		prompt.text = "Gold chest    /    %d m %s" % [ceili(distance), Shrines.DIRECTIONS[bearing]]
+
+func _spawn(at: Vector3) -> void:
+	var chest := effects.art.chest()
+	add_child(chest)
+	at.y = course.height_at(at) if course else 0.0
+	chest.position = at
+	chest.rotation.y = atan2(-at.x, -at.z)
+	chest.reset_physics_interpolation()
+	chests.append(chest)
+
+func on_enemy_defeated(enemy: Enemy) -> void:
+	if not run.running:
+		return
+	if effects.ranks[Relic.CHAIN]:
+		effects.blasts.append(enemy.global_position)
+	if run.frenzy or _drops >= ELITE_TIMES.size() or run.elapsed < ELITE_TIMES[_drops]:
+		return
+	if not enemy is Visitor or enemy.get_parent() != $"../Spawner":
+		return
+	var spot := Vector2(enemy.global_position.x, enemy.global_position.z)
+	# Do not let the shared E key offer two different rewards at one location.
+	if course:
+		for point: Vector2 in Shrines.ALTARS + Shrines.CACHES:
+			if spot.distance_to(point) < 7.0:
+				return
+	for point: Vector2 in _sites:
+		if spot.distance_to(point) < 4.0:
+			return
+	for chest in chests:
+		if enemy.global_position.distance_to(chest.position) < 4.0:
+			return
+	_drops += 1
+	_spawn(enemy.global_position)
+
+func _open(chest: MeshInstance3D) -> void:
+	var pool: Array[int] = []
+	for id in effects.ranks.size():
+		if effects.ranks[id] < Relic.RANKS.size():
+			pool.append(id)
+	var hand: Array[int] = []
+	for i in 3:
+		hand.append(pool.pop_at(_rng.randi_range(0, pool.size() - 1)))
+	chests.erase(chest)
+	prompt.hide()
+	var open := chest.create_tween()
+	open.tween_property(chest.get_node("Lid"), "rotation:x", -1.83, 0.34)
+	open.tween_interval(0.5)
+	open.tween_callback(chest.queue_free)
+	$Chime.play()
+	choices.offer_relics(hand, effects.ranks)
+
+func _equip(id: int) -> void:
+	effects.equip(id)
+	for child in inventory.get_children():
+		inventory.remove_child(child)
+		child.queue_free()
+	for slot in effects.ranks.size():
+		var rank := effects.ranks[slot]
+		if not rank:
+			continue
+		var icon := TextureRect.new()
+		icon.texture = Relic.icon(slot)
+		icon.custom_minimum_size = Vector2(76, 66)
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.tooltip_text = Relic.NAMES[slot] + "\n" + Relic.describe(slot, rank)
+		inventory.add_child(icon)
+		var label := Label.new()
+		label.text = Relic.RANKS[rank - 1]
+		label.position = Vector2(53, 39)
+		label.add_theme_font_size_override("font_size", 18)
+		label.add_theme_constant_override("outline_size", 6)
+		icon.add_child(label)
