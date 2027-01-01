@@ -35,6 +35,8 @@ func _run() -> void:
 			else:
 				await _launch("flat", true)
 				await _wall_jump()
+				await _corner()
+				await _steer()
 		if player.quick_start:
 			for i in 9:
 				player.apply_upgrade(preload("res://upgrades/Swift_Feet.tres"))
@@ -120,3 +122,56 @@ func _wall_jump() -> void:
 	_check(player.velocity.y > 0.0 and player.velocity.x < -1.0, "Wall jump redirects away from the wall")
 	_check(Vector2(player.velocity.x, player.velocity.z).length() <= Player.MAX_TRAVERSAL_SPEED + 0.001, "Wall jump respects the cap")
 	Input.action_release("move_right")
+
+func _corner() -> void:
+	player.position = Vector3(29.4, 0.1, -29.4)
+	player.velocity = Vector3.ZERO
+	player.reset_physics_interpolation()
+	for frame in 40:
+		await physics_frame
+	_key(KEY_W, true)
+	_key(KEY_D, true)
+	var launches := 0
+	var touched := false
+	for frame in 95:
+		if frame % 10 == 0:
+			_key(KEY_SPACE, true)
+		elif frame % 10 == 2:
+			_key(KEY_SPACE, false)
+		var before := player.velocity.y
+		await physics_frame
+		_check_cap()
+		if player.velocity.y > before + 3.0 and player.velocity.y > 1.0:
+			launches += 1
+		if player.is_on_wall() and not player.is_on_floor():
+			touched = true
+		if launches > 0 and player.is_on_floor():
+			break
+	for code in [KEY_W, KEY_D, KEY_SPACE]:
+		_key(code, false)
+	_check(touched and launches == 2 and player.is_on_floor(), "Corner allows one kick then forces landing")
+
+func _steer() -> void:
+	# Corner mashing can leave an ordinary jump buffered for the next landing.
+	player.position = Vector3(0, 0.1, 15)
+	player.velocity = Vector3.ZERO
+	player.reset_physics_interpolation()
+	for frame in 60:
+		await physics_frame
+	_check(player.is_on_floor(), "Settle before steering")
+	_key(KEY_W, true)
+	for frame in 12:
+		await physics_frame
+	_key(KEY_SPACE, true)
+	for frame in 6:
+		await physics_frame
+	_key(KEY_SPACE, false)
+	_key(KEY_D, true)
+	for frame in 8:
+		await physics_frame
+		_check_cap()
+	_check(not player.is_on_floor() and player.velocity.x > 1 and player.velocity.z < -1, "Steer diagonally while airborne")
+	_key(KEY_D, false)
+	_key(KEY_W, false)
+	for frame in 40:
+		await physics_frame

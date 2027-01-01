@@ -5,8 +5,9 @@ const JUMP_BUFFER := 0.12
 const FLOOR_GRACE := 0.08
 const SLIDE_TIME := 0.35
 const MAX_TRAVERSAL_SPEED := 31.0
-const WALL_JUMP_COOLDOWN := 0.16
-const BUNNY_HOP_BOOST := 1.12
+const HOP_WINDOW := 0.065
+const HOP_LIMIT := 1.75
+const WALL_BONUS := 3.0
 const RECOVERY_DELAY := 5.0
 const RECOVERY_RATE := 2
 const SlidePose := preload("res://player/slide_pose.gd")
@@ -42,15 +43,15 @@ var _floor_grace := 0.0
 var _slide_direction := Vector3.ZERO
 var _bank_speed := 0.0
 var _slide_launch_speed := 0.0
-var _wall_jump_cooldown := 0.0
-var _wall_lock_normal := Vector3.ZERO
-var _default_floor_snap := 0.0
+var _wall_used := false
+var _air_time := 0.0
+var _landing_left := 0.0
+var _air_presses := 0
 var recovering := false
 var _recovery_time := 0.0
 
 func _ready() -> void:
 	add_child(SlidePose.new())
-	_default_floor_snap = floor_snap_length
 	xp_needed = level_cost(level)
 	if quick_start:
 		auto_attack.timer.wait_time = 0.40
@@ -72,13 +73,21 @@ func _physics_process(delta: float) -> void:
 	if health <= 0:
 		return
 	_recover(delta)
-	if is_on_floor() and velocity.y <= 0.0:
-		floor_snap_length = _default_floor_snap
-	_wall_jump_cooldown = maxf(0.0, _wall_jump_cooldown - delta)
+	var pressed := Input.is_action_just_pressed("jump")
+	if is_on_floor():
+		if _air_time > 0.0:
+			_landing_left = HOP_WINDOW if _air_time >= 0.2 and _air_presses <= 1 else 0.0
+		_air_time = 0.0
+		_air_presses = 0
+		_wall_used = false
+	else:
+		_air_time += delta
+		if pressed:
+			_air_presses += 1
 	var axes := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var wish := Vector3(axes.x, 0.0, axes.y).rotated(Vector3.UP, view_yaw)
 	var planar := Vector3(velocity.x, 0.0, velocity.z)
-	_jump_buffer = JUMP_BUFFER if Input.is_action_just_pressed("jump") else _jump_buffer - delta
+	_jump_buffer = JUMP_BUFFER if pressed else _jump_buffer - delta
 	_slide_buffer = JUMP_BUFFER if Input.is_action_just_pressed("slide") else _slide_buffer - delta
 	_floor_grace = FLOOR_GRACE if is_on_floor() else _floor_grace - delta
 
@@ -92,6 +101,8 @@ func _physics_process(delta: float) -> void:
 		_slide_direction = wish.normalized()
 		sliding = true
 
+	if not sliding:
+		_slide_launch_speed = 0.0
 	if sliding:
 		var carried_speed := planar.length()
 		_slide_launch_speed = maxf(_slide_launch_speed, maxf(carried_speed, _bank_speed))
@@ -113,9 +124,15 @@ func _physics_process(delta: float) -> void:
 		sliding = _slide_left > 0.0 and is_on_floor()
 	elif is_on_floor():
 		var acceleration := 118.0 if planar.dot(wish) >= 0.0 else 175.0
-		if _jump_buffer > 0.0 and planar.length() >= speed * 0.98:
-			# A clean landing jump rewards the timing with a small, capped burst.
-			planar = _steer_air(planar, wish, delta) * BUNNY_HOP_BOOST
+		if _landing_left > 0.0 and planar.dot(wish) >= speed * 0.85:
+			# Preserve the landing stride briefly so a slightly late press can still chain.
+			planar = _steer_air(planar, wish, delta)
+			if _jump_buffer > 0.0:
+				var pace := planar.length()
+				var boost := minf(speed * 0.31, maxf(0.0, speed * HOP_LIMIT - pace))
+				planar += planar.normalized() * boost
+		elif _jump_buffer > 0.0 and planar.length() > speed:
+			planar = _steer_air(planar, wish, delta)
 		else:
 			planar = planar.move_toward(wish * speed, acceleration * delta)
 	else:
@@ -123,28 +140,27 @@ func _physics_process(delta: float) -> void:
 	if _jump_buffer > 0.0 and _slide_launch_speed > 0.0:
 		planar = _slide_direction * maxf(planar.length(), _slide_launch_speed)
 
-	var wall_jumped := false
-	if _jump_buffer > 0.0 and is_on_wall() and _wall_jump_cooldown <= 0.0:
-		var normal := get_wall_normal()
-		if not is_on_floor() and normal.y < 0.7 and (_wall_lock_normal.is_zero_approx() or normal.dot(_wall_lock_normal) < 0.75):
-			var tangent := planar - normal * planar.dot(normal)
-			planar = (normal * maxf(speed * 1.15, 10.0) + tangent).limit_length(MAX_TRAVERSAL_SPEED)
-			velocity.y = jump_impulse * 0.92
-			_jump_buffer = 0.0
-			_wall_jump_cooldown = WALL_JUMP_COOLDOWN
-			_wall_lock_normal = normal
-			wall_jumped = true
-			floor_snap_length = 0.0
-	if not is_on_wall():
-		_wall_lock_normal = Vector3.ZERO
-
-	if not wall_jumped and _jump_buffer > 0.0 and (_floor_grace > 0.0 or _slide_left > 0.0 or _bank_speed > 0.0):
+	_landing_left -= delta
+	if _jump_buffer > 0.0 and _floor_grace > 0.0:
 		_jump_buffer = 0.0
 		_floor_grace = 0.0
+		_landing_left = 0.0
 		velocity.y = jump_impulse
 		sliding = false
-		_slide_launch_speed = 0.0
-	elif not is_on_floor() and not wall_jumped:
+	elif pressed and is_on_wall() and not _wall_used and _air_presses == 1 and absf(get_wall_normal().y) < 0.7:
+		# One kick per flight, even when two faces meet at a corner.
+		var normal := get_wall_normal()
+		normal.y = 0.0
+		normal = normal.normalized()
+		var tangent := planar.slide(normal)
+		if tangent.dot(wish) > speed * 0.35:
+			planar = tangent.normalized() * maxf(tangent.length(), speed * HOP_LIMIT + WALL_BONUS) + normal * 4.0
+		else:
+			planar = tangent + normal * speed * 1.15
+		velocity.y = jump_impulse * 0.92
+		_jump_buffer = 0.0
+		_wall_used = true
+	elif not is_on_floor():
 		var rising := velocity.y > 0.0 and Input.is_action_pressed("jump")
 		velocity.y -= (43.0 if rising else fall_acceleration) * delta
 

@@ -2,10 +2,8 @@
 
 ## Resume here
 
-- Latest tested gameplay is [PR #27](https://github.com/Lxamwastaken/CS/pull/27) on `m8/garden-boss-balance`, commit `30275aa`. Choose **Outer Gardens**. Use **Begin run** for the flat comparison.
-- The first branch carrying these guides is `m9/development-guides`. It inherits #27 unchanged. Check GitHub for newer work before branching.
-- PR #30 implements [9.01](ROADMAP.md) on `m9/movement-momentum`. Slide-jumps preserve downhill bank speed and all traversal has a 31 m/s horizontal cap. Wall jumps launch away from a real airborne wall contact and reject same-wall spam.
-- Next step is [9.02](ROADMAP.md). Test jump buffering, missed-ledge recovery and air steering on the ridge.
+- Play `m9/landing-control` on [#30](https://github.com/Lxamwastaken/CS/pull/30), which includes #29 and #27. Choose **Outer Gardens** or **Begin run** for the flat comparison.
+- M9.02 corrects the slide baseline and removes repeat airborne jumps. Check timing and wall exits by hand during playtesting. Next terrain step is 9.03.
 - Earlier stack runs from #7 through #27 in numerical order. See [README](README.md) for controls and playtest routes.
 
 ## Evidence and open questions
@@ -19,8 +17,12 @@
 ## M9.01 evidence
 
 - Godot 4.8 at fixed 60 Hz. Flat launch speeds measured 14.4 m/s with the base route and 26.4 m/s after five Swift Feet upgrades. Downhill launches preserved 20.25 m/s and 30.98 m/s respectively. Nine additional Swift Feet upgrades capped the launch at 31 m/s.
-- On a matched 44 m route, timed hops took 283 frames, repeated sliding 288 and sprinting 296. `check_momentum.gd` uses actual input actions to compare flat, uphill and downhill launches, Swift Feet stacking, wall-jump redirection and the cap. `check_speed_compare.gd` asserts hops beat both baselines.
-- Human playtest still needed for whether bunny hops feel faster than slide or dash spam, whether the cap feels too low, and whether wall-jump timing reads on the garden walls.
+## M9.02 evidence
+
+- The old 44 m comparison held Shift for a single slide. On #30, 120 m took 606 ticks with repeated presses versus 731 for hops. Jump spam could relaunch in midair.
+- At 60 Hz on the extended flat test lane, sprint / repeated slides / timed hops / wall exits / combined chain took 802 / 606 / 504 / 528 / 472 ticks. Peaks were 9 / 14.4 / 15.75 / 19.17 / 19.17 m/s. With Swift Feet ×5, times were 441 / 332 / 278 / 294 / 261 ticks and peaks were 16.5 / 26.4 / 28.88 / 31 / 31 m/s.
+- Buffered hops took 507 and 286 ticks. Late jumps matched sprint. The 65 ms landing window rewards the first four physics ticks. Keep the 31 m/s limit just above the ×5 downhill launch.
+- Human check needed on keyboard and controller. Can you consistently time the hop, exit a garden wall and recover from a missed ridge without fighting the camera?
 
 ## Low-overhead workflow
 
@@ -29,6 +31,8 @@
 3. Reproduce the baseline, implement one playable step and test its affected systems. For movement, start with these commands from the imported project root.
 
 ```sh
+godot --headless --fixed-fps 60 --script res://tests/check_speed_compare.gd
+godot --headless --fixed-fps 60 --script res://tests/check_momentum.gd
 godot --headless --fixed-fps 60 --script res://tests/check_slide.gd
 godot --headless --fixed-fps 60 --script res://tests/check_high_road.gd
 godot --headless --fixed-fps 60 --script res://tests/check_outer_gardens.gd
