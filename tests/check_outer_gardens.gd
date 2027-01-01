@@ -50,6 +50,7 @@ func _walk(code: Key, axis: int, target: float) -> void:
 
 func _test() -> void:
 	seed(42)
+	root.set_meta("comparison_routes", true)
 	change_scene_to_file("res://ui/menu/title.tscn")
 	await scene_changed
 	await process_frame

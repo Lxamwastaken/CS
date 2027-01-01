@@ -2,11 +2,15 @@
 
 ## Resume here
 
-**Next is M11.03b, full-game playtesting.** [#56](https://github.com/Lxamwastaken/CS/pull/56) on `m11/mixed-escapes` is the gameplay baseline for this planning update. Use the newest compatible head containing that work. The [roadmap](ROADMAP.md) gives the order and [design guide](DESIGN.md) explains the intended difficulty curve.
+Play `m11/sunfall-main` above #61. Begin run enters Sunfall Vale. Use `-- --comparison-routes` for internal routes. The baseline recorder enables them automatically. Test the free opening, 40-gold shop, three optional shrines and E beyond the southern crown. Confirm five picks, frenzy, encore, Endless and retry in rendered play.
+
+Godot 4.8 headless with production scenes, scripts, sounds and art loaded through the connector. Vale passed keyboard start, shop classification, terrain, downhill travel and gate input. Open Gardens, Gold Crest, baseline recorder, character selection and accelerated Endless checks passed. Some runs reported footstep playback resources on exit and Vessel fallback to the scene path. No export or GPU measurements.
+
+Liam reported 40 minutes AFK in 57 minutes and no visible Crescent. Check repeat throws and upgrade counts before balancing. Special attacks felt easy. Test early encirclement and recovery first. Keep exceptional Endless builds viable. #61's isolated blade test bypassed actual impacts and its lead also controls target lock. Recheck live continuity and targeting before accepting it.
 
 The short controlled trials below suggest movement helps. Every trial survived, so they tell us little about the point where a player must react. Leave density and damage unchanged until full-game evidence identifies the problem. Keep human observations separate from headless measurements.
 
-### Sunfall Vale environment experiment
+### Earlier Sunfall Vale environment experiment
 
 Choose **Sunfall Vale** from `m11/sunfall-vale` on [#57](https://github.com/Lxamwastaken/CS/pull/57). Slide downhill toward the sun ring. Compare the low meadow and the four slopes. Can you find the same shrine after a chase without looking at a prompt? Keep the Open and Outer pair below separate from this playtest. No wave tuning.
 
@@ -20,7 +24,7 @@ Added `tests/measure_swarm_load.gd` to sample 100, 250 and 500 live enemies for 
 
 ### M11.03d kunai visual continuity
 
-At intervals below 92 ms, the old preview used `Timer.time_left` as both its flight progress and lifetime. At 10 ms, that can be shorter than one rendered frame, so the kunai appears to vanish even though damage still lands. The fix gives each thrown blade an independent 80 ms visual flight and primes it with an 80 ms minimum lead when cooldowns are faster. Damage, target selection, cooldown cadence and hit sounds are unchanged.
+At intervals below 92 ms, the old preview used `Timer.time_left` as both its flight progress and lifetime. At 10 ms, that can be shorter than one rendered frame, so the kunai appears to vanish even though damage still lands. The fix gives each thrown blade an independent 80 ms visual flight and primes it with an 80 ms minimum lead when cooldowns are faster. Target lock timing needs verification.
 
 Added `tests/check_kunai_visual_continuity.gd` for 250, 100, 92, 50, 20 and 10 ms intervals with 100, 250 and 500 crowd fixtures. The reduced QA fixture passed all 18 combinations with zero visual gaps; peak active visuals at 10 ms were 28. Full rendered combat, actual dense Endless enemies, frame cost and export remain blocked until the complete project is available.
 

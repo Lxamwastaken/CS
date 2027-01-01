@@ -44,7 +44,8 @@ func _show(won: bool) -> void:
 	stay_button.visible = won
 	if run.encore_round >= 0:
 		stay_button.text = "Endless %d  /  %d s" % [run.encore_round + 1, ceili(run.encore_duration)]
-	next_stage_button.visible = won and get_tree().current_scene.scene_file_path != "res://traversal/outer_gardens.tscn"
+	next_stage_button.visible = won and get_tree().current_scene.scene_file_path not in [
+		"res://traversal/outer_gardens.tscn", "res://traversal/sunfall_vale.tscn"]
 	charms.visible = not _picks.is_empty()
 	for child in charms.get_children():
 		child.queue_free()

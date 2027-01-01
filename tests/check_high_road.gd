@@ -19,6 +19,7 @@ func _check(ok: bool, message: String) -> void:
 
 func _run() -> void:
 	seed(42)
+	root.set_meta("comparison_routes", true)
 	change_scene_to_file("res://ui/menu/title.tscn")
 	await scene_changed
 	var trial := current_scene.get_node("Menu/Center/Box/Home/Trial") as Button

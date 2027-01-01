@@ -1,7 +1,9 @@
 extends Node3D
-## Gold Crest only. Three terrace orientations and five coffin choices.
+## Shared seed selection. Each landscape places its own sites.
 ## Set -- --layout-seed=0 through 255 to replay a specific arrangement.
 const COUNT := 256
+
+@export var region_name := "Gold Crest"
 
 func _enter_tree() -> void:
 	var layout_seed := RandomNumberGenerator.new().randi_range(0, COUNT - 1)
@@ -13,8 +15,8 @@ func _enter_tree() -> void:
 			else:
 				push_warning("Expected a layout seed from 0 to 255. Using a random layout.")
 	configure(layout_seed)
-	$PauseMenu/Center/Box/Header/Location.text = "GOLD CREST   /   SEED %d" % layout_seed
-	print("Gold Crest layout seed ", layout_seed)
+	$PauseMenu/Center/Box/Header/Location.text = "%s   /   SEED %d" % [region_name.to_upper(), layout_seed]
+	print(region_name, " layout seed ", layout_seed)
 
 func configure(layout_seed: int) -> void:
 	# Configure before the children build their meshes or place the first coffin.

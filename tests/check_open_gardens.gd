@@ -11,6 +11,7 @@ func _check(ok: bool, reason: String) -> void:
 		push_error(reason)
 
 func _test() -> void:
+	root.set_meta("comparison_routes", true)
 	change_scene_to_file("res://ui/menu/title.tscn")
 	await scene_changed
 	await process_frame

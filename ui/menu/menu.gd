@@ -18,7 +18,9 @@ func _ready() -> void:
 	visible = not in_run
 	$Shade.visible = in_run
 	$Center/Box/Home/Logo.visible = not in_run
-	$Center/Box/Home/Trial.visible = not in_run
+	var comparisons := not in_run and (get_tree().root.has_meta("comparison_routes")
+			or "--comparison-routes" in OS.get_cmdline_user_args())
+	$Center/Box/Home/Trial.visible = comparisons
 	$Center/Box/Home/Trial.pressed.connect(_begin_trial)
 	character_box.visible = not in_run
 	if not in_run:
@@ -27,13 +29,17 @@ func _ready() -> void:
 		lookout_button.disabled = not StageCarry.unlocks.lookout
 		lookout_button.pressed.connect(_select.bind(2))
 		_select(StageCarry.selected_character)
-	$Center/Box/Home/Outer.visible = not in_run
+	$Center/Box/Home/Outer.visible = comparisons
 	$Center/Box/Home/Outer.pressed.connect(_begin_outer)
-	$Center/Box/Home/Vale.visible = not in_run
+	$Center/Box/Home/Vale.visible = comparisons
 	$Center/Box/Home/Vale.pressed.connect(_begin_vale)
-	$Center/Box/Home/OpenGardens.visible = not in_run
+	if not in_run:
+		start.text = "Spillway Gardens" if comparisons else "Begin run   /   Sunfall Vale"
+	if not in_run or get_tree().current_scene.scene_file_path == "res://traversal/sunfall_vale.tscn":
+		$Center/Box/Guide/Goal.text = "Collect jade for levels and gold for coffins.\nPress E at the south gate to summon the boss.\nClear the frenzy to earn an encore."
+	$Center/Box/Home/OpenGardens.visible = comparisons
 	$Center/Box/Home/OpenGardens.pressed.connect(_begin_open_gardens)
-	$Center/Box/Home/Crest.visible = not in_run
+	$Center/Box/Home/Crest.visible = comparisons
 	$Center/Box/Home/Crest.pressed.connect(_begin_crest)
 	if in_run:
 		$Center.offset_right = 0.0
@@ -53,7 +59,7 @@ func _ready() -> void:
 			$Center/Box/Guide/Controls/Actions.text += " or wake a shrine"
 	for button: Button in find_children("*", "Button"):
 		button.gui_input.connect(_on_button_input.bind(button))
-	start.pressed.connect(_resume if in_run else _begin_run)
+	start.pressed.connect(_resume if in_run else (_begin_flat if comparisons else _begin_vale))
 	help.pressed.connect(_show_guide)
 	exit.pressed.connect(_confirm_exit if in_run else get_tree().quit)
 	$Center/Box/Guide/Back.pressed.connect(_show_home)
@@ -119,7 +125,7 @@ func _select(id: int) -> void:
 		hint = "Lookout gains 4 m reach with 25% longer between throws"
 	$Center/Box/Home/Details.text = "Swift gains speed, jump and reach for 15 less HP and 2 less damage.\n" + hint
 
-func _begin_run() -> void:
+func _begin_flat() -> void:
 	get_tree().change_scene_to_file("res://scenes/main.tscn")
 
 func _begin_trial() -> void:

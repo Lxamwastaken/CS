@@ -33,6 +33,7 @@ func _walk(code: Key, axis: int, target: float) -> void:
 	_check(absf(player.position[axis] - target) < 1.4, "Walk to %.1f" % target)
 
 func _run() -> void:
+	root.set_meta("comparison_routes", true)
 	change_scene_to_file("res://ui/menu/title.tscn")
 	await scene_changed
 	await process_frame

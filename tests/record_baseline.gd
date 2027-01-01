@@ -4,6 +4,7 @@ extends SceneTree
 
 func _initialize() -> void:
 	scene_changed.connect(_observe)
+	root.set_meta("comparison_routes", true)
 	change_scene_to_file.call_deferred("res://ui/menu/title.tscn")
 
 func _observe() -> void:
