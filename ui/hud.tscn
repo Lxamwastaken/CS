@@ -109,3 +109,20 @@ vertical_alignment = 1
 [node name="DamageFeedback" parent="." unique_id=1747858179 instance=ExtResource("3_546lt")]
 edge_strength = 0.4
 flinch_strength = 1.4
+
+[node name="Gold" type="Label" parent="."]
+visible = false
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 38.0
+offset_top = -162.0
+offset_right = 305.0
+offset_bottom = -124.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("6_type")
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(1, 0.86, 0.51, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.12, 0.14, 1)
+theme_override_constants/outline_size = 6
+vertical_alignment = 1

@@ -3,6 +3,10 @@ extends Node
 
 signal run_won
 signal frenzy_started
+signal gold_changed(total: int)
+
+@export var gold_enabled := false
+var gold := 0
 
 @export var boss_time: float = 480.0
 
@@ -16,6 +20,12 @@ var frenzy_spawned: int = 0
 
 func _enter_tree() -> void:
 	add_to_group("run_manager")
+
+
+func collect_gold() -> void:
+	if running and gold_enabled:
+		gold += 1
+		gold_changed.emit(gold)
 
 
 func _process(delta: float) -> void:

@@ -94,6 +94,10 @@ func take_damage(amount: int) -> void:
 
 func _drop_gem() -> void:
 	var gem: Gem = gem_scene.instantiate()
+	# One enemy drop carries one gold, regardless of the jade's XP or level bonus.
+	var run := get_tree().get_first_node_in_group(&"run_manager") as RunManager
+	if run and run.gold_enabled:
+		gem.collected.connect(run.collect_gold, CONNECT_ONE_SHOT)
 	gem.xp_value = xp_value
 	gem.reward_levels = xp_levels
 	gem.always_pull = xp_levels > 0

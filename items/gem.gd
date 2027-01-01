@@ -1,6 +1,8 @@
 class_name Gem
 extends Area3D
 
+signal collected
+
 @export var xp_value: int = 1
 @export var pull_speed: float = 20.0
 
@@ -31,5 +33,6 @@ func _on_body_entered(body: Node3D) -> void:
 	if body != player or is_queued_for_deletion():
 		return
 	queue_free()
+	collected.emit()
 	# Other jade can level the player up while the boss drop is in flight.
 	player.add_xp(player.xp_for_levels(reward_levels) if reward_levels > 0 else xp_value)
