@@ -4,6 +4,27 @@ Start with [current progress](PROGRESS.md). Use [design principles](DESIGN.md) t
 
 Each checkbox is a proposed playable change. Split large items into testable steps before starting. Open one PR per completed step. Record the PR beside the checkbox and distinguish tested work from merged work. Keep unfinished steps open.
 
+## M11 · Difficulty, discovery and survival
+
+**Active work starts here.** Follow the first open M11 step. M9 and M10 below retain outstanding playtests. Keep routine cleanup in separate PRs so it cannot change the comparison. The aim is a hard opening, an earned snowball and late threats that still demand attention.
+
+- [x] 01 [Open Gardens](https://github.com/Lxamwastaken/CS/pull/53). Add a flat 180 × 180 m comparison route.
+- [x] 02 [Perimeter baseline](https://github.com/Lxamwastaken/CS/pull/54). Measure straight running and four turns under guard pursuit. [Wave refactor](https://github.com/Lxamwastaken/CS/pull/55) preserved the sampled spawn records.
+- [x] 03a [Controlled mixed waves](https://github.com/Lxamwastaken/CS/pull/56). Compare starter weapons and normal HP with matched groups. All 20 short trials survived. See [test limitations](PROGRESS.md).
+- [ ] 03b **Full-game baseline.** Use the paired runs in [the handoff](PROGRESS.md) with live spawns, real animations, XP and weapons. Include a late build. Identify the first forced dodge and longest safe stretch before changing timing or density.
+- [ ] 04 **Interception.** On Open Gardens, redirect a few existing arrivals ahead of sustained travel. Telegraph the approach and leave a gap. Compare holding course, turning and jumping at equal spawn counts. Reject immediate contact spawns and trapped corners.
+- [ ] 05 **Directional swarms.** Try one clearly signalled flank followed by a lull. Compare it with steady pressure at the same total count. Retain it only if players change their route and can explain why.
+- [ ] 06 **Escape routes.** Test edges, all four corners and overlapping keeper attacks at starter speed. Verify a visible exit without a rare upgrade. Check that an experienced player can exploit momentum to take a faster line.
+- [ ] 07 **Crowd cost.** Measure frame times, memory and active enemy counts during the same route, frenzy and repeated Endless rounds. Profile before raising the cap. Recheck controls and warnings under load.
+- [ ] 08 **Discovery.** Prototype one optional shrine with a consistent danger cue and a safe landmark for comparison. Ask a new player what they expect before activation and what they recognize next time. Keep the consequence discoverable and any permanent cost explicit.
+- [ ] 09 **Opening and snowball.** Compare cautious and risky routes. Record the first meaningful upgrade, first pack cleared effortlessly and time spent waiting for power. Improve early choices if the opening feels slow. Preserve exceptional combinations.
+- [ ] 10 **Late attention check.** Replay a strong build stationary, on a fixed lap and with active dodges. Start with Volatile and the boss pulse. If passive play still clears sustained pressure, test one additional warning with a movement counter. Verify that active play can escape and still melt ordinary packs.
+- [ ] 11 **Validation.** Repeat with new and experienced players. Review deaths, HUD clarity, retries and voluntary exits. Close the M9/M10 checks below, run full regression and verify export before calling the milestone complete.
+
+### After single-player validation
+
+- [ ] Multiplayer remains deferred. Start with a two-player encounter once single-player progression, performance and readability hold up.
+
 ## M9 · Exploration and player freedom
 
 Movement rule: timed bunny hops and directional wall jumps should beat sprinting and repeated dash or slide use on comparable routes. Cap resultant horizontal traversal velocity at 31 m/s, including Swift Feet. Keep natural jump height and gravity.
@@ -27,7 +48,7 @@ Keep the existing Outer Gardens route available for comparison. Build the experi
 
 **Playtest before expanding.** Compare two runs with different routes. Record the first detour, first purchase, when the player felt ready for the boss and why they stayed or left. Try one minute without enemies to judge traversal alone.
 
-## After M9 · In priority order
+## M10 · Builds, progression and replay
 
 - [x] 01 Multiple weapons. Add a returning crescent blade alongside kunai in [#41](https://github.com/Lxamwastaken/CS/pull/41). Test one-target damage, return cleanup and readability before adding a third slot.
 - [x] 02 Relic interactions. Prototype bounded movement and projectile resonances in [#42](https://github.com/Lxamwastaken/CS/pull/42). Keep repeated effects capped and measure crowd performance before adding more.
@@ -37,15 +58,6 @@ Keep the existing Outer Gardens route available for comparison. Build the experi
 - [x] 06 Elite modifiers. Add the visible Volatile modifier and move-away counter in [#46](https://github.com/Lxamwastaken/CS/pull/46).
 - [x] 07 Character selection. Add the Swift Vessel profile in [#47](https://github.com/Lxamwastaken/CS/pull/47): faster movement and jump, lower HP and damage.
 - [x] 08 Permanent unlocks. Clear the frenzy to unlock Lookout. Test reload, old saves and unknown keys with `check_unlocks.gd`.
-- [ ] 09 Visible progression. Three relics now reveal existing gear. Confirm warning visibility in rendered combat before checking off.
+- [ ] 09 Visible progression ([#49](https://github.com/Lxamwastaken/CS/pull/49)). Three relics now reveal existing gear. Confirm warning visibility in rendered combat before checking off.
 - [x] 10 Run statistics in [#50](https://github.com/Lxamwastaken/CS/pull/50). Show effective damage by source, cause of death, route, layout seed and relic discoveries.
-- [ ] 11 Endless mode. Numbered rounds and voluntary retry passed accelerated checks. [#52](https://github.com/Lxamwastaken/CS/pull/52) bounds visitor tracking and checks exit to title in a fixture. Verify sustained live combat and rendered exit before closing.
-- [ ] 12 Multiplayer. Revisit after single-player progression is stable. Prototype a two-player encounter before expanding scope.
-
-
-## M11 — Swarm movement experiments
-
-- [x] 01 Open Gardens. Add a flat 180 × 180 m comparison with local spawns, coffins and voluntary shrines. Run check_open_gardens.gd.
-- [x] 02 Compare straight runs and four perimeter turns against Outer Gardens under controlled guard pursuit. See `tests/measure_perimeter.gd` and PROGRESS.md.
-- [x] 03a Compare matched mixed groups with starter weapons and normal HP in `tests/measure_escapes.gd`. See PROGRESS.md for reduced-scene limits.
-- [ ] 03b Verify the same escapes in the full game with live wave selection, real animation timings and progression before tuning swarm behaviour.
+- [ ] 11 Endless mode ([#51](https://github.com/Lxamwastaken/CS/pull/51)). Numbered rounds and voluntary retry passed accelerated checks. [#52](https://github.com/Lxamwastaken/CS/pull/52) bounds visitor tracking and checks exit to title in a fixture. Verify sustained live combat and rendered exit before closing.

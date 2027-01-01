@@ -1,71 +1,66 @@
-<div align="center">
-
 # Capsule Survivors
 
-**A 3D survivors-like roguelike built in Godot 4.**
-Move, auto-attack, collect XP, pick upgrades, survive.
+A single-player 3D survival roguelike built in Godot 4 with GDScript. Race through overgrown gardens as a masked Thief. Your kunai and returning crescent attack automatically. You decide whether to slip through a closing gap, detour for a coffin or wake a shrine keeper with a crowd already on your heels.
 
-![Godot 4](https://img.shields.io/badge/Godot-4.x-478CBF?logo=godotengine&logoColor=white)
-![GDScript](https://img.shields.io/badge/language-GDScript-355570)
-![Status](https://img.shields.io/badge/status-milestone%206-green)
-![Type](https://img.shields.io/badge/type-learning%20project-blue)
+**In development · M11 — Difficulty, discovery and survival**
 
-[Roadmap](#roadmap) · [Design decisions](#design-decisions-and-tradeoffs) · [Run it](#run-it) · [Milestones](MILESTONES.md)
+[Run the project](#run-the-project) · [Controls](#controls) · [Roadmap](ROADMAP.md) · [Design](DESIGN.md) · [Test results](PROGRESS.md) · [Earlier milestones](MILESTONES.md)
 
-</div>
+This is a solo learning project. This page describes the development branch through [PR #56](https://github.com/Lxamwastaken/CS/pull/56). The default branch and [Windows releases](https://github.com/Lxamwastaken/CS/releases) may trail it.
 
-<p align="center">
-<img width="1145" height="634" alt="Completetion" src="https://github.com/user-attachments/assets/506ce3d9-fdfe-48cc-8c99-839c0f4ced1f" />
-</p>
-[Download for Windows](https://github.com/Lxamwastaken/CS/releases) 
+## Run the project
 
+1. Check out the development branch you want to play. For the baseline described here, use [m11/mixed-escapes](https://github.com/Lxamwastaken/CS/tree/m11/mixed-escapes).
+2. Install the standard [Godot editor](https://godotengine.org/download/). Development checks use Godot 4.8. The project declares Godot 4.7 and Forward+.
+3. Import [project.godot](project.godot), let the assets finish importing and press **F5**.
+4. Pick **Vessel** for the baseline or **Swift Vessel** for faster movement and higher jumps at the cost of health and damage. Clearing the frenzy unlocks **Lookout**, which trades throw frequency for range.
 
-## About
+## Choose a route
 
-You move around an arena, your character attacks on its own, and enemies keep spawning. Killing them drops XP. Each level-up pauses the game and offers three random upgrades.
-
-This is a learning project, not a product. The goal is to build a small game from start to finish and get better at programming along the way. It is not meant to be sold.
-
-
-## Roadmap
-
-| Milestone | Goal | Status |
-|---|---|---|
-| M0 | Setup: Godot, repo, typing on | Done |
-| M1 | Movement and camera | Done |
-| M2 | Enemies and spawner | Done |
-| M3 | Auto-attack and combat | Done |
-| M4 | XP gems and level-up picks | Done |
-| M5 | Win condition, boss, game over | Done |
-| M6 | Polish and real art | In progress |
-
-Full task lists are in [MILESTONES.md](MILESTONES.md).
-
-## Planned features
-
-- Player movement and a follow camera
-- Enemies that spawn in waves and chase the player
-- Auto-attack
-- XP gems and a level-up screen with 3 random upgrades
-- Upgrades stored as data, not hardcoded
-- A timed run with a boss at the end
-
-## Tech
-
-| | |
+| Title menu | What to try |
 |---|---|
-| Engine | Godot 4 (standard build, not .NET) |
-| Language | GDScript with static typing |
-| Art | Placeholder shapes first, free low-poly packs later |
+| **Begin run** | The original flat 60 × 60 m arena. Learn the basic combat loop. |
+| **High Road** | A raised causeway and a faster opening. Slide downhill and jump at the gold stripe. |
+| **Outer Gardens** | A 96 × 96 m course with terraces, shortcuts and three optional keeper encounters. |
+| **Gold Crest** | Choose a ridge shortcut or a walking route. Spend gold at timed coffins and decide when to summon the boss at the south gate. The layout seed covers sites only. |
+| **Open Gardens** | A flat 180 × 180 m arena with three shrines. Start here to test crowd pressure, then compare the same movement on Outer Gardens. |
 
-## Run it
+## How a run develops
 
-1. Install Godot 4 from [godotengine.org](https://godotengine.org/download)
-2. Clone this repo
-3. Open Godot, click **Import**, and select `project.godot`
-4. Press **F5** and select **Begin run**. Use the mouse or the arrow keys and Enter.
+Collect jade for XP and choose charms as you level. Sweep adds one target per pick. Coffins offer relics that can change how your weapons and movement work together. Defeat a Tollman to earn a shockwave you can trigger yourself.
 
-Press **Esc** to pause or resume. Leaving a run from the pause menu asks for confirmation. To test the arena directly, open `scenes/main.tscn` and press **F6**.
+The boss normally arrives at eight minutes. On Gold Crest you summon it yourself and overtime pressure rises if you wait. Defeating the boss grants five picks and starts a 300-enemy frenzy. Clear the remaining enemies to win.
+
+From victory you can leave, play again or choose **Stay for more** for a 60-second encore. Clear that wave to opt into numbered Endless rounds, one at a time. **Enter Outer Gardens** carries your build forward when you are on another route. Results track the route, damage sources, discovered relics and lethal hit.
+
+## Controls
+
+| Input | Action |
+|---|---|
+| WASD / mouse | Move relative to the camera / look around |
+| Shift while moving | Slide. Contact still hurts. |
+| Space | Tap for a short hop or hold for height. Jump during a slide to carry speed. |
+| E | Open a marked coffin, challenge a keeper or use the Gold Crest boss gate |
+| Q | Release the equipped Tollman wave when ready |
+| Click, 1–3 or arrows and Enter | Select an upgrade |
+| Esc | Pause or resume |
+
+## What we're testing
+
+The goal is a difficult opening that rewards learning, a build that eventually tears through packs, and late threats that still make you look up and move. **When did you first feel powerful, and what still forced you to dodge afterward?**
+
+Across five paired 20-second trials per map, the evasive route took fewer hits than ordinary running (6 vs 11 on Outer Gardens, 1 vs 6 on Open Gardens). Every trial survived. Live waves, real animation timings and full progression still need comparison. Predictive swarms and new shrine discovery experiments are planned. Multiplayer is deferred.
+
+See the [playtest sheet and evidence](PROGRESS.md). After importing, run these focused checks from the project root.
+
+```sh
+godot --headless --fixed-fps 60 --script res://tests/check_open_gardens.gd
+godot --headless --fixed-fps 60 --script res://tests/measure_escapes.gd -- --pair=11
+godot --headless --fixed-fps 60 --script res://tests/check_endless.gd
+```
+
+<details>
+<summary>Movement routes, shrine spoilers and earlier combat checks</summary>
 
 ### High Road movement playtest
 
@@ -100,7 +95,7 @@ From **2:00** in Outer Gardens, some Slipjaws can open with a 12 m pounce. They 
 
 Compare a lap around the terraces with a shortcut through the centre. Check whether the shrines are easy to spot in a crowd and whether the corners make it too easy to outrun enemies.
 
-On all three maps, the gold beam marks a stationary Pallbearer coffin. Opening it pauses combat with the arena still in view. Press **Space** or click to skip the opening and see the same three choices. Press **1**, **2** or **3** or click a panel to equip one relic. Play resumes immediately unless you have level-up choices waiting. Jade shrine chests still grant a charm and Twin jade.
+On these original routes, the gold beam marks a stationary Pallbearer coffin. Opening it pauses combat with the arena still in view. Press **Space** or click to skip the opening and see the same three choices. Press **1**, **2** or **3** or click a panel to equip one relic. Play resumes immediately unless you have level-up choices waiting. Jade shrine chests still grant a charm and Twin jade.
 
 Run `godot --headless --fixed-fps 60 --script res://tests/check_outer_gardens.gd` to exercise the jump, chest, all three encounters and retry. Use `res://tests/check_chest_reveal.gd` for the layout and opening sequence.
 
@@ -121,7 +116,7 @@ Run `godot --headless --fixed-fps 60 --script res://tests/check_pace.gd` to chec
 
 ### Live frenzy check
 
-Run `godot --headless --fixed-fps 60 --script res://tests/check_live_frenzy.gd` to fight the boss and full frenzy on all three maps. The test starts at level 40 with four Tough Skin upgrades, Razor Feather, Orbiting Blades, Storm Pendant II and Chain Reaction II. It uses movement and menu inputs while normal attacks, damage and recovery stay active. It checks the five boss picks and a single win. Use `tests/check_crowd.gd` separately to force the 250-enemy cap.
+Run `godot --headless --fixed-fps 60 --script res://tests/check_live_frenzy.gd` to fight the boss and full frenzy on the original court, High Road and Outer Gardens. The test starts at level 40 with four Tough Skin upgrades, Razor Feather, Orbiting Blades, Storm Pendant II and Chain Reaction II. It uses movement and menu inputs while normal attacks, damage and recovery stay active. It checks the five boss picks and a single win. Use `tests/check_crowd.gd` separately to force the 250-enemy cap.
 
 The same test repeats the Outer Gardens frenzy with 100 damage, seven Quick Strikes, 18 Sweep picks, Razor Feather and Storm Pendant. It compares standing still with jumping on the landing warning.
 
@@ -137,27 +132,14 @@ Each shrine works once per run. Finish the first detour before waking the second
 
 Run `godot --headless --fixed-fps 60 --script res://tests/check_shrines.gd` to check the challenge, rewards, expiry and retry.
 
-### Controls
+</details>
 
-| Key | Action |
-|---|---|
-| WASD | Move relative to the camera |
-| Mouse | Look around |
-| E | Open a marked coffin or challenge a shrine keeper |
-| Shift while moving | Slide. You can still take contact damage. |
-| Space | Tap for a short hop or hold for a higher jump |
-| Shift, then Space | Jump out of a slide and carry the speed |
-| Click, 1–3, or arrows and Enter | Choose a charm |
-| Esc | Pause or resume |
-| Automatic | Throw kunai at the nearest enemies |
+<details>
+<summary>Early design decisions and historical performance notes</summary>
 
-To keep moving through a crowd, jump early in the slide and steer in the air. Press Space just before landing to carry speed into the next jump.
+## Early design decisions
 
----
-
-## Design decisions and tradeoffs
-
-Each of these was a choice between real options. I wrote down what I gave up so I can check later whether it was worth it.
+These notes capture the original learning goals and tradeoffs. The current development plan lives in [ROADMAP.md](ROADMAP.md).
 
 | Decision | Chose | Over | Main thing given up |
 |---|---|---|---|
@@ -221,7 +203,7 @@ Each of these was a choice between real options. I wrote down what I gave up so 
 <summary><b>Placeholder shapes before real art</b></summary>
 
 - **Why:** If the game isn't fun with capsules, art won't fix it. Art is also the easiest place to lose weeks.
-- **What I gave up:** The early builds will look rough. Free low-poly packs (Kenney, Quaternius) come last, in M6.
+- **What I gave up:** The first playable builds used simple shapes while I worked on combat.
 
 </details>
 
@@ -250,7 +232,9 @@ Each of these was a choice between real options. I wrote down what I gave up so 
 
 </details>
 
-## Performance notes
+## Historical performance notes
+
+These earlier RTX 3060 measurements predate M11. Reprofile the current build before changing crowd limits.
 
 Tested on an RTX 3060, with the enemy count printed every 0.8 s and FPS read from `Engine.get_frames_per_second()`. FPS is capped at 180 by my display, so "180" means "at least 180".
 
@@ -265,15 +249,12 @@ Runs vary by about 30 enemies, so treat these as ranges, not exact numbers.
 
 **What didn't help:** turning off shadows, putting enemies on their own collision layer, and disabling the hurtbox check all made no difference. Putting player collision back on also didn't change the numbers, so collision between the player and enemies is not the cost.
 
-**What I changed:** I made three changes at once (one `move_and_slide()` call per frame, enemies on their own
-
----
+</details>
 
 ## Credits
 
-Free low-poly assets will be listed here when they are added (planned: Kenney, Quaternius).
+Asset credits are incomplete.
 
 ## License
 
-all rights reserved
-
+All rights reserved.
