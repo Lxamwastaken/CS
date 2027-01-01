@@ -37,7 +37,7 @@ Keep the existing Outer Gardens route available for comparison. Build the experi
 - [x] 06 Elite modifiers. Add the visible Volatile modifier and move-away counter in [#46](https://github.com/Lxamwastaken/CS/pull/46).
 - [x] 07 Character selection. Add the Swift Vessel profile in [#47](https://github.com/Lxamwastaken/CS/pull/47): faster movement and jump, lower HP and damage.
 - [x] 08 Permanent unlocks. Clear the frenzy to unlock Lookout. Test reload, old saves and unknown keys with `check_unlocks.gd`.
-- [ ] 09 Visible progression. Reflect equipment on the character without hiding enemy warnings.
+- [ ] 09 Visible progression. Three relics now reveal existing gear. Confirm warning visibility in rendered combat before checking off.
 - [ ] 10 Run statistics. Show damage by source, cause of death, route, seed and discoveries.
 - [ ] 11 Endless mode. Carry a build through a loop and verify long-run stability and voluntary exit.
 - [ ] 12 Multiplayer. Revisit after single-player progression is stable. Prototype a two-player encounter before expanding scope.

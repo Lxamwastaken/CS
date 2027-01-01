@@ -8,6 +8,13 @@ const Visitor := preload("res://Pursuit/visitor.gd")
 @onready var player: Player = $"../../Player"
 @onready var run: RunManager = $"../../RunManager"
 @onready var course := get_tree().get_first_node_in_group(&"course") as HighRoad
+# Existing Thief attachments. Leave the throwing hand and head silhouette alone.
+const GEAR := {
+	Relic.FEATHER: "DivineFeather",
+	Relic.STORM: "GodsEye",
+	Relic.CHAIN: "TempleChains",
+}
+
 var ranks: Array[int] = [0, 0, 0, 0, 0, 0]
 var art := Art.new()
 var blades: Array[MeshInstance3D] = []
@@ -23,6 +30,9 @@ func _ready() -> void:
 
 func equip(id: int) -> void:
 	ranks[id] += 1
+	if ranks[id] == 1 and GEAR.has(id):
+		# Stage restoration also replays equip. Never interrupt a throw or slide.
+		player.thief.equip(GEAR[id], true, false)
 	if id == Relic.ORBIT:
 		var knife := KnifeArt.build()[0] if blades.is_empty() else blades[0].mesh
 		while blades.size() < 2 + ranks[id]:
