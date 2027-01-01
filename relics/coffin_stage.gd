@@ -6,6 +6,7 @@ var body := Coffin.build()
 var lid := body.get_node("Lid") as MeshInstance3D
 var eye := Camera3D.new()
 var fire := OmniLight3D.new()
+var rim := OmniLight3D.new()
 
 func _ready() -> void:
 	size = Vector2i(1200, 800)
@@ -29,6 +30,9 @@ func _ready() -> void:
 	fire.position = Vector3(0.03, 0.73, 0.02)
 	fire.light_color = Color("#ff9134")
 	fire.omni_range = 1.85
+	body.add_child(rim)
+	rim.light_color = Color("#4ff5d8")
+	rim.omni_range = 1.4
 
 func _light(from: Vector3, colour: Color, energy: float) -> void:
 	var source := DirectionalLight3D.new()
@@ -50,4 +54,7 @@ func pose(time: float, strike: float) -> void:
 	eye.size = 3.2 - 0.49 * smoothstep(0, strike, time) + 0.55 * release + 0.65 * settle
 	var target := Vector3.UP * (0.49 + 0.45 * release + 0.38 * settle)
 	eye.look_at_from_position(target + Vector3(0, 5.6 - 2.2 * settle, 4.6), target)
-	fire.light_energy = 0.15 * strain + 3.6 * release * (1.0 - 0.83 * settle)
+	var flare := smoothstep(0, 0.12, age) * (1.0 - smoothstep(0.15, 0.62, age))
+	fire.light_energy = 0.3 * strain + 6.0 * flare + 2.4 * release * (1.0 - settle)
+	rim.position = Vector3(-0.4, 0.95 + release * 0.6, 0.8 - 1.55 * smoothstep(0, strike, time))
+	rim.light_energy = (1.1 * strain + 3.0 * release) * (1.0 - settle)
