@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cams2oo8ctgn2" path="res://enemies/enemy.tscn" id="1_qf2do"]
 [ext_resource type="PackedScene" uid="uid://wki6g6wxqshw" path="res://GroveColour/GroveColour/Characters/Boss.tscn" id="2_yxpds"]
+[ext_resource type="Script" path="res://enemies/boss_attack.gd" id="3_attack"]
 
 [sub_resource type="TorusMesh" id="TorusMesh_qf2do"]
 inner_radius = 0.365
@@ -34,3 +35,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7453556, -0.15115356, -0.3
 [node name="CollisionShape3D" parent="." index="1" unique_id=1673018317]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8650402, -0.07578188)
 shape = SubResource("SphereShape3D_yxpds")
+
+[node name="BossAttack" type="Node3D" parent="."]
+script = ExtResource("3_attack")

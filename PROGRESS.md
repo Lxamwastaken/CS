@@ -119,3 +119,8 @@ godot --headless --fixed-fps 60 --script res://tests/check_outer_gardens.gd
 
 - Victory now offers Enter Outer Gardens. StageCarry transfers core weapon stats, movement, health, level progress, relic ranks and the equipped keeper power into Outer Gardens; the new RunManager starts at zero and encounters reset.
 - Added `check_stage_transition.gd` for damage, movement, relic, keeper-power and clock reset coverage. Full Godot/export execution remains pending until the complete remote tree is available; human playtest must confirm the carried build feels earned and the second region feels meaningfully different.
+
+## M10.05 evidence
+
+- Added a final-boss radial pulse with a 0.9 s expanding warning, 5 m radius, 30 damage and grounded-only resolution. Jumping or moving outside the ring is the intended counter; the pulse has a 4.5 s cooldown and short recovery.
+- Added `check_boss_attack.gd` for telegraph bounds, activation, one grounded hit and recovery state. Full Godot/export execution remains pending until the complete remote tree is available; human playtest must compare standing, sprinting and jump responses against the same boss.
