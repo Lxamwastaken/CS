@@ -5,6 +5,7 @@ extends CanvasLayer
 @onready var clock: Label = $ClockFace/Clock
 @onready var level_label: Label = $LevelLabel
 @onready var remaining_label: Label = $RemainingLabel
+@onready var threat_label: Label = $ThreatLabel
 @onready var health_bar: ProgressBar = $HealthBar
 @onready var health_text: Label = $HealthBar/HealthText
 @onready var player := get_tree().get_first_node_in_group("player") as Player
@@ -23,6 +24,7 @@ func _ready() -> void:
 		run.gold_changed.connect(_show_gold)
 		_show_gold(run.gold)
 	remaining_label.visible = false
+	threat_label.text = ""
 
 func _show_gold(total: int) -> void:
 	$Gold.text = "%d Gold" % total
@@ -47,7 +49,25 @@ func _on_health_changed(current: int, maximum: int) -> void:
 	if player.recovering:
 		health_text.text += "   +%d/s" % Player.RECOVERY_RATE
 
+func _update_threat() -> void:
+	var waves := $"../Spawner"
+	if run.frenzy:
+		threat_label.text = "FRENZY  /  %d LEFT" % (run.frenzy_total - run.frenzy_spawned)
+	elif waves.boss_spawned:
+		threat_label.text = "BOSS ACTIVE"
+	elif run.gate_required and run.elapsed >= run.boss_time:
+		threat_label.text = "NEXT  /  FIND THE SOUTH GATE"
+	elif run.elapsed >= run.boss_time - 30.0:
+		threat_label.text = "NEXT  /  BOSS IN %d s" % ceili(run.boss_time - run.elapsed)
+	elif run.elapsed >= 90.0:
+		threat_label.text = "THREAT RISING  /  TANKS JOIN THE WAVE"
+	elif run.elapsed >= 45.0:
+		threat_label.text = "THREAT RISING  /  FAST ENEMIES JOIN THE WAVE"
+	else:
+		threat_label.text = "THREAT  /  FIRST WAVE"
+
 func _process(_delta: float) -> void:
+	_update_threat()
 	if int(run.elapsed) != _second:
 		_second = int(run.elapsed)
 		clock.text = run.clock_text()
@@ -60,3 +80,4 @@ func _process(_delta: float) -> void:
 		remaining_label.visible = is_instance_valid(boss)
 		if boss:
 			remaining_label.text = "Boss    %d / %d HP" % [boss.health, boss.max_health]
+

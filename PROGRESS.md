@@ -4,7 +4,7 @@
 
 - Play **Gold Crest** on `m9/summon-boss` stacked on [#36](https://github.com/Lxamwastaken/CS/pull/36). **Outer Gardens** and **Begin run** still provide the original garden and flat comparisons.
 - Slide north and hold jump at the gold band. The jade path on the right works both ways without jumping. After a miss turn right from the low court. Check whether players can spot the coffin and find the return under pressure. Keep this one ridge until players use it.
-- M9.02 controller feel is still open. Next is 9.09. Show rising world difficulty and the next threat without covering shrine cues.
+- M9.02 controller feel is still open. Next is 9.10. Test escalating overtime after a delayed boss while keeping the gate route open.
 - Earlier stack runs from #7 through #27 in numerical order. See [README](README.md) for controls and playtest routes.
 
 ## Evidence and open questions
@@ -58,6 +58,11 @@
 - Godot 4.8 tests summoned before one second using a repositioned player and after 8:30 using a clock jump. Repeated E produced one boss. The finish test kept five boss picks, victory and retry on all four routes.
 - Layout 42 with a scripted level 40 build at 8:00. Leaving north and jumping only for pounces ended in defeat after all 300 arrivals. Adding a jump every 46 ticks cleared with 5 HP. The east route also finished with 5 HP after the original 60-second test stopped too early. Test the gate under pressure before adjusting difficulty.
 
+## M9.09 evidence
+
+- The HUD mirrors actual escalation thresholds. Fast enemies unlock at 0:45, Tanks at 1:30, the boss warning starts 30 seconds before the run boss time, Gold Crest switches to south-gate guidance after 8:00, and frenzy shows remaining arrivals.
+- Added a Godot 4.8 state-check script covering Begin run, Gold Crest, escalation thresholds, frenzy counts, and shrine-prompt separation. The full headless/export run is pending because this workspace does not contain the complete remote project tree; native Windows and human readability remain open.
+
 ## Low-overhead workflow
 
 1. Read this file and the next unchecked step. Check the latest relevant GitHub head, new PRs and feedback. Inspect older history only for conflicts or dependencies.
@@ -82,3 +87,4 @@ godot --headless --fixed-fps 60 --script res://tests/check_outer_gardens.gd
 4. Run broader regression and export checks at milestones or for changes spanning systems. Keep test failures visible. Describe missing hardware or blocked checks accurately.
 5. Include the checklist and handoff update in the feature PR. Verify the remote base, head and file list. Record the verified link here or in the next handoff. Keep this file short by replacing stale status.
 6. Report the PR, branch to play, tests and one human playtest question. If blocked, preserve the next step and explain the blocker. Skip empty PRs.
+

@@ -21,7 +21,7 @@ Keep the existing Outer Gardens route available for comparison. Build the experi
 - [x] 9.06 Show timed coffin prices and relic options before purchase in [#35](https://github.com/Lxamwastaken/CS/pull/35). Test leaving, insufficient funds, one charge per selection and free earned rewards.
 - [x] 9.07 Place the south boss gate in [#36](https://github.com/Lxamwastaken/CS/pull/36). Verify access from spawn, the low court and opening coffin, plus a return marker after discovery.
 - [x] 9.08 Summon one boss at the Gold Crest gate on `m9/summon-boss`. Verify early and delayed activation, overlapping rewards and five boss picks.
-- [ ] 9.09 Show rising world difficulty and explain the next threat. Keep the display readable during shrine fights.
+- [x] 9.09 Show rising world difficulty and the next threat in [#38](https://github.com/Lxamwastaken/CS/pull/38). Mirror Fast, Tank, boss, gate and frenzy states without covering shrine cues.
 - [ ] 9.10 Test escalating overtime for players who delay the boss. Keep a route to the gate open.
 - [ ] 9.11 Offer a choice to leave after victory or stay for extra pressure and rewards. Test both exits and retry.
 
@@ -41,3 +41,4 @@ Keep the existing Outer Gardens route available for comparison. Build the experi
 - [ ] 10 Run statistics. Show damage by source, cause of death, route, seed and discoveries.
 - [ ] 11 Endless mode. Carry a build through a loop and verify long-run stability and voluntary exit.
 - [ ] 12 Multiplayer. Revisit after single-player progression is stable. Prototype a two-player encounter before expanding scope.
+
