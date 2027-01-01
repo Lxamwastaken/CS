@@ -63,6 +63,12 @@
 - The HUD mirrors actual escalation thresholds. Fast enemies unlock at 0:45, Tanks at 1:30, the boss warning starts 30 seconds before the run boss time, Gold Crest switches to south-gate guidance after 8:00, and frenzy shows remaining arrivals.
 - Added a Godot 4.8 state-check script covering Begin run, Gold Crest, escalation thresholds, frenzy counts, and shrine-prompt separation. The full headless/export run is pending because this workspace does not contain the complete remote project tree; native Windows and human readability remain open.
 
+
+## M9.10 evidence
+
+- Delayed Gold Crest summons now enter a capped overtime ramp after the boss deadline. Arrival cadence, enemy speed and a portion of enemy health rise together, reaching 1.75x speed pressure after 90 seconds. Normal flat, High Road and non-gated runs keep their existing timing.
+- The HUD changes to OVERTIME / SOUTH GATE / +Xs so the player sees both the cost of waiting and the route that remains available. Full Godot execution and human pressure tuning remain open in this pruned workspace.
+
 ## Low-overhead workflow
 
 1. Read this file and the next unchecked step. Check the latest relevant GitHub head, new PRs and feedback. Inspect older history only for conflicts or dependencies.

@@ -29,7 +29,10 @@ func _run() -> void:
 		if run.gate_required:
 			run.elapsed = run.boss_time + 1.0
 			await physics_frame
-			_check(hud.threat_label.text.contains("SOUTH GATE"), "Gold Crest gate guidance")
+			_check(hud.threat_label.text.contains("OVERTIME") and hud.threat_label.text.contains("SOUTH GATE"), "Gold Crest overtime gate guidance")
+			run.elapsed = run.boss_time + 90.0
+			await physics_frame
+			_check(hud.threat_label.text.contains("+90 s"), "Gold Crest overtime timer")
 		else:
 			waves.boss_spawned = true
 			await physics_frame
