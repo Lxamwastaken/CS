@@ -42,3 +42,8 @@ Keep the existing Outer Gardens route available for comparison. Build the experi
 - [ ] 11 Endless mode. Numbered rounds and voluntary retry passed accelerated checks. [#52](https://github.com/Lxamwastaken/CS/pull/52) bounds visitor tracking and checks exit to title in a fixture. Verify sustained live combat and rendered exit before closing.
 - [ ] 12 Multiplayer. Revisit after single-player progression is stable. Prototype a two-player encounter before expanding scope.
 
+
+## M11 — Swarm movement experiments
+
+- [x] 01 Open Gardens. Add a flat 180 × 180 m comparison with local spawns, coffins and voluntary shrines. Run check_open_gardens.gd.
+- [ ] 02 Compare escape routes and uninterrupted straight runs against Outer Gardens before changing swarm behaviour. Check the perimeter and all four corners under live pressure.

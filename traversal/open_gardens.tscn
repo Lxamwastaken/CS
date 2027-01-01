@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://traversal/high_road.tscn" id="1_run"]
+[ext_resource type="Script" path="res://traversal/open_gardens.gd" id="2_flat"]
+
+[node name="OpenGardens" instance=ExtResource("1_run")]
+
+[node name="Ground" parent="."]
+position = Vector3(0, -3, 0)
+scale = Vector3(3, 3, 3)
+
+[node name="Player" parent="."]
+position = Vector3(0, 0.77, 4)
+
+[node name="Spawner" parent="."]
+arena_half_size = 88.0
+long_pounces = true
+
+[node name="ArenaWalls" parent="."]
+scale = Vector3(3, 3, 3)
+
+[node name="SpillwayGardens" parent="."]
+scale = Vector3(3, 3, 3)
+
+[node name="FallenLeaves" parent="."]
+drifts = PackedVector2Array(-73, -64, -59, -30, -33, -55, -12, -71, 8, -63, 44, -71, 67, -49, 75, -15, 53, 9, 64, 29, 74, 52, 39, 61, 12, 74, -19, 54, -51, 69, -72, 36, -61, 6, -26, 9, 3, -8, 13, -26, 32, 25)
+
+[node name="Course" parent="."]
+script = ExtResource("2_flat")
+
+[node name="Runup" parent="Hint"]
+text = "Open Gardens   /   Fangs west. Bell east. Crown south."
+
+[node name="Relics" parent="."]
+opening_chest = true
+regions = Array[PackedVector2Array]([PackedVector2Array(0, -10), PackedVector2Array(-59, -62, -46, -71), PackedVector2Array(57, -62, 41, -70), PackedVector2Array(-62, 54, -51, 69), PackedVector2Array(58, 56, 42, 70), PackedVector2Array(0, -75, 13, -66)])
+
+[node name="Shrines" parent="."]
+altar_sites = PackedVector2Array(61, 0, -61, 0, 0, 61)
+arrival_sites = PackedVector2Array(61, -9, -61, -9, 0, 52)
+cache_sites = PackedVector2Array(61, 18, -61, 18, 0, 61)
+keepers = Array[int]([1, 0, 2])
+guide_radius = 42.0

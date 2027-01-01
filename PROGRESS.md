@@ -2,6 +2,9 @@
 
 ## Resume here
 
+- Play `m11/open-gardens` on #52 via Open Gardens on the title screen. Compare the flat 180 m square with Outer Gardens. Check whether the opening coffin is visible, whether the three shrines are easy to find, and how long a player can safely run straight or circle the perimeter. Keep spawn timing unchanged until measured.
+- Godot 4.8 check_open_gardens.gd passed Enter, four wall rays, corner floors, 400 spawn samples and site data in a reduced fixture using the menu script, course, production collision shapes and base spawner. Stand-ins for art, player and encounter nodes. Verify 1080p menu fit, terrain visuals, live encounters and export in the full project.
+
 - Play `m10/endless-visitor-lifetime` on #51. Godot 4.8 reduced fixture with production KeeperPower, run and results scripts, placeholder actors and title. check_visitor_lifetime.gd measured 1,000 retained array slots before and zero after 1,000 visitor removals, with the final Tollman power awarded. check_endless.gd passed 100 accelerated rounds, retry and Enter to title. Still need sustained live combat, frame/memory measurements, rendered title and export. Keep M10.11 open.
 
 - Play `m10/endless-rounds` stacked on #50. Check the result screen with six relics and all damage sources, especially the last button at 1080p. Compare flat, Gold Crest seed 42 and transfer to Outer Gardens.
