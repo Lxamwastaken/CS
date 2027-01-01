@@ -37,6 +37,8 @@ func _process(_delta: float) -> void:
 	timer.wait_time = lerpf(start_wait, min_wait, t)
 	if run.frenzy:
 		timer.wait_time = frenzy_wait
+	elif run.encore:
+		timer.wait_time = min_wait * 0.45
 	elif gate_required and not boss_spawned and run.elapsed > run.boss_time:
 		timer.wait_time = maxf(min_wait * 0.55, timer.wait_time / _overtime_factor())
 	if not gate_required and not boss_spawned and run.elapsed >= run.boss_time:
@@ -81,12 +83,16 @@ func _pick_entry() -> SpawnEntry:
 	return available[0]
 	
 func _on_timer_timeout() -> void:
-	var count: int = frenzy_batch if run.frenzy else 1
+	if run.encore and run.encore_elapsed >= run.encore_duration:
+		return
+	var count: int = frenzy_batch if run.frenzy else (2 if run.encore else 1)
 	for i in count:
 		_spawn_one()
 		
 func _spawn_one() -> void:
 	if run.frenzy and run.frenzy_spawned >= run.frenzy_total:
+		return
+	if run.encore and run.encore_elapsed >= run.encore_duration:
 		return
 	if get_tree().get_node_count_in_group("enemies") >= max_enemies:
 		return
@@ -96,15 +102,19 @@ func _spawn_one() -> void:
 	var minutes := floorf(run.elapsed / 30.0) * 0.5
 	var speed_t: float = clampf(run.elapsed / ramp_seconds, 0.0, 1.0)
 	var overtime: float = _overtime_factor()
+	var encore_factor: float = 1.0 + clampf(run.encore_elapsed / run.encore_duration, 0.0, 1.0) * 0.5 if run.encore else 1.0
 	var pressure: float = 1.0
 	var frenzy_speed: float = 1.0
 	if run.frenzy:
 		pressure = 1.0 + run.frenzy_elapsed / 15.0
 		frenzy_speed = 1.0 + run.frenzy_elapsed / frenzy_ramp_seconds
-		if course:
-			# Packed slopes can use all six slide attempts against neighbours.
-			# Keep floor and wall slides, then retry the chase next physics tick.
-			enemy.max_slides = 3
+	elif run.encore:
+		pressure = encore_factor
+		frenzy_speed = encore_factor
+	if course:
+		# Packed slopes can use all six slide attempts against neighbours.
+		# Keep floor and wall slides, then retry the chase next physics tick.
+		enemy.max_slides = 3
 	enemy.target = player
 	enemy.max_health = int(enemy.max_health * (1.0 + minutes * health_growth_per_minute) * pressure * (1.0 + (overtime - 1.0) * 0.5))
 	enemy.speed = enemy.speed * (1.0 + speed_t * speed_growth) * frenzy_speed * overtime

@@ -4,6 +4,7 @@ extends CanvasLayer
 @onready var summary: Label = $Center/Box/Summary
 @onready var charms: HBoxContainer = $Center/Box/Charms
 @onready var restart_button: Button = $Center/Box/RestartButton
+@onready var stay_button: Button = $Center/Box/StayButton
 
 var run: RunManager
 var player: Player
@@ -16,6 +17,7 @@ func _ready() -> void:
 	player.died.connect(_show.bind(false))
 	run.run_won.connect(_show.bind(true))
 	restart_button.pressed.connect(_on_restart)
+	stay_button.pressed.connect(_on_stay)
 	$Center/Box/MainMenu.pressed.connect(_on_main_menu)
 
 func _on_charm_picked(upgrade: Upgrade) -> void:
@@ -27,7 +29,10 @@ func _show(won: bool) -> void:
 	message.text = "You survived" if won else "You fell"
 	summary.text = "%s     /     Level %d" % [run.clock_text(), player.level]
 	restart_button.text = "Play again" if won else "Try again"
+	stay_button.visible = won
 	charms.visible = not _picks.is_empty()
+	for child in charms.get_children():
+		child.queue_free()
 	for item: Upgrade in _picks:
 		_add_print(item, _picks[item])
 	visible = true
@@ -52,6 +57,12 @@ func _add_print(item: Upgrade, count: int) -> void:
 	charms.add_child(entry)
 	entry.add_child(icon)
 	entry.add_child(label)
+
+func _on_stay() -> void:
+	get_tree().paused = false
+	visible = false
+	run.continue_after_victory()
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _on_restart() -> void:
 	get_tree().paused = false

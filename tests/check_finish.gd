@@ -136,6 +136,11 @@ func _finish(path: String) -> void:
 	for tick in 4:
 		await process_frame
 	_check(paused and wins == 1 and result.visible and not run.running, "Win once")
+	_check(result.stay_button.visible and result.restart_button.visible, "Victory offers stay and leave")
+	result.stay_button.pressed.emit()
+	await process_frame
+	_check(run.running and run.encore and not result.visible, "Stay resumes an encore")
+	run.running = false
 	var level := player.level
 	player.add_xp(player.xp_needed)
 	_check(player.level == level and not menu.visible, "A late pickup cannot reopen choices on victory")
