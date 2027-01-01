@@ -11,6 +11,7 @@
 
 [ext_resource type="Script" path="res://player/steps.gd" id="9_steps"]
 [ext_resource type="AudioStream" path="res://audio/foley/impactGlass_light_001.ogg" id="10_pickup"]
+[ext_resource type="Script" path="res://player/CrescentAttack.gd" id="11_crescent"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_stuq3"]
 
@@ -65,6 +66,15 @@ volume_db = -15.0
 [node name="VesselAttack" parent="AutoAttack" unique_id=990367094 instance=ExtResource("7_boad6")]
 
 [node name="ThrowingKnives" parent="AutoAttack" unique_id=1230682737 instance=ExtResource("8_kunai")]
+
+[node name="CrescentAttack" type="Node3D" parent="." unique_id=105475752]
+script = ExtResource("11_crescent")
+damage = 8
+attack_range = 10.0
+cooldown = 1.15
+
+[node name="Timer" type="Timer" parent="CrescentAttack"]
+wait_time = 1.15
 
 [node name="Steps" type="AudioStreamPlayer" parent="."]
 script = ExtResource("9_steps")
