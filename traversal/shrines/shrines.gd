@@ -136,12 +136,14 @@ func _offer() -> void:
 		var distance := player.global_position.distance_to(altars[i].position)
 		if distance > 4.0:
 			if distance <= guide_radius:
-				_point_to("Optional shrine", altars[i].position)
+				_point_to("Optional %s shrine" % Pursuit.KINDS[_species(i)], altars[i].position)
 			continue
 		prompt.show()
 		if (get_tree().get_node_count_in_group(&"enemies") >= spawner.max_enemies
 				or get_tree().get_node_count_in_group(&"pursuit_visitors") >= 2):
 			prompt.text = "Clear a pursuer to wake the shrine"
+			if guide_radius > 0:
+				prompt.text = "Clear a pursuer to challenge the Crowned %s" % Pursuit.KINDS[_species(i)]
 			return
 		prompt.text = "E    Challenge the Crowned %s    /    1 charm + Twin jade" % Pursuit.KINDS[_species(i)]
 		if Input.is_action_just_pressed(&"wake_shrine"):
