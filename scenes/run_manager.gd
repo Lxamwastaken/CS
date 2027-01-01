@@ -18,6 +18,8 @@ var frenzy: bool = false
 @export var frenzy_total: int = 300        # enemies spawned during the frenzy
 var frenzy_spawned: int = 0
 var encore := false
+# Round zero is the original encore. A fresh stage starts before it.
+var encore_round := -1
 var encore_elapsed := 0.0
 @export var encore_duration: float = 60.0
 
@@ -92,9 +94,10 @@ func start_frenzy() -> void:
 	frenzy_started.emit()
 
 func continue_after_victory() -> void:
-	if running or encore:
+	if running or encore or not death_cause.is_empty():
 		return
 	frenzy = false
+	encore_round += 1
 	encore = true
 	encore_elapsed = 0.0
 	running = true

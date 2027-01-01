@@ -53,11 +53,15 @@ func _on_health_changed(current: int, maximum: int) -> void:
 
 func _update_threat() -> void:
 	var waves := $"../Spawner"
-	if run.frenzy:
+	if run.encore:
+		var phase := "ENCORE" if run.encore_round == 0 else "ENDLESS %d" % run.encore_round
+		var seconds := ceili(run.encore_duration - run.encore_elapsed)
+		threat_label.text = phase + ("  /  %d s" % seconds if seconds > 0 else "  /  CLEAR THE WAVE")
+	elif run.frenzy:
 		threat_label.text = "FRENZY  /  %d LEFT" % (run.frenzy_total - run.frenzy_spawned)
 	elif waves.boss_spawned:
 		threat_label.text = "BOSS ACTIVE"
-	elif run.gate_required and run.elapsed >= run.boss_time:
+	elif waves.gate_required and run.elapsed >= run.boss_time:
 		var overtime := ceili(run.elapsed - run.boss_time)
 		threat_label.text = "OVERTIME  /  SOUTH GATE  /  +%d s" % overtime
 	elif run.elapsed >= run.boss_time - 30.0:
@@ -80,6 +84,8 @@ func _process(_delta: float) -> void:
 		remaining_label.visible = true
 		var left := run.frenzy_total - run.frenzy_spawned + get_tree().get_node_count_in_group("enemies")
 		remaining_label.text = "Frenzy   /   %d left" % left
+	elif run.encore:
+		remaining_label.visible = false
 	elif $"../Spawner".boss_spawned:
 		var boss := get_tree().get_first_node_in_group(&"final_boss") as Enemy
 		remaining_label.visible = is_instance_valid(boss)
