@@ -10,8 +10,11 @@ Movement rule: timed bunny hops and directional wall jumps should beat sprinting
 
 Keep the existing Outer Gardens route available for comparison. Build the experiment in small increments.
 
-- [x] 9.01 Preserve downhill slide momentum into a jump. Timed bunny hops beat sprinting and repeated sliding on the matched flat route. A shared 31 m/s horizontal cap applies to slide-jumps, bunny hops, wall jumps and Swift Feet. Verified in PR #30 with input-driven speed and cap tests.
-- [ ] 9.02 Improve landing and jump timing. Test buffered jumps, recovery after a missed ledge and steering in the air without losing the current ridge shortcut. Wall jumps must alternate away from the same wall.
+- [x] 9.01 Preserve downhill slide momentum into a jump and cap horizontal velocity at 31 m/s in #30. See 9.02 for the corrected slide comparison.
+- [x] 9.02 Improve jump buffering, landing timing and air control on `m9/landing-control`. Verify missed-ledge recovery and the ridge shortcut.
+  - [x] Reward timed bunny hops over repeated slides and sprinting. Compare late jumps, early buffers and button spam.
+  - [x] Reward directional wall exits and combined chains over both baselines. Require landing before another kick, including at corners. Test with zero and five Swift Feet stacks.
+- [ ] 9.02 playtest. Confirm timing, camera comfort and usable wall exits in Outer Gardens alongside the measured route tests.
 - [ ] 9.03 Add one elevated route with a visible destination, a shortcut and a safe way back. Expand further only if players use it.
 - [ ] 9.04 Vary coffin and shrine placement across reachable sites. Reproduce layouts by seed and check that every reward has a return path.
 - [ ] 9.05 Give enemies run-local gold drops. Show the total separately from XP and clear it on retry.
