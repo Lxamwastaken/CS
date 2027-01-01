@@ -53,5 +53,17 @@ func _test() -> void:
 	await scene_changed
 	run = get_first_node_in_group("run_manager")
 	_check(not paused and run.encore_round == -1 and run.damage_by_source.is_empty(), "Fresh retry")
+	run.set_process(false)
+	run.running = false
+	screen = current_scene.get_node("CanvasLayer")
+	run.run_won.emit()
+	_accept(screen.stay_button)
+	run._process(run.encore_duration)
+	_accept(screen.stay_button)
+	run._process(run.encore_duration)
+	_check(paused and screen.summary.text.contains("Endless 1"), "Endless exit checkpoint")
+	_accept(screen.get_node("Center/Box/MainMenu"))
+	await scene_changed
+	_check(not paused and current_scene.scene_file_path == "res://ui/menu/title.tscn", "Leave to title")
 	print("Endless failures: ", failures)
 	quit(1 if failures else 0)

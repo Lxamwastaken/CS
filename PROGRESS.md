@@ -2,6 +2,8 @@
 
 ## Resume here
 
+- Play `m10/endless-visitor-lifetime` on #51. Godot 4.8 reduced fixture with production KeeperPower, run and results scripts, placeholder actors and title. check_visitor_lifetime.gd measured 1,000 retained array slots before and zero after 1,000 visitor removals, with the final Tollman power awarded. check_endless.gd passed 100 accelerated rounds, retry and Enter to title. Still need sustained live combat, frame/memory measurements, rendered title and export. Keep M10.11 open.
+
 - Play `m10/endless-rounds` stacked on #50. Check the result screen with six relics and all damage sources, especially the last button at 1080p. Compare flat, Gold Crest seed 42 and transfer to Outer Gardens.
 - Slide north and hold jump at the gold band. The jade path on the right works both ways without jumping. After a miss turn right from the low court. Check whether players can spot the coffin and find the return under pressure. Keep this one ridge until players use it.
 - M9.02 controller feel is still open. M10.09 needs a rendered visibility check. Before multiplayer, play a full encore and repeated Endless rounds. Check frame time, memory, HUD readability and exit to title with a late build.
