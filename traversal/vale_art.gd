@@ -35,6 +35,8 @@ func _spire(at: Vector3, height: float) -> void:
 	_block(at + Vector3.UP * height, Vector3(1.6, 2.4, 1.6), JADE, 0.08)
 
 # Small clumps leave the middle and the attack warning plane readable.
+const SPRING := Vector3(39, 0.32, 28)
+
 func meadow(course: HighRoad) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 603
@@ -43,6 +45,8 @@ func meadow(course: HighRoad) -> void:
 		var bloom := i % 4 == 0
 		for j in 9:
 			var p := centre + Vector2(rng.randf_range(-2.6, 2.6), rng.randf_range(-1.3, 1.3))
+			if (p - Vector2(SPRING.x, SPRING.z)).length() < 12:
+				continue
 			var foot := Vector3(p.x, 0, p.y)
 			foot.y = course.height_at(foot) - 0.02
 			var height := rng.randf_range(0.13, 0.42)
@@ -54,6 +58,54 @@ func meadow(course: HighRoad) -> void:
 				_face(foot+side, foot-side, tip, tint)
 			if bloom and j < 4:
 				_block(foot + Vector3.UP * height * 0.8, Vector3(0.14, 0.09, 0.14), GOLD if i % 8 else LIGHT, 1.6)
+
+# A thin sheet of water on the flat southeast shelf, below the attack decals.
+static func _shore(angle: float) -> Vector3:
+	var radius := 1.0 + 0.11 * sin(3.0 * angle) + 0.07 * cos(5.0 * angle)
+	return Vector3(cos(angle) * 10, 0, sin(angle) * 6.7) * radius
+
+func spring() -> void:
+	var centre := SPRING + Vector3.UP * 0.016
+	var colours := [Color("#236b76"), Color("#328c90"), Color("#50b7ae"), Color("#95d9bd"), Color("#d4c891")]
+	var bands := [0.0, 0.38, 0.68, 0.89, 1.0, 1.08]
+	for i in 48:
+		var a := _shore(TAU * i / 48)
+		var b := _shore(TAU * (i + 1) / 48)
+		for j in colours.size():
+			var p: Vector3 = centre + a * bands[j]
+			var q: Vector3 = centre + b * bands[j]
+			var r: Vector3 = centre + a * bands[j+1]
+			var s: Vector3 = centre + b * bands[j+1]
+			_face(p, r, s, colours[j])
+			if j > 0:
+				_face(p, s, q, colours[j])
+		if i % 7 < 3:
+			var pad := centre + a * (0.77 + 0.08 * sin(i))
+			_block(pad, Vector3(0.75, 0.018, 0.65), MOSS)
+			if i % 7 == 0:
+				_block(pad + Vector3.UP * 0.018, Vector3(0.22, 0.14, 0.22), LIGHT, 1.55)
+		if i % 9 < 4:
+			var size := 0.6 + 0.36 * cos(i)
+			_block(centre + a * 1.09, Vector3(size, 0.32 * size, size * 1.35), INK, 0.64)
+
+func gold_bank(course: HighRoad) -> void:
+	# Private seed keeps decoration independent of combat rolls.
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 193
+	for i in 650:
+		var t := rng.randf_range(-1.0, 1.0)
+		var p := Vector3(-37 + 7 * t * t + rng.randfn(0, 1.8), 0, 24 + 13 * t)
+		p.y = course.height_at(p)
+		var stem := Vector3(0.08, rng.randf_range(0.16, 0.43), 0.06)
+		var side := Vector3.RIGHT * 0.06
+		_face(p-side, p+side, p+stem, MOSS)
+		_face(p+side, p-side, p+stem, MOSS)
+		var tip := p + stem
+		var tint := GOLD if i % 5 else Color("#ffdf77")
+		var x := Vector3.RIGHT * 0.16
+		var z := Vector3.BACK * 0.16
+		_face(tip-x, tip-z, tip+x, tint)
+		_face(tip+x, tip+z, tip-x, tint)
 
 func landmarks() -> MeshInstance3D:
 	# North sundial, twin western fangs, the eastern bell and southern crown.

@@ -66,13 +66,44 @@ func _test() -> void:
 	player.global_position = spawn
 	player.velocity = Vector3.ZERO
 	for action in ["move_forward", "slide"]:
-		var press := InputEventAction.new()
-		press.action = action
-		press.pressed = true
-		Input.parse_input_event(press)
+		_action(action, true)
 	for i in 150:
 		await physics_frame
 	var travel := spawn.z - player.global_position.z
 	_check(travel > 20 and player.is_on_floor(), "Downhill run")
+	for action in ["move_forward", "slide"]:
+		_action(action, false)
+	for weapon in ["AutoAttack", "CrescentAttack"]:
+		player.get_node(weapon).process_mode = Node.PROCESS_MODE_DISABLED
+	for centre: Vector3 in [Vector3(-23, 0, -30), Vector3(-34, 0, 24), Vector3(39, 0, 28)]:
+		await _cross(course, player, centre)
 	print("Sunfall Vale failures: ", failures, "  max grade: ", steepest, "  travel: ", travel)
 	quit(1 if failures else 0)
+
+func _action(action: String, down: bool) -> void:
+	var event := InputEventAction.new()
+	event.action = action
+	event.pressed = down
+	Input.parse_input_event(event)
+
+func _cross(course: HighRoad, player: Player, centre: Vector3) -> void:
+	var start := centre + Vector3.BACK * 12
+	start.y = course.height_at(start) + 0.08
+	player.global_position = start
+	player.velocity = Vector3.ZERO
+	player.view_yaw = 0.0
+	var guard := preload("res://enemies/enemy.tscn").instantiate() as Enemy
+	guard.target = player
+	current_scene.add_child(guard)
+	var behind := start + Vector3.BACK * 3
+	behind.y = course.height_at(behind) + 0.02
+	guard.global_position = behind
+	_action("move_forward", true)
+	for i in 180:
+		await physics_frame
+	_action("move_forward", false)
+	_check(player.global_position.z < centre.z - 10 and player.is_on_floor(), "Run across %s" % centre)
+	for i in 270:
+		await physics_frame
+	_check(guard.global_position.z < centre.z - 6 and guard.is_on_floor(), "Guard across %s" % centre)
+	guard.free()
