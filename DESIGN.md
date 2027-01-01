@@ -21,7 +21,7 @@ Keep the environment visible during coffin choices. Let players skip the reveal 
 
 - Keep the flat run and the existing Outer Gardens experience available as comparisons. Put major rule changes behind a separate playable route until evaluated.
 - Preserve Sweep +1 per pick, voluntary shrine activation, distinct jade and relic rewards, five boss picks and reliable retry.
-- Reward skillful movement without making speed upgrades mandatory. Test slopes, camera control, Swift Feet and missed jumps together.
+- Reward skillful movement without making speed upgrades mandatory. Timed bunny hops should preserve momentum and beat sprinting or repeated slide and dash use on a comparable route. Directional wall jumps should launch away from airborne wall contact and reject same-wall spam. Apply a shared 31 m/s horizontal cap to slides, hops, wall jumps, dashes and Swift Feet stacking. Test slopes, camera control, Swift Feet and missed jumps together.
 - Give threats a visible cue and a practical response. Measure how long fights last across builds before raising HP. Avoid erasing the benefit of a good build through automatic scaling.
 - Keep earned gold separate from XP. Show prices and what the player receives before commitment.
 - Prefer original mechanics and art rooted in the Thief and the keepers. Use Risk of Rain 2 and Megabonk as references for exploration, momentum and interacting builds.
@@ -29,3 +29,4 @@ Keep the environment visible during coffin choices. Let players skip the reveal 
 ## Review question
 
 What decision does this change give the player, and how will a playtest reveal whether that decision was interesting? If the answer is unclear, narrow the experiment before adding content.
+

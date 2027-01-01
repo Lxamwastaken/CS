@@ -81,6 +81,8 @@ Try both routes with a pack on your heels before level 20. If repeating the same
 
 After importing the project, run `godot --headless --fixed-fps 60 --script res://tests/check_high_road.gd` from the project root to check traversal, pursuit, pickups and retry.
 
+The movement regressions measure timed hops, slide-jump bank speed, Swift Feet stacking, the 31 m/s horizontal cap and directional wall jumps. Run `godot --headless --fixed-fps 60 --script res://tests/check_momentum.gd` and `godot --headless --fixed-fps 60 --script res://tests/check_speed_compare.gd`.
+
 ### Outer Gardens playtest
 
 Choose **Outer Gardens** to try a 96 × 96 m course around the High Road jump. **Begin run** and **High Road** still use the 60 × 60 m court.
@@ -274,3 +276,4 @@ Free low-poly assets will be listed here when they are added (planned: Kenney, Q
 ## License
 
 all rights reserved
+
