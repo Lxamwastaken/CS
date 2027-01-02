@@ -80,5 +80,9 @@ func _test() -> void:
 	paused = false
 	sample.frame_times = PackedInt64Array(range(20, 0, -1))
 	ok = ok and sample._p95_us() == 19 and sample.frame_times[0] == 20
+	current_scene.queue_free()
+	await process_frame
+	OS.delay_msec(160)
+	await process_frame
 	print("Baseline observer passed: ", ok)
 	quit(0 if ok else 1)

@@ -28,6 +28,7 @@ const SlidePose := preload("res://player/slide_pose.gd")
 @onready var pivot: Node3D = $Pivot
 @onready var thief: Node3D = $Pivot/Thief
 @onready var auto_attack: AutoAttack = $AutoAttack
+@onready var crescent: CrescentAttack = $CrescentAttack
 @onready var pickup: AudioStreamPlayer = $Pickup
 @onready var _run := get_tree().get_first_node_in_group(&"run_manager") as RunManager
 
@@ -261,6 +262,9 @@ func add_xp(amount: int) -> void:
 
 
 func _apply_to(current: float, upgrade: Upgrade) -> float:
+	if upgrade.stat == Upgrade.Stat.CRESCENT_COOLDOWN:
+		# A new blade cannot launch until the previous one returns.
+		return maxf(crescent.flight_seconds * 2.0, current * upgrade.amount)
 	if upgrade.mode == Upgrade.Mode.ADD:
 		return current + upgrade.amount
 	return current * upgrade.amount                          # the multiply case
@@ -268,6 +272,12 @@ func _apply_to(current: float, upgrade: Upgrade) -> float:
 
 func apply_upgrade(upgrade: Upgrade) -> void:
 	match upgrade.stat:
+		Upgrade.Stat.CRESCENT_DAMAGE:
+			if crescent.equipped:
+				crescent.damage = int(_apply_to(crescent.damage, upgrade))
+		Upgrade.Stat.CRESCENT_COOLDOWN:
+			if crescent.equipped:
+				crescent.cooldown = _apply_to(crescent.cooldown, upgrade)
 		Upgrade.Stat.DAMAGE:
 			auto_attack.damage = int(_apply_to(auto_attack.damage, upgrade))
 		Upgrade.Stat.ATTACK_SPEED:

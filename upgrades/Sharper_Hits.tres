@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_73vct")
 illustration = ExtResource("2_ink")
-description = "Damage per hit"
+description = "Kunai damage"
 display_name = "Sharper Hits"
 amount = 5.0
 metadata/_custom_type_script = "uid://xawalhn26q14"

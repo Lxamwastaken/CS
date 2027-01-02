@@ -24,6 +24,9 @@ gate_required = true
 [node name="RunManager" parent="."]
 gold_enabled = true
 
+[node name="level_up" parent="."]
+crescent_choices = true
+
 [node name="Player" parent="."]
 position = Vector3(0, 6.7, 26)
 

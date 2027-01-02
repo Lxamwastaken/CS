@@ -1,6 +1,7 @@
 extends SceneTree
 ## godot --headless --fixed-fps 60 --script res://tests/measure_vale_opening.gd -- --layout-seed=42
 ## Repeat with --vale-swarms. Same input schedule and first-slot pick policy.
+## Add --focus-crescent to collect the blade and spend available picks on it.
 const KEYS := [KEY_W, KEY_D, KEY_S, KEY_A]
 var hits := 0
 var last_hp := 100
@@ -39,6 +40,7 @@ func _run() -> void:
 	var menu = current_scene.get_node("level_up")
 	player.health_changed.connect(_health)
 	var limit := 90 if "--short" in OS.get_cmdline_user_args() else 300
+	var focus := "--focus-crescent" in OS.get_cmdline_user_args()
 	var step := 0
 	var peak := 0
 	var times := PackedInt64Array()
@@ -49,13 +51,16 @@ func _run() -> void:
 			if not menu.visible or menu.pending <= 0:
 				break
 			var before: int = menu.pending
-			_key(KEY_1, true)
-			_key(KEY_1, false)
+			var choice := KEY_4 if focus and menu.buttons.get_child_count() == 4 else KEY_1
+			_key(choice, true)
+			_key(choice, false)
 			if menu.pending >= before:
 				quit(1)
 				return
 			await process_frame
 			continue
+		if focus and step in [58, 60]:
+			_key(KEY_E, step == 58)
 		if step % 180 == 0:
 			if held != KEY_NONE:
 				_key(held, false)
@@ -70,11 +75,14 @@ func _run() -> void:
 			print("OPEN t=", window, " arrivals=", waves._arrivals, " peak=", peak, " hits=", hits, " level=", player.level)
 			window += 30
 	_key(held, false)
+	_key(KEY_E, false)
+	print("LOADOUT crescent=", player.crescent.equipped, " damage=", player.crescent.damage,
+			" cooldown=", player.crescent.cooldown, " sources=", run.damage_by_source)
 	times.sort()
 	print("OPEN end=%.2f hp=%d hits=%d first=%.2f longest=%.2f arrivals=%d peak=%d level=%d gold=%d p95_us=%d" % [
 		run.elapsed, player.health, hits, first_hit, maxf(longest, run.elapsed - last_hit),
 		waves._arrivals, peak, player.level, run.gold, times[int(times.size() * 0.95)]])
-	var ok := run.elapsed >= limit or player.health == 0
+	var ok := (run.elapsed >= limit or player.health == 0) and player.crescent.equipped == focus
 	current_scene.queue_free()
 	await process_frame
 	OS.delay_msec(160)

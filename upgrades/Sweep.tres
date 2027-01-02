@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_6wcyq")
 illustration = ExtResource("2_ink")
-description = "Targets per throw"
+description = "Kunai targets"
 display_name = "Sweep"
 stat = 6
 amount = 1.0
