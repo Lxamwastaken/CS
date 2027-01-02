@@ -65,19 +65,13 @@ func _volley(hits: Array[Enemy]) -> void:
 	art.volley(self, cuts, arcs)
 
 func _projectile_pierce_budget() -> int:
-	return mini(4, ranks[Relic.FEATHER] + (1 if _projectile_resonance() else 0))
+	return Relic.pierce_budget(ranks)
 
 func _projectile_arc_budget() -> int:
-	return mini(4, 1 + ranks[Relic.STORM] + (1 if _projectile_resonance() else 0))
-
-func _projectile_resonance() -> bool:
-	return ranks[Relic.FEATHER] >= 2 and ranks[Relic.STORM] >= 2
+	return Relic.arc_budget(ranks)
 
 func movement_landing_radius() -> float:
-	return 3.0 + ranks[Relic.EARTH] + (1.0 if _movement_resonance() else 0.0)
-
-func _movement_resonance() -> bool:
-	return ranks[Relic.EARTH] > 0 and ranks[Relic.CLOAK] > 0
+	return Relic.landing_radius(ranks)
 
 func _extend(first: Enemy, axis: Vector3, count: int, crowd: Array[Node], struck: Array[Enemy],
 		links: PackedVector3Array) -> void:

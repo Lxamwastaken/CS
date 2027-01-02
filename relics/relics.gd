@@ -100,6 +100,9 @@ func _physics_process(_delta: float) -> void:
 	prompt.show()
 	var paid := _shops.has(nearest)
 	if distance <= REACH:
+		if not _has_upgrade():
+			prompt.text = "All relics at full power"
+			return
 		prompt.text = "Pallbearer coffin"
 		if paid:
 			prompt.text = "Relic coffin    /    %d Gold" % PRICE
@@ -153,6 +156,12 @@ func on_enemy_defeated(enemy: Enemy) -> void:
 	_drops += 1
 	_spawn(enemy.global_position)
 
+func _has_upgrade() -> bool:
+	for id in effects.ranks.size():
+		if Relic.can_upgrade(id, effects.ranks):
+			return true
+	return false
+
 func _open(chest: MeshInstance3D) -> void:
 	if not chests.has(chest) or not run.running or choices.visible:
 		return
@@ -163,7 +172,7 @@ func _open(chest: MeshInstance3D) -> void:
 		var offers: Array[int] = []
 		for offset in effects.ranks.size():
 			var id := (_shops[chest] + offset) % effects.ranks.size()
-			if effects.ranks[id] < Relic.RANKS.size():
+			if Relic.can_upgrade(id, effects.ranks):
 				offers.append(id)
 			if offers.size() == 3:
 				break
@@ -172,10 +181,12 @@ func _open(chest: MeshInstance3D) -> void:
 		return
 	var pool: Array[int] = []
 	for id in effects.ranks.size():
-		if effects.ranks[id] < Relic.RANKS.size():
+		if Relic.can_upgrade(id, effects.ranks):
 			pool.append(id)
+	if pool.is_empty():
+		return
 	var hand: Array[int] = []
-	for i in 3:
+	for i in mini(3, pool.size()):
 		hand.append(pool.pop_at(_rng.randi_range(0, pool.size() - 1)))
 	_consume(chest)
 	choices.offer_relics(hand, effects.ranks)
@@ -209,7 +220,7 @@ func _refresh_inventory() -> void:
 		icon.custom_minimum_size = Vector2(76, 66)
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		icon.tooltip_text = Relic.NAMES[slot] + "\n" + Relic.describe(slot, rank)
+		icon.tooltip_text = Relic.NAMES[slot] + "\n" + Relic.describe(slot, effects.ranks)
 		inventory.add_child(icon)
 		var label := Label.new()
 		label.text = Relic.RANKS[rank - 1]

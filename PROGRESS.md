@@ -2,7 +2,19 @@
 
 ## Resume here
 
-Play `m11/vale-local-pressure` above #81. Normal launches retain standard pacing.
+Play `m11/relic-offer-caps` above #82. Normal launches retain standard pacing.
+
+### Relic choices
+
+With Razor Feather II, Storm Pendant II already reaches four targets. Paid and free coffins skip Storm III in that case. Without the pair, Storm III remains useful. Preview and inventory now show effective pierce, lightning and landing radius. At exhaustion, keep the coffin closed. Check card readability with the paired relics at 720p and 1080p.
+
+Godot 4.8 headless runtime subset. The expanded coffin price test reproduced a redundant offer, incorrect preview and a null draw with fewer than three candidates on #82. Passed after the fix along with relic builds, chest reveal, relics, weapon choices, keeper power, Vale waves and Endless. Windows preset PCK passed coffin prices, relic builds and Sunfall with --vale-swarms. Complete source import, native export and rendered play remain open.
+
+### Route and build probes on #82
+
+Temporary headless input probes on layout 118, seed 42, 60 Hz. Replacing W/D/S/A with W/S/W/S every 180 ticks in measure_vale_opening produced a contact death at 27.8 s in both modes, 13 hits and 12 peak. The trial starts at 30 s. The same first-slot policy chose Tough Skin, Long Arm twice and Magnet. The square survived 90 s. Test real turns and dodges before increasing pressure.
+
+Gate fixture only. In check_live_frenzy's regular-jump Vale run, replace 0/5/10 of ten Sharper Hits picks with Moon Edge at level 40. Kunai focus cleared 300 with 19 HP after five boss picks. Mixed and Crescent focus died to contact before Frenzy at 35.77 and 40.90 s after gate setup. All kept ten Sweep, six Quick Strikes, four Long Arm and projectile relics. This favors kunai. Compare builds that also redirect speed picks to Moon Tempo and match neutral relics before tuning. No Q input or full-run progression measured.
 
 ### Local pressure
 

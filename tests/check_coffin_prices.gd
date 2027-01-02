@@ -100,9 +100,46 @@ func _test() -> void:
 	loot.shrines._open()
 	await _free_choice()
 	_check(loot.shrines.spent[2] and loot.chests.is_empty(), "Pallbearer reward stays free")
+	await _capped_offers()
 	current_scene.queue_free()
 	await process_frame
 	OS.delay_msec(160)
 	await process_frame
 	print("Coffin price failures ", failures)
 	quit(1 if failures else 0)
+
+func _capped_offers() -> void:
+	var fx := loot.effects
+	var menu := loot.choices
+	var gold := loot.run.gold
+	var chest := loot._spawn(loot.player.position)
+	loot._shops[chest] = Loot.Relic.STORM
+	fx.ranks.assign([2, 1, 0, 0, 0, 0])
+	await _approach(chest)
+	await _tap(KEY_E)
+	var first = menu.buttons.get_child(0)
+	_check(first.title == "Storm Pendant" and first.detail.contains("4 foes"), "Preview the bonus arc before buying")
+	_check(fx.ranks[Loot.Relic.STORM] == 1, "Preview leaves ranks intact")
+	await _tap(KEY_ESCAPE)
+	fx.ranks[Loot.Relic.STORM] = 2
+	await _tap(KEY_E)
+	_check(menu.buttons.get_child_count() == 3, "Replace capped offer with another relic")
+	for card in menu.buttons.get_children():
+		_check(card.title != "Storm Pendant", "Do not sell an empty third rank")
+	await _tap(KEY_ESCAPE)
+	_check(loot.run.gold == gold, "Browsing still costs nothing")
+	fx.ranks.assign([1, 2, 0, 0, 0, 0])
+	await _tap(KEY_E)
+	_check(menu.buttons.get_child(0).title == "Storm Pendant", "Third rank still available without the combo")
+	await _tap(KEY_ESCAPE)
+	loot._shops.erase(chest)
+	fx.ranks.assign([3, 2, 3, 3, 3, 2])
+	await _tap(KEY_E)
+	await _tap(KEY_SPACE)
+	_check(menu.buttons.get_child_count() == 1 and menu.buttons.get_child(0).title == "Phantom Cloak", "Last useful free choice")
+	await _tap(KEY_1)
+	_check(not paused and loot.run.gold == gold and fx.ranks[Loot.Relic.CLOAK] == 3, "Finish without charge")
+	var spare := loot._spawn(loot.player.position)
+	await _approach(spare)
+	await _tap(KEY_E)
+	_check(not paused and loot.chests.has(spare) and loot.prompt.text.contains("full power"), "No empty hand at cap")

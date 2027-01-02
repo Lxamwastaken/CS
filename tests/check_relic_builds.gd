@@ -19,11 +19,14 @@ func _run() -> void:
 	effects.equip(Relic.EARTH)
 	effects.equip(Relic.CLOAK)
 	_check(effects.movement_landing_radius() == 5.0, "Earthbreaker and Phantom Cloak widen landing radius")
+	_check(Relic.describe(Relic.EARTH, effects.ranks).contains("5 metres"), "Show cloak bonus")
 	for i in 2:
 		effects.equip(Relic.FEATHER)
 		effects.equip(Relic.STORM)
 	_check(effects._projectile_pierce_budget() == 3, "Projectile resonance adds one pierce link")
 	_check(effects._projectile_arc_budget() == 4, "Projectile arc budget is capped")
+	_check(Relic.describe(Relic.FEATHER, effects.ranks).contains("3 more"), "Show pierce bonus")
+	_check(Relic.describe(Relic.STORM, effects.ranks).contains("4 foes"), "Show arc bonus")
 	for i in 4:
 		effects.equip(Relic.FEATHER)
 		effects.equip(Relic.STORM)

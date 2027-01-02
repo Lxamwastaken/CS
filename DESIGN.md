@@ -70,6 +70,7 @@ Keep the environment visible during coffin choices. Let players skip the reveal 
 - Make room for much larger swarms by profiling ground jade and active combat together. Reserve physics layer 4 for player pickup detection. Keep each drop visible and collectible at its original location with its own XP and gold. Preserve the boss drop's five picks.
 - Keep earned gold separate from XP. Show prices and what the player receives before commitment.
 - Elite modifiers must be visible before they matter and have an obvious counter; a modifier cannot be just hidden HP.
+- Offer ranks that improve the current build. Use the combat calculations for combo previews and inventory descriptions. A four-target Storm Pendant has reached its cap even at rank II. Preserve the usual price and let players leave the shop for free.
 - Relic interactions must be bounded and legible: movement combinations can widen a landing response, projectile combinations can add links, but repeated effects must have a hard budget and a measurable crowd-performance test.
 - Prefer original mechanics and art rooted in the Thief and the keepers. Tollman Wave hits once at the cast position. At cast time take 60% of the highest equipped weapon damage, rounded up. Never sum weapons or count an unequipped Crescent. Its horizontal ring should finish at the hit radius even when the player moves away. A stolen power must be earned, visibly equipped, explicitly replaceable and cooldown-bound. Use Risk of Rain 2 and Megabonk as references for exploration, momentum and interacting builds.
 

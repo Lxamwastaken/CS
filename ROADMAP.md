@@ -12,6 +12,7 @@ Each checkbox is a proposed playable change. Split large items into testable ste
 - [x] [Optional Crescent pickup](https://github.com/Lxamwastaken/CS/pull/78). Start with kunai and collect the second weapon on Sunfall.
 - [x] [Independent Crescent choices](https://github.com/Lxamwastaken/CS/pull/79). Preserve player upgrades and three regular draws.
 - [x] [Tollman Wave weapon scaling](https://github.com/Lxamwastaken/CS/pull/80). Let a focused Crescent power Q and preserve the stronger kunai when it leads.
+- [x] [Useful relic offers](https://github.com/Lxamwastaken/CS/pull/83). Skip capped lightning ranks, preview combo effects and handle short or exhausted hands.
 - [ ] Compare focused kunai, focused Crescent and mixed picks through the gate on seed 118. Check fourth-card readability and whether relic and Q scaling still over-reward kunai.
 - [x] [Decision markers](https://github.com/Lxamwastaken/CS/pull/76). Log voluntary detours and build-changing picks alongside player-reported dodges and actual rewards.
 - [ ] Replay seed 118. Record first voluntary detour, first build-changing choice and longest stretch without a decision. Compare with the existing swarm experiment before changing combat balance.
