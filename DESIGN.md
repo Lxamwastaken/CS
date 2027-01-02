@@ -36,6 +36,8 @@ Keep ordinary enemies vulnerable to overwhelming damage. Use occasional threats 
 
 Judge recovery by the crowd that remains, room to move and player-reported dodges. Compare burst and recovery windows separately. Fewer arrivals can still leave a growing crowd.
 
+Sample nearby live enemies up to ten times per game second within 4.5 metres, the reach of Tollman Wave. Exclude arrivals, dead enemies and queued removals. Count a sample as surrounded when no empty horizontal half-circle remains between their centres. Terrain, enemy size and incoming attacks can change the actual escape options. Keep F9 reports separate.
+
 Endless rounds may become safely AFK after a build has earned overwhelming power. Treat that as a late-run reward while measuring swarm frame time before moving the same density into early stages.
 
 Sunfall Vale is the single player-facing map. Keep comparison scenes accessible for tests. Ship the active character rig. Keep the two broken standalone Vessel previews out of the Windows pack until their source models exist. Prioritize pressure from surrounding crowds and recovery between swarms. Use `--vale-swarms` to compare bursts against ordinary launches. Count enemies and hits separately. Only a player can say which dodge felt necessary. Keep health, damage, special attacks and Endless balance fixed during pacing experiments.

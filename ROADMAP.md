@@ -23,6 +23,7 @@ Each checkbox is a proposed playable change. Split large items into testable ste
 - [ ] Verify Crescent readability, rapid kunai in live crowds and rendered upgrade accounting. Play through the gate, five picks, frenzy and Endless on Vale.
 - [x] [Opt-in Vale swarm comparison](https://github.com/Lxamwastaken/CS/pull/68). Add repeatable input playback and record peak enemies and frame time per window.
 - [x] [Measure separate ten-second phases](https://github.com/Lxamwastaken/CS/pull/81). Compare arrivals with actual crowd size, hits, progression and wall-frame p95.
+- [x] [Measure nearby threats and F9 dodge reports](https://github.com/Lxamwastaken/CS/pull/82) in matching live and scripted Sunfall windows.
 - [ ] Compare five minutes with and without `--vale-swarms` in rendered play. Record forced dodges, build, progression and frame times before enabling changes by default or tuning interception and special attacks. Preserve Endless.
 
 **Active work starts here.** Follow the first open M11 step. M9 and M10 below retain outstanding playtests. Keep routine cleanup in separate PRs so it cannot change the comparison. The aim is a hard opening, an earned snowball and late threats that still demand attention.

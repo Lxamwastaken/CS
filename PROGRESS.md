@@ -2,7 +2,13 @@
 
 ## Resume here
 
-Play `m11/vale-pressure-windows` above #80. Normal launches retain standard pacing.
+Play `m11/vale-local-pressure` above #81. Normal launches retain standard pacing.
+
+### Local pressure
+
+Use `godot --script res://tests/record_baseline.gd -- --layout-seed=118` and select Sunfall. Repeat with `--vale-swarms`. Compare ten-second BASELINE window rows across the first five minutes. Tap F9 only for a forced dodge. Window rows include the count alongside nearby enemies and how often they surrounded the player. Open and Outer Gardens retain twenty-second windows. Add `--observe` to the scripted opening replay below to use the same observer. Scripted replays never supply F9.
+
+Godot 4.8 headless runtime subset at 60 Hz, layout 118, combat seed 42, 90 seconds, slot one, same WASD route as #81. Each mode returned nine windows of 100 samples. All window hits and arrivals matched PHASE and both runs retained the earlier totals. Standard → swarm peak 43 → 58, mean live enemies within 4.5 m 0.159 → 0.100, surrounded 0/900 each, hits 9 → 7, level 10 → 6, wall-frame p95 13.9 → 16.8 ms. check_baseline passed in both modes with a staged ring, open side, exclusions, F9 and window reset. No rendered or human observations. Compare more routes and actual picks before drawing conclusions about interception or changing spawn budgets.
 
 ### Sunfall pressure by phase
 
@@ -80,7 +86,7 @@ Godot 4.8, seed 42, fixed 60 FPS. Run check_boss_attack, check_elite_modifier, c
 
 ### Sunfall Vale swarm comparison
 
-Run `godot --script res://tests/record_baseline.gd -- --layout-seed=42` from the project. Choose Sunfall Vale, tap F9 for each forced dodge and repeat with `--vale-swarms` appended. Compare the 20-second window rows for peak population, hits, build and wall frame p95 in microseconds. Pauses reset the frame clock. Check XP visibility and rapid throws. Alternate test order on the second pair.
+Run `godot --script res://tests/record_baseline.gd -- --layout-seed=42` from the project. Choose Sunfall Vale, tap F9 for each forced dodge and repeat with `--vale-swarms` appended. Compare the 10-second window rows for peak population, hits, build and wall frame p95 in microseconds. Pauses reset the frame clock. Check XP visibility and rapid throws. Alternate test order on the second pair.
 
 From 30 to 300 seconds the trial cycles 10 seconds of triple arrival rate while below 40 live enemies, 10 seconds at half rate, then 10 seconds at normal rate. At 40 the burst returns to normal arrivals. The ordinary population limit still applies.
 
