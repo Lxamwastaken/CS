@@ -6,9 +6,9 @@ func _initialize() -> void:
 	_check.call_deferred()
 
 func _check() -> void:
-	var arena := preload("res://scenes/main.tscn").instantiate()
-	root.add_child(arena)
-	current_scene = arena
+	change_scene_to_file("res://scenes/main.tscn")
+	await scene_changed
+	var arena := current_scene
 	var player := arena.get_node("Player") as CharacterBody3D
 	var camera := player.get_node("CameraPivot/Camera3D") as Camera3D
 	var garden := arena.get_node("SpillwayGardens") as Node3D
