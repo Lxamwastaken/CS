@@ -73,18 +73,21 @@ func _fire_tollman_wave() -> void:
 		if is_instance_valid(enemy) and not enemy.is_queued_for_deletion() and enemy.global_position.distance_to(global_position) <= radius:
 			enemy.take_damage(power, "Tollman Wave")
 	var ring := MeshInstance3D.new()
+	ring.name = "TollmanWave"
 	var mesh := TorusMesh.new()
-	mesh.inner_radius = 0.08
-	mesh.outer_radius = 0.16
+	mesh.outer_radius = radius
+	mesh.inner_radius = radius - 0.08
 	mesh.rings = 12
 	mesh.ring_segments = 8
 	ring.mesh = mesh
 	ring.material_override = _wave_material()
-	ring.global_position = global_position + Vector3.UP * 0.06
-	ring.rotation.x = PI * 0.5
+	# Damage resolves at the cast position. Leave the horizontal wave there.
+	ring.top_level = true
 	add_child(ring)
+	ring.global_position = global_position + Vector3.UP * 0.06
+	ring.scale = Vector3(0.04, 1.0, 0.04)
 	var tween := create_tween()
-	tween.tween_property(ring, "scale", Vector3.ONE * radius, 0.28)
+	tween.tween_property(ring, "scale", Vector3.ONE, 0.28)
 	tween.parallel().tween_property(ring, "transparency", 1.0, 0.28)
 	tween.tween_callback(ring.queue_free)
 
