@@ -42,5 +42,24 @@ func _test() -> void:
 	ok = ok and sample.hits == 0 and sample.first_dodge < 0
 	sample.player.take_damage(1000, "Boss pulse")
 	ok = ok and sample.hits == 1 and sample.run.death_cause == "Boss pulse"
+	paused = false
+	change_scene_to_file("res://traversal/sunfall_vale.tscn")
+	await scene_changed
+	sample = current_scene.get_node("Baseline")
+	ok = ok and sample.swarm_trial == ("--vale-swarms" in OS.get_cmdline_user_args())
+	sample.waves.timer.stop()
+	sample.waves._spawn_one()
+	# SceneTree.process_frame fires before the observer samples each frame.
+	await process_frame
+	await process_frame
+	await process_frame
+	_key(KEY_F9)
+	ok = ok and sample.peak_alive == 1 and sample.first_dodge >= 0
+	ok = ok and sample._p95_us() > 0
+	paused = true
+	ok = ok and sample.last_frame_us == 0
+	paused = false
+	sample.frame_times = PackedInt64Array(range(20, 0, -1))
+	ok = ok and sample._p95_us() == 19 and sample.frame_times[0] == 20
 	print("Baseline observer passed: ", ok)
 	quit(0 if ok else 1)

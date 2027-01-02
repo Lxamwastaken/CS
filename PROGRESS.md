@@ -2,13 +2,21 @@
 
 ## Resume here
 
-Play `m11/pickup-layer` above #66. Compare the opening before experimenting with swarms.
+Play `m11/vale-swarm-trial` above #67. Normal launches retain standard pacing.
+
+### Sunfall Vale swarm comparison
+
+Run `godot --script res://tests/record_baseline.gd -- --layout-seed=42` from the project. Choose Sunfall Vale, tap F9 for each forced dodge and repeat with `--vale-swarms` appended. Compare the 20-second window rows for peak population, hits, build and wall frame p95 in microseconds. Pauses reset the frame clock. Check XP visibility and rapid throws. Alternate test order on the second pair.
+
+From 30 to 300 seconds the trial cycles 10 seconds of triple arrival rate while below 40 live enemies, 10 seconds at half rate, then 10 seconds at normal rate. At 40 the burst returns to normal arrivals. The ordinary population limit still applies.
+
+Godot 4.8 headless, fixed 60 FPS, `tests/measure_vale_opening.gd`, layout and RNG seed 42. Real WASD events turn every three seconds. Select the first upgrade each time. The same inputs produce different builds. At 90 seconds, standard → trial arrivals 88 → 96, peak 34 → 54, hits 5 → 4, level 8 → 7. At 270 seconds arrivals 346 → 311, peak 127 → 177, hits 31 → 24, level 18 → 17. Runs shared CPU time, so exclude frame timings. Recovery can lower total spawns once the burst threshold is reached. More live enemies did not reliably cause more hits. Keep the trial optional pending rendered play.
 
 ### Mixed combat and mass pickup
 
 Godot 4.8 headless at fixed 60 FPS, Vale layout and RNG seed 42. Copy tests/measure_mixed_drops.gd to #66 for comparison. Round 11 state, production spawner with timer off, 100 or 250 simultaneous arrivals, 18 targets, 200 damage every 100 ms, 2,000 extra gems, 40 m magnet at tick 135 and inflated XP threshold to avoid menus. Over 210 frames, enemy contacts with those gems fell from 4,337 / 14,003 to zero. Kills (95 / 219), gold (2,093 / 2,214) and XP (2,132 / 2,324) matched. Median wall ms fell 18.7 → 17.3 and 48.1 → 35.6. P95 changed 81.0 → 85.6 and 112.9 → 81.3. Single paired stress run. Repeat on Windows before inferring frame budgets.
 
- Liam wants substantially larger swarms, with dropped XP performance addressed first. Next profile mixed combat with live kills and drops, then compare the opening baseline. Keep spawn budgets fixed until measured.
+Liam wants substantially larger swarms, with dropped XP performance addressed first. Preserve the payoff of an exceptional late build.
 
 ### Ground jade
 
