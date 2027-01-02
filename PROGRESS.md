@@ -2,7 +2,17 @@
 
 ## Resume here
 
-Play `m11/tollman-weapon-focus` above #79. Normal launches retain standard pacing.
+Play `m11/vale-pressure-windows` above #80. Normal launches retain standard pacing.
+
+### Sunfall pressure by phase
+
+Godot 4.8 headless runtime subset. Run `godot --headless --fixed-fps 60 --script res://tests/measure_vale_opening.gd -- --layout-seed=118 --short` and repeat with `--vale-swarms`. Remove --short for five minutes. PHASE reports interval arrivals, mean and peak active population including spawning enemies, hits and frame p95 in microseconds. Level and gold are end values. OPEN end covers the entire run. Phase labels describe the intended schedule even when the burst guard limits spawns.
+
+Same WASD square and slot-one policy, no Crescent. At 90 s standard → trial, arrivals 88 → 93, peak 43 → 58, hits 9 → 7, level 10 → 6, gold 50 → 25. Sequential wall-frame p95 15.5 → 22.2 ms in this pair, 13.9 → 16.5 before instrumentation. Timing varies. Both replays matched #80 gameplay totals. All 18 windows reconciled. check_vale_waves passed both modes.
+
+Trial mean population rose from 30.29 in the first burst to 43.34 during recovery, then 53.60 to 56.63 in the second pair. Both recoveries added only five enemies. Do not infer relief or forced dodges from spawn rate. Check five minutes rendered with F9 and record actual builds before tuning. Keep the trial optional and Endless unchanged.
+
+Separate flat-scene probe with automatic attacks disabled, both weapons equipped, four damage picks split 4/0, 2/2 and 0/4 between kunai and Crescent. Earthbreaker and Orbiting Blades each dealt 30, 20, 10. Rank-one Chain Reaction dealt 15, 10, 5. Razor Feather and Storm followed the same full and half kunai values respectively. Compare general relics against the Q rule separately from volley effects after the gate comparison.
 
 ### Tollman Wave
 
