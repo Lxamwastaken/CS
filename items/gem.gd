@@ -3,6 +3,10 @@ extends Area3D
 
 signal collected
 
+const Batch := preload("res://items/jade.gd")
+var _batch: Batch
+var _slot := -1
+
 @export var xp_value: int = 1
 @export var pull_speed: float = 20.0
 
@@ -13,8 +17,26 @@ var _pulling := false
 @onready var course := get_tree().get_first_node_in_group(&"course") as HighRoad
 
 func _ready() -> void:
+	var scene := get_tree().current_scene
+	_batch = scene.get_node_or_null("JadeBatch") as Batch
+	if not _batch:
+		_batch = Batch.new()
+		_batch.name = "JadeBatch"
+		scene.add_child(_batch)
+	_slot = _batch.register(self)
+	set_notify_transform(true)
 	body_entered.connect(_on_body_entered)
 	player = get_tree().get_first_node_in_group("player") as Player
+
+func _notification(what: int) -> void:
+	# Enemy drops are positioned after entering the scene.
+	if what == NOTIFICATION_TRANSFORM_CHANGED and _slot >= 0 and is_instance_valid(_batch):
+		_batch.multimesh.set_instance_transform(_slot, global_transform)
+
+func _exit_tree() -> void:
+	if is_instance_valid(_batch) and _slot >= 0:
+		_batch.remove_drop(_slot)
+	_slot = -1
 
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(player):

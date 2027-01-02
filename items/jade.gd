@@ -1,20 +1,44 @@
-extends MeshInstance3D
-## Shared low-poly drop. Only the mesh moves, never the pickup area.
-
-static var _jade: ArrayMesh
-var _phase: float
+extends MultiMeshInstance3D
+## One scene-local batch. Each live pickup owns one dense slot.
+var drops: Array[Gem] = []
+var paint := ShaderMaterial.new()
+var elapsed := 0.0
 
 func _ready() -> void:
-	if not _jade:
-		_jade = _cut()
-	mesh = _jade
-	# Stagger the spin without consuming a roll from the spawner or upgrade pool.
-	_phase = float(get_instance_id() % 157) * 0.04
+	top_level = true
+	global_transform = Transform3D.IDENTITY
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	extra_cull_margin = 0.4
+	paint.shader = preload("res://items/jade.gdshader")
+	material_override = paint
+	multimesh = MultiMesh.new()
+	multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	multimesh.mesh = _cut()
 
 func _process(delta: float) -> void:
-	_phase += delta * 2.2
-	position.y = sin(_phase) * 0.045
-	rotation = Vector3(0.08, _phase, 0.14)
+	# Scene time freezes the whole field during level-up choices.
+	elapsed += delta
+	paint.set_shader_parameter("spin", elapsed * 2.2)
+
+func register(drop: Gem) -> int:
+	var slot := drops.size()
+	if slot == multimesh.instance_count:
+		multimesh.instance_count = maxi(64, slot * 2)
+		for i in slot:
+			multimesh.set_instance_transform(i, drops[i].global_transform)
+	drops.append(drop)
+	multimesh.set_instance_transform(slot, drop.global_transform)
+	multimesh.visible_instance_count = drops.size()
+	return slot
+
+func remove_drop(slot: int) -> void:
+	var last: Gem = drops.pop_back()
+	if slot < drops.size():
+		drops[slot] = last
+		last._slot = slot
+		multimesh.set_instance_transform(slot, last.global_transform)
+	multimesh.visible_instance_count = drops.size()
 
 static func _cut() -> ArrayMesh:
 	# Two jade points held by a hammered brass band.
@@ -38,10 +62,4 @@ static func _cut() -> ArrayMesh:
 		tool.add_vertex(right)
 		tool.add_vertex(left)
 		tool.add_vertex(Vector3.DOWN * 0.24)
-	var material := StandardMaterial3D.new()
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.vertex_color_use_as_albedo = true
-	material.vertex_color_is_srgb = true
-	material.cull_mode = BaseMaterial3D.CULL_DISABLED
-	tool.set_material(material)
 	return tool.commit()

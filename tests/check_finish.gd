@@ -2,7 +2,6 @@ extends SceneTree
 ## godot --headless --fixed-fps 60 --script res://tests/check_finish.gd
 const Choices := preload("res://ui/level_up.gd")
 const Spawns := preload("res://systems/spawner.gd")
-const Results := preload("res://ui/end_screen.gd")
 var errors := 0
 var wins := 0
 var losses := 0
@@ -28,7 +27,8 @@ func _choose(menu: Choices) -> void:
 func _test() -> void:
 	seed(42)
 	for path: String in ["res://scenes/main.tscn", "res://traversal/high_road.tscn",
-			"res://traversal/outer_gardens.tscn", "res://traversal/gold_crest.tscn"]:
+			"res://traversal/outer_gardens.tscn", "res://traversal/gold_crest.tscn",
+			"res://traversal/sunfall_vale.tscn"]:
 		change_scene_to_file(path)
 		await scene_changed
 		await _finish(path)
@@ -45,9 +45,9 @@ func _finish(path: String) -> void:
 	var run := current_scene.get_node("RunManager") as RunManager
 	var waves := current_scene.get_node("Spawner") as Spawns
 	var menu := current_scene.get_node("level_up") as Choices
-	var result := current_scene.get_node("CanvasLayer") as Results
-	var gold_route := path == "res://traversal/gold_crest.tscn"
-	_check(current_scene.get_node("hud/Gold").visible == gold_route, "Only Gold Crest shows gold")
+	var result := current_scene.get_node("CanvasLayer")
+	var gold_route := path in ["res://traversal/gold_crest.tscn", "res://traversal/sunfall_vale.tscn"]
+	_check(current_scene.get_node("hud/Gold").visible == gold_route, "Gold counter matches route")
 	waves.timer.stop()
 	player.auto_attack.process_mode = Node.PROCESS_MODE_DISABLED
 	if gold_route:
@@ -105,7 +105,7 @@ func _finish(path: String) -> void:
 			break
 	print(path, " boss picks ", menu.pending, " jade ", player.xp)
 	_check(menu.pending == 5 and player.level == 25 and player.xp == 1, "Five boss picks plus spare jade")
-	_check(run.gold == int(gold_route), "Boss pays one gold on Gold Crest, spare jade pays none")
+	_check(run.gold == int(gold_route), "Boss pays one gold on gold routes, spare jade pays none")
 	for i in 5:
 		if menu.pending == 0:
 			break
@@ -163,4 +163,4 @@ func _finish(path: String) -> void:
 	retry.add_xp(retry.xp_needed)
 	_check(paused and not retry_run.running and losses == 1, "Death ends the run exactly once")
 	_check(not retry_menu.visible and retry_menu.pending == 0 and retry.level == 2, "Death wins over a late pickup")
-	_check((current_scene.get_node("CanvasLayer") as Results).visible, "Defeat owns the pause")
+	_check((current_scene.get_node("CanvasLayer")).visible, "Defeat owns the pause")
