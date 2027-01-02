@@ -6,6 +6,10 @@ extends Node3D
 @export var cooldown: float = 1.15
 @export var flight_seconds: float = 0.34
 var equipped := true
+const BLADE_RADIUS := 0.72
+var return_trial := false
+var _can_cut := false
+@onready var _run := get_tree().get_first_node_in_group(&"run_manager") as RunManager
 
 var _blade: MeshInstance3D
 var _target: Enemy
@@ -41,7 +45,7 @@ func _make_mesh() -> ArrayMesh:
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var segments := 14
-	var outer_radius := 0.72
+	var outer_radius := BLADE_RADIUS
 	var inner_radius := 0.47
 	var inner_offset := 0.22
 	for index in segments:
@@ -81,11 +85,15 @@ func _process(delta: float) -> void:
 		else:
 			# Return from the impact point to the player's current position.
 			point = _destination.lerp(global_position + Vector3.UP * 1.1, progress * 2.0 - 1.0)
+		var previous := _blade.global_position
 		_blade.global_position = point + Vector3.UP * sin(progress * PI) * 0.55
 		_blade.rotation.z += delta * 16.0
+		if _can_cut and _run.running and not _run.encore:
+			_cut_return(previous, _blade.global_position)
 		if not _hit and progress >= 0.5:
 			_hit = true
 			if is_instance_valid(_target) and _can_target(_target):
+				_can_cut = return_trial and not _run.encore
 				_target.take_damage(damage, "Crescent")
 		if progress >= 1.0:
 			_active = false
@@ -96,6 +104,28 @@ func _process(delta: float) -> void:
 		if enemy:
 			_launch(enemy)
 			timer.start(cooldown)
+
+func _cut_return(start: Vector3, finish: Vector3) -> void:
+	# Sweep the visible segment, including the last frame of a fast catch.
+	var reach := start.distance_to(finish) + BLADE_RADIUS
+	var reach_squared := reach * reach
+	var first: Enemy
+	var nearest := INF
+	for enemy: Enemy in get_tree().get_nodes_in_group(&"enemies"):
+		var centre := enemy.global_position + Vector3.UP
+		if centre.distance_squared_to(start) > reach_squared or enemy == _target:
+			continue
+		if enemy.health <= 0 or not _can_target(enemy):
+			continue
+		var point := Geometry3D.get_closest_point_to_segment(centre, start, finish)
+		if centre.distance_squared_to(point) <= BLADE_RADIUS * BLADE_RADIUS:
+			var distance := start.distance_squared_to(point)
+			if distance < nearest:
+				first = enemy
+				nearest = distance
+	if first:
+		_can_cut = false
+		first.take_damage(damage, "Crescent Return")
 
 func _can_target(enemy: Enemy) -> bool:
 	return is_instance_valid(enemy) and enemy.is_inside_tree() and not enemy.is_queued_for_deletion() and not enemy.is_spawning()
@@ -120,6 +150,7 @@ func _launch(enemy: Enemy) -> void:
 	_destination = enemy.global_position + Vector3.UP * 1.0
 	_age = 0.0
 	_hit = false
+	_can_cut = false
 	_active = true
 	_blade.global_position = _from
 	_blade.visible = true

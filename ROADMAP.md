@@ -21,6 +21,8 @@ Each checkbox is a proposed playable change. Split large items into testable ste
 - [x] [Unify the Vale run](https://github.com/Lxamwastaken/CS/pull/62). Start, gold, timed shops, seeded shrine sites and a voluntary south gate.
 - [x] [Repeat Crescent attacks](https://github.com/Lxamwastaken/CS/pull/63). Verify three automatic throws and exact damage credit on Vale.
 - [x] [Crescent moving return](https://github.com/Lxamwastaken/CS/pull/84). Check the blade against a moving enemy and player, including stacked Swift Feet and a lost target.
+- [x] [Opt-in return hit](https://github.com/Lxamwastaken/CS/pull/85). Let movement line up one additional enemy on the way back in a separate Sunfall trial.
+- [ ] Compare --crescent-return with normal Sunfall. Can players deliberately line up a second hit while dodging? Check damage credit, clutter and frame cost before enabling it by default.
 - [x] [Carry charm counts](https://github.com/Lxamwastaken/CS/pull/65) through internal stage changes and check Sweep in accelerated Endless.
 - [ ] Verify Crescent readability, rapid kunai in live crowds and rendered upgrade accounting. Play through the gate, five picks, frenzy and Endless on Vale.
 - [x] [Opt-in Vale swarm comparison](https://github.com/Lxamwastaken/CS/pull/68). Add repeatable input playback and record peak enemies and frame time per window.
