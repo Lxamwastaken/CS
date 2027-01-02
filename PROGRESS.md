@@ -2,7 +2,15 @@
 
 ## Resume here
 
-Play `m11/tollman-ring` above #71. Normal launches retain standard pacing.
+Play `m11/crescent-test-isolation` above #72. Normal launches retain standard pacing.
+
+### Regression handoff
+
+Across the stack 37 of 40 root tests/check_*.gd passed including targeted reruns. This is a production runtime subset, not a clean full-checkout pass at the tip. The recorder ran from source. Other checks ran against Windows Desktop packs with external scripts in Godot 4.8 headless at fixed 60 FPS and layout seed 42. Use fresh logs to catch errors even on exit 0.
+
+#73 isolates the automatic Crescent in two focused fixtures. A 200 HP target previously had 182 HP after one 10 damage throw. The extra 8 came from Crescent. It also killed the attacker before ten contacts. Relics, recovery and repeated Crescent passed in source and PCK. Normal gameplay still has both weapons.
+
+Next reproduce check_live_frenzy against #67 and the tip separately with a longer timeout. High Road and Outer missed full clears, Gold Crest missed the last batch and the sweep timed out at 90 wall seconds. Also inspect check_outer_gardens (south shrine expects exactly one hit) and check_pace (20 damage build killed Tollman before first impact). Preserve real attacks and existing expectations until diagnosed. No enemy tuning. Keep the human swarm comparison open.
 
 ### Windows pack check
 
@@ -12,7 +20,7 @@ Run `godot --headless --export-pack "Windows Desktop" /tmp/CS.pck` and inspect t
 
 ### Ongoing shrine readability
 
-With a live keeper hunt, the old prompt at y=127 intersected the threat row in both boss and frenzy on Gold Crest and Sunfall. Move the intact label below the power row at y=224 for these phases only. Godot 4.8 fixed 60 FPS, seed 42. Difficulty, shrines and Sunfall passed in the runtime project and rebuilt PCK. The difficulty check reads gate policy from the spawner and holds exact clock values. Confirm readability during a real warning and boss pulse. The broader packed sweep also exposed failures in live frenzy (90 s timeout after failed High Road, Outer and Gold Crest checks), Outer Gardens south shrine, focused-fire pace, recovery and relics. Keep these open. Confirm the scripted builds and interference from other weapons before any balance changes.
+With a live keeper hunt, the old prompt at y=127 intersected the threat row in both boss and frenzy on Gold Crest and Sunfall. Move the intact label below the power row at y=224 for these phases only. Godot 4.8 fixed 60 FPS, seed 42. Difficulty, shrines and Sunfall passed in the runtime project and rebuilt PCK. The difficulty check reads gate policy from the spawner and holds exact clock values. Confirm readability during a real warning and boss pulse. See the regression handoff above for remaining failures.
 
 ### Tollman Wave
 

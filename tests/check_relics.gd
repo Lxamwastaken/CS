@@ -4,7 +4,6 @@ const Chests := preload("res://relics/relics.gd")
 const Relic := preload("res://relics/relic.gd")
 const Spawns := preload("res://Pursuit/pursuit_spawner.gd")
 const Visitor := preload("res://Pursuit/visitor.gd")
-const Results := preload("res://ui/end_screen.gd")
 var loot: Chests
 var player: Player
 var run: RunManager
@@ -46,6 +45,8 @@ func _start(path: String) -> void:
 	run.boss_time = 600
 	(current_scene.get_node("Spawner/Timer") as Timer).stop()
 	player.auto_attack.process_mode = Node.PROCESS_MODE_DISABLED
+	# Measure the explicit kunai volleys without an automatic Crescent hit.
+	player.get_node("CrescentAttack").process_mode = Node.PROCESS_MODE_DISABLED
 	player.pickup_range = 0.0
 	await _frames(12)
 
@@ -134,7 +135,7 @@ func _chests() -> void:
 	print(current_scene.name, " ranks ", loot.effects.ranks)
 	_check(loot.chests.is_empty(), "No duplicate opens")
 	player.take_damage(player.health)
-	(current_scene.get_node("CanvasLayer") as Results).restart_button.pressed.emit()
+	current_scene.get_node("CanvasLayer").restart_button.pressed.emit()
 	await scene_changed
 	var fresh := current_scene.get_node("Relics") as Chests
 	_check(fresh.effects.ranks.max() == 0 and fresh.chests.is_empty(), "Retry clears relics")
