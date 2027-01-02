@@ -5,6 +5,7 @@ extends Node3D
 @export var attack_range: float = 10.0
 @export var cooldown: float = 1.15
 @export var flight_seconds: float = 0.34
+var equipped := true
 
 var _blade: MeshInstance3D
 var _target: Enemy
@@ -63,6 +64,8 @@ func _make_mesh() -> ArrayMesh:
 	return surface.commit()
 
 func _process(delta: float) -> void:
+	if not equipped:
+		return
 	if _active:
 		_age += delta
 		var total := flight_seconds * 2.0

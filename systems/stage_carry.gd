@@ -6,6 +6,7 @@ var _applied_player := false
 var _applied_relics := false
 var _applied_power := false
 var damage := 10
+var has_crescent := false
 var attack_interval := 0.48
 var move_speed := 9.0
 var max_health := 100
@@ -28,6 +29,7 @@ func capture(player: Player, relics: Node) -> void:
 	_applied_relics = false
 	_applied_power = false
 	damage = player.auto_attack.damage
+	has_crescent = player.get_node("CrescentAttack").equipped
 	attack_interval = player.auto_attack.timer.wait_time
 	move_speed = player.speed
 	jump_speed = player.jump_impulse
@@ -53,6 +55,7 @@ func apply_player(player: Player) -> void:
 	if _applied_player:
 		return
 	player.auto_attack.damage = damage
+	player.get_node("CrescentAttack").equipped = has_crescent
 	player.auto_attack.timer.wait_time = attack_interval
 	player.speed = move_speed
 	player.jump_impulse = jump_speed

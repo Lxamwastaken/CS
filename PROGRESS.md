@@ -2,7 +2,13 @@
 
 ## Resume here
 
-Play `m11/vale-frenzy` above #76. Normal launches retain standard pacing.
+Play `m11/crescent-pickup` above #77. Normal launches retain standard pacing.
+
+### Weapon direction from Liam
+
+A starter should stay viable when focused. Acquire other weapons during a run and spend picks separately. Inspection found Sharper Hits, Quick Strikes, Long Arm and Sweep already affect kunai alone. Crescent had no ranks, and some relics and Q read kunai damage. Keep that coupling under review and avoid blanket nerfs.
+
+On Sunfall the optional gold Crescent is nine metres downhill at (0, 17), before the first coffin. Approach and press E. Comparison maps keep their existing start. Godot 4.8 headless runtime subset, seed 118. check_crescent passed mapped W/E, passive proximity, three throws, carry and reset. Sunfall, stage transition, Endless and finish passed. Mixed-drop and gate fixtures explicitly equip both weapons. Earlier opening baselines used both weapons from spawn. Remeasure with the loadout recorded.
 
 ### Decision replay
 

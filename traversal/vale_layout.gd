@@ -1,6 +1,8 @@
 extends "res://traversal/crest_layout.gd"
 
 func configure(layout_seed: int) -> void:
+	# Configure before Player restores any carried weapon.
+	$Player/CrescentAttack.equipped = false
 	# Keep the opening coffin and move each keeper's whole encounter together.
 	var loot := $Relics
 	var shrines := $Shrines
