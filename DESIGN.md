@@ -67,7 +67,7 @@ Keep the environment visible during coffin choices. Let players skip the reveal 
 - Keep earned gold separate from XP. Show prices and what the player receives before commitment.
 - Elite modifiers must be visible before they matter and have an obvious counter; a modifier cannot be just hidden HP.
 - Relic interactions must be bounded and legible: movement combinations can widen a landing response, projectile combinations can add links, but repeated effects must have a hard budget and a measurable crowd-performance test.
-- Prefer original mechanics and art rooted in the Thief and the keepers. Tollman Wave hits once at the cast position. Its horizontal ring should finish at the hit radius even when the player moves away. A stolen power must be earned, visibly equipped, explicitly replaceable and cooldown-bound. Use Risk of Rain 2 and Megabonk as references for exploration, momentum and interacting builds.
+- Prefer original mechanics and art rooted in the Thief and the keepers. Tollman Wave hits once at the cast position. At cast time take 60% of the highest equipped weapon damage, rounded up. Never sum weapons or count an unequipped Crescent. Its horizontal ring should finish at the hit radius even when the player moves away. A stolen power must be earned, visibly equipped, explicitly replaceable and cooldown-bound. Use Risk of Rain 2 and Megabonk as references for exploration, momentum and interacting builds.
 
 ## Run results
 

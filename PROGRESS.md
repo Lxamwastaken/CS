@@ -2,7 +2,15 @@
 
 ## Resume here
 
-Play `m11/weapon-choices` above #78. Normal launches retain standard pacing.
+Play `m11/tollman-weapon-focus` above #79. Normal launches retain standard pacing.
+
+### Tollman Wave
+
+On #79 four Moon Edge picks brought Crescent to 28 with kunai at 10, yet Q still dealt 6. The same Q now deals 17. Removing Crescent restores 6. Bringing kunai to 30 gives 18 even with Crescent equipped. Use the highest equipped hit at cast time. The ratio, cooldown, radius, attack rates and spawn budgets stay fixed.
+
+Godot 4.8 headless at 60 Hz on the runtime subset. check_keeper_power uses keyboard Q against a stationary enemy with both automatic attacks disabled. Cooldown rejection and damage credit passed. The Windows preset pack passed this check, weapon choices and Sunfall with --vale-swarms on seed 118. Source checks passed slide, momentum, speed comparison (31 m/s peak), Vale waves, visitor lifetime, relic builds and Crescent. Full checkout, native export and rendered play remain open.
+
+Next compare matched builds through the gate. Measure landing, Chain Reaction and Orbiting Blades separately from kunai-triggered projectile effects before changing relic scaling. Record voluntary detours and forced dodges in both pacing modes.
 
 ### Independent weapon choices
 
@@ -12,7 +20,7 @@ Godot 4.8 headless runtime subset at 60 Hz. Run tests/measure_vale_opening.gd wi
 
 ### Weapon direction from Liam
 
-A starter should stay viable when focused. Acquire other weapons during a run and spend picks separately. Inspection found Sharper Hits, Quick Strikes, Long Arm and Sweep already affect kunai alone. Crescent had no ranks, and some relics and Q read kunai damage. Keep that coupling under review and avoid blanket nerfs.
+A starter should stay viable when focused. Acquire other weapons during a run and spend picks separately. Sharper Hits, Quick Strikes, Long Arm and Sweep affect kunai alone. Some relics still read kunai damage. Keep that coupling under review and avoid blanket nerfs.
 
 On Sunfall the optional gold Crescent is nine metres downhill at (0, 17), before the first coffin. Approach and press E. Comparison maps keep their existing start. Godot 4.8 headless runtime subset, seed 118. check_crescent passed mapped W/E, passive proximity, three throws, carry and reset. Sunfall, stage transition, Endless and finish passed. Mixed-drop and gate fixtures explicitly equip both weapons. Earlier opening baselines used both weapons from spawn. Remeasure with the loadout recorded.
 
