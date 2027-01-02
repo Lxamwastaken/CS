@@ -2,7 +2,7 @@
 
 ## Resume here
 
-Play `m11/vale-pack` above #68. Normal launches retain standard pacing.
+Play `m11/packed-regressions` above #69. Normal launches retain standard pacing.
 
 ### Windows pack check
 
@@ -10,13 +10,17 @@ Two standalone preview scenes referenced missing Vessel_Rigged.glb paths. Godot 
 
 Run `godot --headless --export-pack "Windows Desktop" /tmp/CS.pck` and inspect the log for errors. Run external checks with `godot --headless --fixed-fps 60 --main-pack /tmp/CS.pck --script "$PWD/tests/check_sunfall_vale.gd" -- --layout-seed=42 --vale-swarms`. Pack build, title startup, Sunfall, Vale waves, slide, speed comparison, momentum, finish, gold, Endless, jade and wave rules passed on the production runtime subset. The connector could not transport the 11 MB Vessel.glb. Source assets, nested art project and archives were omitted locally. No workflow exists on this branch. A complete checkout with Godot 4.8 and export templates still needs Windows validation.
 
+### Regression blockers
+
+Godot 4.8, seed 42, fixed 60 FPS. Run check_boss_attack, check_elite_modifier, check_crest_layout and check_spillway externally against the project and pack. All four now pass both ways without logged errors. Boss used to check before the first process tick, Volatile read a freed component and two scene preloads compiled menus before StageCarry registration. Test only. Gold Crest covered 256 layouts and 27 sites. Spillway reported zero blocked views of 15,376. Keep checking logs as well as exit codes.
+
 ### Sunfall Vale swarm comparison
 
 Run `godot --script res://tests/record_baseline.gd -- --layout-seed=42` from the project. Choose Sunfall Vale, tap F9 for each forced dodge and repeat with `--vale-swarms` appended. Compare the 20-second window rows for peak population, hits, build and wall frame p95 in microseconds. Pauses reset the frame clock. Check XP visibility and rapid throws. Alternate test order on the second pair.
 
 From 30 to 300 seconds the trial cycles 10 seconds of triple arrival rate while below 40 live enemies, 10 seconds at half rate, then 10 seconds at normal rate. At 40 the burst returns to normal arrivals. The ordinary population limit still applies.
 
-Godot 4.8 headless, fixed 60 FPS, `tests/measure_vale_opening.gd`, layout and RNG seed 42. Real WASD events turn every three seconds. Select the first upgrade each time. The same inputs produce different builds. At 90 seconds, standard → trial arrivals 88 → 96, peak 34 → 54, hits 5 → 4, level 8 → 7. At 270 seconds arrivals 346 → 311, peak 127 → 177, hits 31 → 24, level 18 → 17. Runs shared CPU time, so exclude frame timings. Recovery can lower total spawns once the burst threshold is reached. More live enemies did not reliably cause more hits. Keep the trial optional pending rendered play.
+Godot 4.8 headless, fixed 60 FPS, `tests/measure_vale_opening.gd`, layout and RNG seed 42. Real WASD events turn every three seconds. Select the first upgrade each time. The same inputs produce different builds. At 90 seconds, standard → trial arrivals 88 → 96, peak 34 → 54, hits 5 → 4, level 8 → 7. At 270 seconds arrivals 346 → 311, peak 127 → 177, hits 31 → 24, level 18 → 17. At five minutes arrivals 439 → 389, peak 182 → 241, hits 35 → 31, level 19 → 18, gold 169 → 143, remaining HP 26 → 21, longest hit-free stretch 33.77 → 41.97 s. First hit 5.02 s in both. Runs shared CPU time, so exclude frame timings. Recovery can lower total spawns once the burst threshold is reached. More live enemies did not reliably cause more hits. Keep the trial optional pending rendered play.
 
 ### Mixed combat and mass pickup
 

@@ -53,7 +53,8 @@ func _layout(scene: Node, number: int) -> Array:
 	return sites
 
 func _run() -> void:
-	var scene := preload("res://traversal/gold_crest.tscn").instantiate()
+	# Load after StageCarry is registered for the scene's menu scripts.
+	var scene := (load("res://traversal/gold_crest.tscn") as PackedScene).instantiate()
 	var gate := scene.get_node("BossGate") as Node3D
 	var gate_site := Vector2(gate.position.x, gate.position.z)
 	var unique := {}

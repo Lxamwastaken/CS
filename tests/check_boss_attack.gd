@@ -18,9 +18,14 @@ func _run() -> void:
 	var spawner := current_scene.get_node("Spawner")
 	spawner.timer.stop()
 	run.boss_time = 0.0
-	await physics_frame
+	# The timed spawner checks its deadline in _process, after process_frame.
+	await process_frame
+	await process_frame
 	var boss := get_first_node_in_group(&"final_boss") as Enemy
 	_check(is_instance_valid(boss), "Final boss spawns for the attack test")
+	if not is_instance_valid(boss):
+		quit(1)
+		return
 	var attack := boss.get_node("BossAttack") as BossAttack
 	_check(attack.radius == 5.0 and attack.telegraph_seconds == 0.9, "Boss attack has a readable bounded telegraph")
 	boss.global_position = player.global_position + Vector3(2.0, 0.0, 0.0)
@@ -32,5 +37,8 @@ func _run() -> void:
 	_check(player.health == before - attack.damage, "Grounded player is hit once by the pulse")
 	_check(attack.phase == BossAttack.Phase.RECOVER or attack.phase == BossAttack.Phase.IDLE, "Pulse leaves its danger window")
 	current_scene.queue_free()
+	await process_frame
+	OS.delay_msec(160)
+	await process_frame
 	print("Boss attack failures: ", failures)
 	quit(1 if failures else 0)
