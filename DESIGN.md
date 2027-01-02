@@ -62,7 +62,7 @@ Keep the environment visible during coffin choices. Let players skip the reveal 
 
 ## Run results
 
-Count HP actually removed and credit the effect that landed the hit. Keep route history, time and damage across stage changes. Gold Crest seeds describe the layout only. Keep the lethal threat visible alongside the build.
+Count HP actually removed and credit the effect that landed the hit. Keep route history, time, damage and cumulative charm counts across stage changes. Transfer the existing stats once. Never reapply upgrades to rebuild the results screen. Gold Crest seeds describe the layout only. Keep the lethal threat visible alongside the build.
 
 ## Review question
 

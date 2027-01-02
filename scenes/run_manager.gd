@@ -26,6 +26,7 @@ var encore_round := -1
 var damage_by_source: Dictionary[String, int] = {}
 var death_cause := ""
 var prior_route := ""
+var charm_counts: Dictionary[Upgrade, int] = {}
 var prior_seconds := 0.0
 
 func _enter_tree() -> void:
@@ -36,6 +37,7 @@ func _ready() -> void:
 	if carry and not carry.previous_result.is_empty():
 		var prior: Dictionary = carry.previous_result
 		damage_by_source.assign(prior.damage)
+		charm_counts.assign(prior.get("charms", {}))
 		prior_route = prior.route
 		prior_seconds = prior.seconds
 		carry.previous_result = {}

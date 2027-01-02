@@ -19,18 +19,26 @@ func _accept(button: Button) -> void:
 		root.push_input(key)
 
 func _test() -> void:
-	change_scene_to_file("res://scenes/main.tscn")
+	change_scene_to_file("res://traversal/sunfall_vale.tscn" if "--vale" in OS.get_cmdline_user_args() else "res://scenes/main.tscn")
 	await scene_changed
 	var run = get_first_node_in_group("run_manager")
 	var screen = current_scene.get_node("CanvasLayer")
 	var player = current_scene.get_node("Player")
 	run.set_process(false)
+	var targets: int = player.auto_attack.targets
+	var sweep := preload("res://upgrades/Sweep.tres")
+	var choices = current_scene.get_node("level_up")
+	for pick in 18:
+		choices.pending = 1
+		choices.show()
+		choices._on_picked(sweep)
 	run.running = false
 	player.level = 27
 	run.record_damage("Kunai", 91)
 	var start: float = run.elapsed
 	run.run_won.emit()
 	for wave in range(101):
+		_check(player.auto_attack.targets == targets + 18 and run.charm_counts.get(sweep, 0) == 18, "Sweep stacks retained")
 		_check(paused and screen.visible, "Stop at each clear")
 		if wave > 0:
 			_check(screen.stay_button.text.begins_with("Endless %d " % wave), "Next round")

@@ -10,6 +10,12 @@ func _check(ok: bool, label: String) -> void:
 		failures += 1
 		push_error(label)
 
+func _pick_sweep() -> void:
+	var choices = current_scene.get_node("level_up")
+	choices.pending = 1
+	choices.show()
+	choices._on_picked(preload("res://upgrades/Sweep.tres"))
+
 class Target extends Enemy:
 	var arriving := true
 
@@ -30,6 +36,10 @@ func _run() -> void:
 	await scene_changed
 	var run = get_first_node_in_group("run_manager")
 	var screen = current_scene.get_node("CanvasLayer")
+	var initial: int = screen.player.auto_attack.targets
+	_pick_sweep()
+	_pick_sweep()
+	_check(screen.player.auto_attack.targets == initial + 2, "Sweep adds one")
 	var target := Target.new()
 	var pivot := Node3D.new()
 	pivot.name = "Pivot"
@@ -58,13 +68,18 @@ func _run() -> void:
 	await scene_changed
 	run = get_first_node_in_group("run_manager")
 	_check(run.damage_report().contains("Damage dealt  12") and run.prior_seconds == 65.0, "Totals carry")
+	_pick_sweep()
 	current_scene.get_node("Player").take_damage(1000, "Boss pulse")
 	screen = current_scene.get_node("CanvasLayer")
+	_check(screen.player.auto_attack.targets == initial + 3, "Carry without reapplying")
+	_check(screen.charms.get_child_count() == 1 and screen.charms.get_child(0).get_child(1).text.ends_with("×3"), "Cumulative Sweep count")
 	_check(screen.summary.text.contains("Boss pulse"), "Death source")
 	_check(screen.get_node("Center/Box/Location/Place").text == "SPILLWAY GARDENS  →  OUTER GARDENS", "Route")
 	screen._on_restart()
 	await scene_changed
 	run = get_first_node_in_group("run_manager")
+	screen = current_scene.get_node("CanvasLayer")
+	_check(run.charm_counts.is_empty() and screen.player.auto_attack.targets == initial, "Fresh retry upgrades")
 	_check(run.damage_by_source.is_empty() and run.prior_route.is_empty() and run.death_cause.is_empty(), "Retry reset")
 	change_scene_to_file("res://traversal/gold_crest.tscn")
 	await scene_changed

@@ -9,7 +9,6 @@ extends CanvasLayer
 
 var run: RunManager
 var player: Player
-var _picks: Dictionary[Upgrade, int] = {}
 
 func _ready() -> void:
 	visible = false
@@ -23,7 +22,7 @@ func _ready() -> void:
 	$Center/Box/MainMenu.pressed.connect(_on_main_menu)
 
 func _on_charm_picked(upgrade: Upgrade) -> void:
-	_picks[upgrade] = _picks.get(upgrade, 0) + 1
+	run.charm_counts[upgrade] = run.charm_counts.get(upgrade, 0) + 1
 
 func _show(won: bool) -> void:
 	if visible:
@@ -46,11 +45,11 @@ func _show(won: bool) -> void:
 		stay_button.text = "Endless %d  /  %d s" % [run.encore_round + 1, ceili(run.encore_duration)]
 	next_stage_button.visible = won and get_tree().current_scene.scene_file_path not in [
 		"res://traversal/outer_gardens.tscn", "res://traversal/sunfall_vale.tscn"]
-	charms.visible = not _picks.is_empty()
+	charms.visible = not run.charm_counts.is_empty()
 	for child in charms.get_children():
 		child.queue_free()
-	for item: Upgrade in _picks:
-		_add_print(item, _picks[item])
+	for item: Upgrade in run.charm_counts:
+		_add_print(item, run.charm_counts[item])
 	visible = true
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -97,7 +96,7 @@ func _on_next_stage() -> void:
 	var carry = get_node_or_null("/root/StageCarry")
 	if carry:
 		carry.previous_result = {"route": _route(), "seconds": run.prior_seconds + run.elapsed,
-			"damage": run.damage_by_source.duplicate()}
+			"charms": run.charm_counts.duplicate(), "damage": run.damage_by_source.duplicate()}
 		carry.capture(player, get_tree().current_scene.get_node_or_null("Relics"))
 	get_tree().paused = false
 	visible = false
