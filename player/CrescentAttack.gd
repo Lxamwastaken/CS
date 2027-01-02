@@ -20,6 +20,8 @@ var _active := false
 func _ready() -> void:
 	_blade = MeshInstance3D.new()
 	_blade.name = "CrescentBlade"
+	# Flight points are in world space. Physics movement must not drag the blade.
+	_blade.top_level = true
 	_blade.mesh = _make_mesh()
 	_blade.material_override = _make_material()
 	_blade.visible = false
@@ -70,8 +72,16 @@ func _process(delta: float) -> void:
 		_age += delta
 		var total := flight_seconds * 2.0
 		var progress := clampf(_age / total, 0.0, 1.0)
-		var travel := progress * 2.0 if progress <= 0.5 else (1.0 - progress) * 2.0
-		_blade.global_position = _from.lerp(_destination, travel) + Vector3.UP * sin(progress * PI) * 0.55
+		# Track the locked target until impact. Keep its last point if it dies.
+		var point: Vector3
+		if not _hit:
+			if is_instance_valid(_target) and _can_target(_target):
+				_destination = _target.global_position + Vector3.UP
+			point = _from.lerp(_destination, minf(progress * 2.0, 1.0))
+		else:
+			# Return from the impact point to the player's current position.
+			point = _destination.lerp(global_position + Vector3.UP * 1.1, progress * 2.0 - 1.0)
+		_blade.global_position = point + Vector3.UP * sin(progress * PI) * 0.55
 		_blade.rotation.z += delta * 16.0
 		if not _hit and progress >= 0.5:
 			_hit = true

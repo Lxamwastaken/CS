@@ -65,8 +65,72 @@ func _run() -> void:
 	change_scene_to_file("res://traversal/sunfall_vale.tscn")
 	await scene_changed
 	_check(not current_scene.get_node("Player/CrescentAttack").equipped, "New run starts fresh")
+	for stacks in [0, 5]:
+		await _moving_throw(stacks)
+	current_scene.queue_free()
+	await process_frame
+	OS.delay_msec(160)
+	await process_frame
 	print("Crescent failures: ", failures)
 	quit(1 if failures else 0)
+
+func _moving_throw(stacks: int) -> void:
+	change_scene_to_file("res://scenes/main.tscn")
+	await scene_changed
+	current_scene.get_node("Spawner").process_mode = Node.PROCESS_MODE_DISABLED
+	var player := current_scene.get_node("Player") as Player
+	player.auto_attack.process_mode = Node.PROCESS_MODE_DISABLED
+	for i in stacks:
+		player.apply_upgrade(preload("res://upgrades/Swift_Feet.tres"))
+	var blade := player.crescent
+	var foe := preload("res://enemies/enemy.tscn").instantiate() as Enemy
+	foe.target = player
+	foe.position = player.position + Vector3.FORWARD * 8.0
+	current_scene.add_child(foe)
+	for tick in 120:
+		await process_frame
+		if blade._active:
+			break
+	_check(blade._active, "Moving throw starts")
+	var start := player.global_position
+	var impact_error := INF
+	var catch_error := INF
+	var hit_frame := -1
+	_key(KEY_D, true)
+	for tick in 60:
+		await process_frame
+		if not blade._active:
+			break
+		if hit_frame < 0 and foe.health < foe.max_health:
+			hit_frame = tick + 1
+			impact_error = blade._blade.global_position.distance_to(foe.global_position + Vector3.UP * 1.55)
+		catch_error = blade._blade.global_position.distance_to(player.global_position + Vector3.UP * 1.1)
+	_key(KEY_D, false)
+	print("Swift ", stacks, " impact frame ", hit_frame, " offset ", impact_error, " last visible gap ", catch_error)
+	_check(player.global_position.distance_to(start) > 5.0, "Player moved during throw")
+	_check(hit_frame == ceili(blade.flight_seconds * 60.0) and foe.health == foe.max_health - blade.damage, "Single timed hit")
+	_check(impact_error < 0.2, "Visible strike follows the moving enemy")
+	_check(not blade._active and catch_error < 1.0, "Visible return reaches the moving player")
+	if stacks == 0:
+		await _lost_target(player, foe)
+
+func _lost_target(player: Player, foe: Enemy) -> void:
+	var blade := player.crescent
+	var other := preload("res://enemies/enemy.tscn").instantiate() as Enemy
+	other.position = player.position + Vector3.RIGHT * 3
+	current_scene.add_child(other)
+	other._entering(2.0)
+	foe.position = player.position + Vector3.FORWARD * 4
+	blade._launch(foe)
+	await process_frame
+	var last_point := blade._destination
+	foe.queue_free()
+	for tick in 60:
+		await process_frame
+		if not blade._active:
+			break
+	_check(blade._destination == last_point and other.health == other.max_health, "No mid-flight retarget")
+	_check(not blade._active and not blade._blade.visible, "Losing a target still ends the flight")
 
 func _key(code: Key, down: bool) -> void:
 	var input := InputEventKey.new()
