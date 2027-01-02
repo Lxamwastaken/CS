@@ -3,6 +3,7 @@ extends SceneTree
 ## Repeat with --vale-swarms. Same input schedule and first-slot pick policy.
 ## Add --focus-crescent to collect the blade and spend available picks on it.
 ## PHASE rows are independent ten-second windows. OPEN end covers the whole run.
+## Add --observe to include the live recorder's local pressure measurements.
 const KEYS := [KEY_W, KEY_D, KEY_S, KEY_A]
 var hits := 0
 var last_hp := 100
@@ -39,6 +40,9 @@ func _run() -> void:
 	var player: Player = current_scene.get_node("Player")
 	var waves = current_scene.get_node("Spawner")
 	var menu = current_scene.get_node("level_up")
+	if "--observe" in OS.get_cmdline_user_args():
+		var recorder = load(get_script().resource_path.get_base_dir().path_join("record_baseline.gd"))
+		current_scene.add_child(recorder.Observer.new())
 	player.health_changed.connect(_health)
 	var limit := 90 if "--short" in OS.get_cmdline_user_args() else 300
 	var focus := "--focus-crescent" in OS.get_cmdline_user_args()

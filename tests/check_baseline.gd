@@ -35,6 +35,7 @@ func _test() -> void:
 	await process_frame
 	await process_frame
 	var ok: bool = no_marker and sample.hits == 1 and sample.previous_hits == 1 and sample.previous_arrivals == 8 and sample.first_dodge == 7.0
+	ok = ok and sample.next_window == 40 and sample.window_dodges == 0
 	_key(KEY_F6)
 	ok = ok and sample.first_detour == 20.0 and sample.longest_gap == 10.0
 	run.elapsed = 22.0
@@ -60,6 +61,7 @@ func _test() -> void:
 	await process_frame
 	_key(KEY_F9)
 	ok = ok and sample.peak_alive == 1 and sample.first_dodge >= 0
+	ok = ok and sample.window_dodges == 1 and sample.next_window == 10
 	ok = ok and sample._p95_us() > 0
 	ok = ok and sample.layout_seed == current_scene.get_node("Relics").site_rng.seed
 	sample.run.set_process(false)
@@ -75,6 +77,8 @@ func _test() -> void:
 	sample.run.elapsed = 16.0
 	_key(KEY_F7)
 	ok = ok and sample.first_build == 12.0 and sample.marker_count == 3
+	ok = ok and sample.window_dodges == 0 and sample.next_window == 20
+	ok = ok and _check_crowd(sample)
 	paused = true
 	ok = ok and sample.last_frame_us == 0
 	paused = false
@@ -86,3 +90,29 @@ func _test() -> void:
 	await process_frame
 	print("Baseline observer passed: ", ok)
 	quit(0 if ok else 1)
+
+func _check_crowd(sample: Observer) -> bool:
+	if Observer._surrounded(PackedFloat64Array([-0.2, 0.0, 0.2])):
+		return false
+	if Observer._surrounded(PackedFloat64Array([-PI, -PI * 0.5, 0.0])):
+		return false
+	var previous := sample.nearby_sum
+	var rings := sample.surrounded
+	var foes: Array[Enemy] = []
+	for i in 4:
+		var guard := preload("res://enemies/enemy.tscn").instantiate() as Enemy
+		current_scene.add_child(guard)
+		guard.global_position = sample.player.global_position + Vector3.RIGHT.rotated(Vector3.UP, i * TAU / 3) * (3.0 if i < 3 else 5.0)
+		foes.append(guard)
+	sample._sample_crowd()
+	if sample.nearby_sum != previous:
+		return false  # Arrival animations are harmless.
+	for guard in foes:
+		guard._entering(2.0)
+	sample._sample_crowd()
+	if sample.nearby_sum != previous + 3 or sample.surrounded != rings + 1:
+		return false
+	foes[0].queue_free()
+	foes[1].health = 0
+	sample._sample_crowd()
+	return sample.nearby_sum == previous + 4 and sample.surrounded == rings + 1
