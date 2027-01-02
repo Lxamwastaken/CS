@@ -33,6 +33,7 @@ Each checkbox is a proposed playable change. Split large items into testable ste
 - [ ] 08 **Discovery.** Prototype one optional shrine with a consistent danger cue and a safe landmark for comparison. Ask a new player what they expect before activation and what they recognize next time. Keep the consequence discoverable and any permanent cost explicit.
 - [ ] 09 **Opening and snowball.** Compare cautious and risky routes. Record the first meaningful upgrade, first pack cleared effortlessly and time spent waiting for power. Improve early choices if the opening feels slow. Preserve exceptional combinations.
 - [ ] 10 **Late attention check.** Replay a strong build stationary, on a fixed lap and with active dodges. Start with Volatile and the boss pulse. If passive play still clears sustained pressure, test one additional warning with a movement counter. Verify that active play can escape and still melt ordinary packs.
+- [x] [Windows pack smoke test](https://github.com/Lxamwastaken/CS/pull/69). Exclude unresolved Vessel previews and verify packed Sunfall startup and traversal on the runtime subset.
 - [ ] 11 **Validation.** Repeat with new and experienced players. Review deaths, HUD clarity, retries and voluntary exits. Close the M9/M10 checks below, run full regression and verify export before calling the milestone complete.
 
 ### Environment experiment alongside M11

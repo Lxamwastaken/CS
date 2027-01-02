@@ -2,7 +2,13 @@
 
 ## Resume here
 
-Play `m11/vale-swarm-trial` above #67. Normal launches retain standard pacing.
+Play `m11/vale-pack` above #68. Normal launches retain standard pacing.
+
+### Windows pack check
+
+Two standalone preview scenes referenced missing Vessel_Rigged.glb paths. Godot 4.8 returned success even with loading errors. Keep both scenes in source and exclude them from Windows export. The Sunfall smoke test now waits for footstep playback to release after scene teardown.
+
+Run `godot --headless --export-pack "Windows Desktop" /tmp/CS.pck` and inspect the log for errors. Run external checks with `godot --headless --fixed-fps 60 --main-pack /tmp/CS.pck --script "$PWD/tests/check_sunfall_vale.gd" -- --layout-seed=42 --vale-swarms`. Pack build, title startup, Sunfall, Vale waves, slide, speed comparison, momentum, finish, gold, Endless, jade and wave rules passed on the production runtime subset. The connector could not transport the 11 MB Vessel.glb. Source assets, nested art project and archives were omitted locally. No workflow exists on this branch. A complete checkout with Godot 4.8 and export templates still needs Windows validation.
 
 ### Sunfall Vale swarm comparison
 

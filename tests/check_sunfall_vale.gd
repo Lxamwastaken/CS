@@ -105,4 +105,7 @@ func _test() -> void:
 	player.get_node("Steps").stop()
 	current_scene.queue_free()
 	await process_frame
+	# Fixed-FPS tests can exit before the audio thread releases the last step.
+	OS.delay_msec(160)
+	await process_frame
 	quit(1 if failures else 0)
