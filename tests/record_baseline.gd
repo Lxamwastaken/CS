@@ -128,6 +128,8 @@ class Observer extends Node:
 			"marker_count": marker_count,
 			"longest_marker_gap_s": maxf(longest_gap, run.elapsed - last_marker) if marker_count else null,
 			"damage_sources": run.damage_by_source, "gold": run.gold,
+			"crescent": player.crescent.equipped, "crescent_damage": player.crescent.damage,
+			"crescent_cooldown": player.crescent.cooldown,
 			"window_frame_p95_us": _p95_us(), "frames": frame_times.size(),
 			"swarm_trial": swarm_trial, "window_peak_alive": peak_alive,
 			"event": reason, "route": route, "seconds": run.elapsed,

@@ -2,7 +2,13 @@
 
 ## Resume here
 
-Play `m11/crescent-pickup` above #77. Normal launches retain standard pacing.
+Play `m11/weapon-choices` above #78. Normal launches retain standard pacing.
+
+### Independent weapon choices
+
+After equipping Crescent, press 4 at level-up to spend the pick on Moon Edge (+5 damage) or Moon Tempo (10% shorter cooldown, floor 0.68 s). Offers alternate even when skipped, starting with Edge. At the floor only Edge appears in that slot. Mixing these into the three regular slots broke both scripted frenzy clears. A fourth option preserved all three rolls over 128 seeds and restored both 300-enemy clears with 20 and 19 HP.
+
+Godot 4.8 headless runtime subset at 60 Hz. Run tests/measure_vale_opening.gd with -- --layout-seed=118 --short --standard and repeat replacing --standard with --focus-crescent. Same square route and 88 arrivals in 90 seconds. Slot one without pickup dealt 1980 kunai damage, took 9 hits and reached level 10. E then prioritizing slot four dealt 993 kunai and 970 Crescent damage, took 5 hits and reached level 8. One seed and different pick policies cannot establish balance. Compare mixed picks by hand before tuning. Packed runtime checks passed weapon choices, finish and Vale frenzy. Full source import, rendered checks and native export remain outstanding.
 
 ### Weapon direction from Liam
 

@@ -38,6 +38,8 @@ func _setup_tag(index: int) -> void:
 func _current(player: Player) -> float:
 	var attack := player.auto_attack
 	match item.stat:
+		Upgrade.Stat.CRESCENT_DAMAGE: return player.crescent.damage
+		Upgrade.Stat.CRESCENT_COOLDOWN: return player.crescent.cooldown
 		Upgrade.Stat.DAMAGE: return attack.damage
 		Upgrade.Stat.ATTACK_SPEED: return attack.timer.wait_time
 		Upgrade.Stat.MOVE_SPEED: return player.speed
@@ -49,7 +51,7 @@ func _current(player: Player) -> float:
 
 func _format(value: float) -> String:
 	match item.stat:
-		Upgrade.Stat.ATTACK_SPEED: return "%.2f s" % value if value >= 0.1 else "%d ms" % roundi(value * 1000)
+		Upgrade.Stat.ATTACK_SPEED, Upgrade.Stat.CRESCENT_COOLDOWN: return "%.2f s" % value if value >= 0.1 else "%d ms" % roundi(value * 1000)
 		Upgrade.Stat.MOVE_SPEED: return String.num(value, 1).trim_suffix(".0") + " m/s"
 		Upgrade.Stat.ATTACK_RANGE, Upgrade.Stat.PICKUP_RANGE: return String.num(value, 1).trim_suffix(".0") + " m"
 	return str(int(value))

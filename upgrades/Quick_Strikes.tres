@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_ho5cy")
 illustration = ExtResource("2_ink")
-description = "Time between throws"
+description = "Kunai cooldown"
 display_name = "Quick Strikes"
 stat = 1
 mode = 1

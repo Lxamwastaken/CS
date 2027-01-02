@@ -1,7 +1,8 @@
 class_name Upgrade
 extends Resource
 
-enum Stat { DAMAGE, ATTACK_SPEED, MOVE_SPEED, MAX_HEALTH, PICKUP_RANGE, ATTACK_RANGE, TARGET }
+enum Stat { DAMAGE, ATTACK_SPEED, MOVE_SPEED, MAX_HEALTH, PICKUP_RANGE, ATTACK_RANGE, TARGET,
+	CRESCENT_DAMAGE, CRESCENT_COOLDOWN }
 enum Mode { ADD, MULTIPLY }
 
 @export var display_name: String = ""

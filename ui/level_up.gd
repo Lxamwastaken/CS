@@ -6,9 +6,13 @@ signal relic_picked(id: int)
 const Charm := preload("res://ui/charm.gd")
 const Reveal := preload("res://relics/reveal.gd")
 const RelicCard := preload("res://relics/card.gd")
+const EDGE := preload("res://upgrades/Moon_Edge.tres")
+const TEMPO := preload("res://upgrades/Moon_Tempo.tres")
 
 @export var pool: Array[Upgrade] = []
 @export var choices: int = 3
+@export var crescent_choices := false
+var _offer_edge := true
 
 @onready var reveal: Reveal = $Reveal
 @onready var shade: ColorRect = $Shade
@@ -63,7 +67,12 @@ func _roll_choices(for_level: int) -> Array[Upgrade]:
 				if i >= choices:
 					options[choices - 1] = options[i]
 				break
-	return options.slice(0, choices)
+	var hand: Array[Upgrade] = options.slice(0, choices)
+	# A pickup must never crowd out a starter choice or consume another RNG roll.
+	if crescent_choices and player.crescent.equipped:
+		var at_limit := player.crescent.cooldown <= 2.0 * player.crescent.flight_seconds
+		hand.append(EDGE if _offer_edge or at_limit else TEMPO)
+	return hand
 
 func _clear_buttons() -> void:
 	for child in buttons.get_children():
@@ -104,6 +113,8 @@ func _show_choices() -> void:
 	_clear_buttons()
 	for option in _roll_choices(_choosing_level):
 		_add_button(option)
+	if crescent_choices and player.crescent.equipped:
+		_offer_edge = not _offer_edge
 	heading.text = "LEVEL  %d" % _choosing_level
 	title.text = "Choose a charm"
 	_open()

@@ -40,6 +40,8 @@ func _run() -> void:
 	var choices = current_scene.get_node("level_up")
 	for item in choices.pool:
 		run.charm_counts[item] = 14
+	run.charm_counts[choices.EDGE] = 12
+	run.charm_counts[choices.TEMPO] = 6
 	for source in ["Kunai", "Chain Reaction", "Razor Feather", "Storm Pendant", "Crescent", "Tollman Wave"]:
 		run.record_damage(source, 12345)
 	var effects = current_scene.get_node("Relics/Effects")

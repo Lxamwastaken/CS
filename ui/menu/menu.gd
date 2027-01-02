@@ -37,6 +37,7 @@ func _ready() -> void:
 		start.text = "Spillway Gardens" if comparisons else "Begin run   /   Sunfall Vale"
 	if not in_run or get_tree().current_scene.scene_file_path == "res://traversal/sunfall_vale.tscn":
 		$Center/Box/Guide/Goal.text = "Collect jade for levels and gold for coffins.\nPress E at the south gate to summon the boss.\nClear the frenzy to earn an encore."
+		$Center/Box/Guide/Goal.text += "\nPress E by the gold Crescent downhill.\nPick 4 to upgrade it instead of a charm."
 	$Center/Box/Home/OpenGardens.visible = comparisons
 	$Center/Box/Home/OpenGardens.pressed.connect(_begin_open_gardens)
 	$Center/Box/Home/Crest.visible = comparisons
