@@ -2,7 +2,10 @@
 
 ## Resume here
 
-Play `m11/kunai-crossing` above #63. The repeating cooldown prevented a second automatic Crescent. With one-shot cooldown, `check_crescent.gd` on Vale passed three visible launch/return cycles and 24 credited damage on a stationary guard with kunai disabled. Verify readability with kunai active. Begin run enters Sunfall Vale. Use `-- --comparison-routes` for internal routes. The baseline recorder enables them automatically. Test the free opening, 40-gold shop, three optional shrines and E beyond the southern crown. Confirm five picks, frenzy, encore, Endless and retry in rendered play.
+Play `m11/run-charm-counts` above #64. Next profile mixed crowds and collect the paired opening baseline before pacing changes.
+
+Stage transfer retained Sweep target gains but lost its displayed count. Godot 4.8 headless check_run_stats reproduced a missing ×3 before the fix and passed after, including retry. check_stage_transition passed after correcting its SceneTree lookup. check_endless passed 18 Sweep stacks across 100 accelerated rounds on both flat and Vale (append `-- --vale`). These are controlled transitions, not real-time endurance. Check rendered results with all upgrades.
+ The repeating cooldown prevented a second automatic Crescent. With one-shot cooldown, `check_crescent.gd` on Vale passed three visible launch/return cycles and 24 credited damage on a stationary guard with kunai disabled. Verify readability with kunai active. Begin run enters Sunfall Vale. Use `-- --comparison-routes` for internal routes. The baseline recorder enables them automatically. Test the free opening, 40-gold shop, three optional shrines and E beyond the southern crown. Confirm five picks, frenzy, encore, Endless and retry in rendered play.
 
 Godot 4.8 headless with production scenes, scripts, sounds and art loaded through the connector. Vale passed keyboard start, shop classification, terrain, downhill travel and gate input. Open Gardens, Gold Crest, baseline recorder, character selection and accelerated Endless checks passed. Some runs reported footstep playback resources on exit and Vessel fallback to the scene path. No export or GPU measurements.
 

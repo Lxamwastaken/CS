@@ -15,7 +15,7 @@ func _run() -> void:
 	await scene_changed
 	var player := current_scene.get_node("Player") as Player
 	var relics := current_scene.get_node("Relics")
-	var carry = get_node("/root/StageCarry")
+	var carry = root.get_node("StageCarry")
 	player.auto_attack.damage = 77
 	player.speed = 12.0
 	relics.effects.equip(0)
