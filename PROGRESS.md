@@ -2,7 +2,15 @@
 
 ## Resume here
 
-Play `m11/relic-offer-caps` above #82. Normal launches retain standard pacing.
+Play `m11/crescent-moving-return` above #83. Normal launches retain standard pacing.
+
+### Crescent in motion
+
+Godot 4.8 headless runtime subset at 60 Hz. check_crescent uses W/E on Vale and D past a pursuing guard on the flat map. At zero and five Swift Feet, the old last visible blade was 5.59 and 9.71 m from the player. The new gaps were 0.44 and 0.69 m. Strike offset fell from 1.42 and 1.38 m to 0.07 m each. Impact still occurred once on frame 21. Lost target, carry, reset, weapon choices, slide, momentum and speed comparison passed. Peak 31 m/s. Windows preset PCK passed Crescent and Sunfall with trial swarms. Inspect the return through a jump and a direction change in rendered crowds.
+
+### Equal-budget gate probe
+
+Temporary level 40 fixture based on check_live_frenzy's regular-jump Sunfall replay. Layout 118, RNG 42, both weapons active, Phantom Cloak I only, five Swift Feet and four Tough Skin. Kunai spent 10/6/10/4 on damage/speed/Sweep/reach, Crescent spent 24/6 on Edge/Tempo, mixed took half of each. Each used 30 offensive picks. All three died to contact. Only kunai reached the five boss picks and then died at 279 Frenzy spawns. Mixed and Crescent died before Frenzy at 18.23 and 30.58 seconds. Crescent focus credited 42 hits in 42 throws with 106 enemies left alive. This suggests limited crowd coverage. No Q, projectile relic synergy or organic progression tested. Keep swarm and Endless balance fixed. Compare actual pickup builds and judge visual readability before tuning.
 
 ### Relic choices
 
