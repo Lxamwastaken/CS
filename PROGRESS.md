@@ -2,13 +2,17 @@
 
 ## Resume here
 
-Play `m11/packed-regressions` above #69. Normal launches retain standard pacing.
+Play `m11/keeper-hud` above #70. Normal launches retain standard pacing.
 
 ### Windows pack check
 
 Two standalone preview scenes referenced missing Vessel_Rigged.glb paths. Godot 4.8 returned success even with loading errors. Keep both scenes in source and exclude them from Windows export. The Sunfall smoke test now waits for footstep playback to release after scene teardown.
 
 Run `godot --headless --export-pack "Windows Desktop" /tmp/CS.pck` and inspect the log for errors. Run external checks with `godot --headless --fixed-fps 60 --main-pack /tmp/CS.pck --script "$PWD/tests/check_sunfall_vale.gd" -- --layout-seed=42 --vale-swarms`. Pack build, title startup, Sunfall, Vale waves, slide, speed comparison, momentum, finish, gold, Endless, jade and wave rules passed on the production runtime subset. The connector could not transport the 11 MB Vessel.glb. Source assets, nested art project and archives were omitted locally. No workflow exists on this branch. A complete checkout with Godot 4.8 and export templates still needs Windows validation.
+
+### Ongoing shrine readability
+
+With a live keeper hunt, the old prompt at y=127 intersected the threat row in both boss and frenzy on Gold Crest and Sunfall. Move the intact label below the power row at y=224 for these phases only. Godot 4.8 fixed 60 FPS, seed 42. Difficulty, shrines and Sunfall passed in the runtime project and rebuilt PCK. The difficulty check reads gate policy from the spawner and holds exact clock values. Confirm readability during a real warning and boss pulse. The broader sweep also found a Tollman ring placement error and a test attacking during enemy arrival.
 
 ### Regression blockers
 
