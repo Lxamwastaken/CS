@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://1mw0rsm2g2b" path="res://ThiefDamage/DamageFeedback.tscn" id="3_546lt"]
 [ext_resource type="Texture2D" path="res://ui/ink/jade.svg" id="4_jade"]
 [ext_resource type="Texture2D" path="res://ui/ink/clock.svg" id="5_clock"]
-[ext_resource type="FontFile" path="res://ui/type/Fraunces_700Bold.ttf" id="6_type"]
+[ext_resource type="FontFile" path="res://ui/type/ValeCut.ttf" id="6_type"]
 
 [sub_resource type="StyleBoxFlat" id="Track"]
 bg_color = Color(0.13, 0.22, 0.25, 1)

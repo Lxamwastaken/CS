@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://traversal/gold_crest.gd" id="2_crest"]
 [ext_resource type="Script" path="res://traversal/crest_layout.gd" id="3_layout"]
 [ext_resource type="Script" path="res://traversal/boss_gate.gd" id="4_gate"]
-[ext_resource type="FontFile" path="res://ui/type/Fraunces_700Bold.ttf" id="5_font"]
+[ext_resource type="FontFile" path="res://ui/type/ValeCut.ttf" id="5_font"]
 
 [node name="GoldCrest" instance=ExtResource("1_garden")]
 script = ExtResource("3_layout")

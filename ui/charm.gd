@@ -1,8 +1,6 @@
 extends BaseButton
-## A painted tag. All movement is inside the drawing, so the hit area stays put.
-
-const PAPER := preload("res://ui/ink/tag.svg")
-const TYPE := preload("res://ui/type/Fraunces_700Bold.ttf")
+## Cut-paper tiles keep a fixed hit area when the selection rises.
+const TYPE := preload("res://ui/type/ValeCut.ttf")
 const INK := Color("#16383b")
 const JADE := Color("#176651")
 const RED := Color("#ad321e")
@@ -13,7 +11,6 @@ var item: Upgrade
 var before: String
 var after: String
 var key: int
-var _tilt: float
 var _number_size := 31
 var _lift := 0.0
 var _motion: Tween
@@ -31,7 +28,6 @@ func setup(upgrade: Upgrade, player: Player, index: int) -> void:
 
 func _setup_tag(index: int) -> void:
 	key = index + 1
-	_tilt = deg_to_rad([-1.7, 0.6, 1.5][index % 3])
 	custom_minimum_size = Vector2(400, 636)
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	focus_mode = Control.FOCUS_ALL
@@ -69,11 +65,23 @@ func _move(amount: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	var angle := _tilt * (1.0 - _lift)
-	draw_set_transform(Vector2(200, 30 - 22 * _lift) - Vector2(200, 0).rotated(angle), angle)
-	draw_texture_rect(PAPER, Rect2(0, 0, 400, 600), false)
+	draw_set_transform(Vector2(0, roundf(30 - 22 * _lift)))
+	_tile(Color("#ecd7ac"), RED if has_focus() else Color("#986d48"))
 	_draw_face()
 	_draw_key()
+
+func _tile(paper: Color, edge: Color) -> void:
+	draw_rect(Rect2(12, 20, 380, 574), Color("#140f17"))
+	draw_rect(Rect2(8, 4, 376, 570), edge)
+	draw_rect(Rect2(0, 16, 392, 546), edge)
+	draw_rect(Rect2(12, 20, 368, 538), paper)
+	draw_rect(Rect2(24, 12, 344, 552), paper)
+	for i in 38:
+		var x := 28 + (i * 137) % 336
+		var y := 22 + (i * 79) % 38
+		draw_rect(Rect2(x, y, 5 + i % 4 * 3, 5), Color(edge, 0.44))
+	for x in [32, 352]:
+		draw_rect(Rect2(x, 526, 10, 10), edge)
 
 func _draw_face() -> void:
 	draw_texture_rect(item.illustration, Rect2(72, 111, 256, 220), false)

@@ -2,7 +2,11 @@
 
 ## Resume here
 
-Play `m11/interaction-prompts` above #73. Normal launches retain standard pacing.
+Play `m11/vale-cut` above #74. Normal launches retain standard pacing.
+
+### Interface and playtest handoff
+
+#75 adds original Vale Cut pixel type, a shared theme, stepped reward tiles, square focus borders and a pixel aqueduct. Godot 4.8, production runtime subset, Windows Desktop PCK with external scripts, fixed 60 FPS, seed 118. Passed check_vale_ui, coffin_prices, shrines, boss_gate, difficulty, sunfall_vale, finish and chest_reveal. The layout test checks title, help, pause, retry focus and seven upgrade types in the results at 1920×1080. No rendered capture or Windows executable check. Inspect legibility while moving and the feel of the title and results. Compare an ordinary run on 118 with the swarm trial. Distinguish a boring stretch with nothing to pursue from one where enemies never threaten the route.
 
 ### Latest playtest
 

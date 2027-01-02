@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://traversal/shrines/shrines.gd" id="1_shrines"]
-[ext_resource type="FontFile" path="res://ui/type/Fraunces_700Bold.ttf" id="2_font"]
+[ext_resource type="FontFile" path="res://ui/type/ValeCut.ttf" id="2_font"]
 [ext_resource type="AudioStream" path="res://audio/foley/impactGlass_light_001.ogg" id="3_glass"]
 
 [sub_resource type="LabelSettings" id="Prompt"]

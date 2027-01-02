@@ -1,0 +1,8 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" path="res://ui/type/ValeCut.ttf" id="1_type"]
+
+[resource]
+default_font = ExtResource("1_type")
+Label/fonts/font = ExtResource("1_type")
+Button/fonts/font = ExtResource("1_type")

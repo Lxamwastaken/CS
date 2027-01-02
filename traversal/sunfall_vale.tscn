@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" path="res://GroveColour/GroveColour/Nature/GroveTree.tscn" id="3_tree"]
 
 [ext_resource type="Script" path="res://traversal/boss_gate.gd" id="4_gate"]
-[ext_resource type="FontFile" path="res://ui/type/Fraunces_700Bold.ttf" id="5_font"]
+[ext_resource type="FontFile" path="res://ui/type/ValeCut.ttf" id="5_font"]
 
 [ext_resource type="Script" path="res://traversal/vale_layout.gd" id="6_layout"]
 

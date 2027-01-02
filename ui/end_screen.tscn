@@ -1,33 +1,29 @@
 [gd_scene format=3 uid="uid://b5mco48ktluvp"]
 
 [ext_resource type="Script" uid="uid://bn74pa1djyyjy" path="res://ui/end_screen.gd" id="1_70k24"]
-[ext_resource type="FontFile" path="res://ui/type/Fraunces_700Bold.ttf" id="2_serif"]
-[ext_resource type="Texture2D" path="res://ui/ink/quiet.svg" id="3_quiet"]
-[ext_resource type="Texture2D" path="res://ui/ink/bough.svg" id="4_leaf"]
+[ext_resource type="FontFile" path="res://ui/type/ValeCut.ttf" id="2_serif"]
+[ext_resource type="Script" path="res://ui/vale_stamp.gd" id="4_leaf"]
 
 [sub_resource type="StyleBoxFlat" id="Red"]
-bg_color = Color(0.67, 0.16, 0.083, 1)
+bg_color = Color(0.24, 0.15, 0.16, 1)
 border_width_bottom = 5
 border_color = Color(0.41, 0.105, 0.09, 1)
-corner_radius_top_left = 19
-corner_radius_bottom_right = 19
+anti_aliasing = false
 
 [sub_resource type="StyleBoxFlat" id="Lit"]
 bg_color = Color(0.8, 0.225, 0.12, 1)
 border_width_bottom = 5
 border_color = Color(0.55, 0.12, 0.09, 1)
-corner_radius_top_left = 19
-corner_radius_bottom_right = 19
+anti_aliasing = false
 
 [sub_resource type="StyleBoxFlat" id="Edge"]
 draw_center = false
-border_width_left = 2
+border_width_left = 10
 border_width_top = 2
 border_width_right = 2
-border_width_bottom = 2
+border_width_bottom = 5
 border_color = Color(0.94, 0.73, 0.32, 1)
-corner_radius_top_left = 23
-corner_radius_bottom_right = 23
+anti_aliasing = false
 expand_margin_left = 6.0
 expand_margin_top = 6.0
 expand_margin_right = 6.0
@@ -42,7 +38,7 @@ script = ExtResource("1_70k24")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0.02, 0.085, 0.104, 0.89)
+color = Color(0.053, 0.05, 0.069, 0.9)
 
 [node name="Center" type="CenterContainer" parent="." unique_id=94584054]
 anchors_preset = 15
@@ -60,7 +56,7 @@ alignment = 1
 custom_minimum_size = Vector2(450, 150)
 layout_mode = 2
 size_flags_horizontal = 4
-texture = ExtResource("3_quiet")
+script = ExtResource("4_leaf")
 expand_mode = 1
 stretch_mode = 5
 
@@ -72,7 +68,7 @@ alignment = 1
 [node name="Left" type="TextureRect" parent="Center/Box/Location"]
 custom_minimum_size = Vector2(160, 28)
 layout_mode = 2
-texture = ExtResource("4_leaf")
+script = ExtResource("4_leaf")
 expand_mode = 1
 stretch_mode = 5
 
@@ -85,7 +81,7 @@ text = "SPILLWAY  GARDENS"
 [node name="Right" type="TextureRect" parent="Center/Box/Location"]
 custom_minimum_size = Vector2(160, 28)
 layout_mode = 2
-texture = ExtResource("4_leaf")
+script = ExtResource("4_leaf")
 expand_mode = 1
 stretch_mode = 5
 flip_h = true
@@ -95,6 +91,8 @@ layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.95, 0.81, 1)
 theme_override_fonts/font = ExtResource("2_serif")
 theme_override_font_sizes/font_size = 88
+theme_override_constants/shadow_offset_y = 6
+theme_override_colors/font_shadow_color = Color(0.44,0.15,0.09,1)
 horizontal_alignment = 1
 text = "You survived"
 
