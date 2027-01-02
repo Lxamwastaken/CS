@@ -22,6 +22,7 @@ func _run() -> void:
 func _sample(count: int) -> void:
 	var waves = current_scene.get_node("Spawner")
 	var player: Player = waves.player
+	player.get_node("CrescentAttack").equipped = true
 	var run: RunManager = waves.run
 	waves.timer.stop()
 	waves.boss_spawned = true

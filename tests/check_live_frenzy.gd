@@ -132,6 +132,7 @@ func _fight(loot: Loot, jump_often := false) -> void:
 	var run := loot.run
 	var menu := loot.choices
 	# 39 charms before the five boss picks. Six relic ranks fit the pre-boss drops.
+	player.get_node("CrescentAttack").equipped = true
 	var build := {Upgrade.Stat.DAMAGE: 10, Upgrade.Stat.ATTACK_SPEED: 6, Upgrade.Stat.TARGET: 10,
 			Upgrade.Stat.MOVE_SPEED: 5, Upgrade.Stat.ATTACK_RANGE: 4, Upgrade.Stat.MAX_HEALTH: 4}
 	for charm: Upgrade in menu.pool:
