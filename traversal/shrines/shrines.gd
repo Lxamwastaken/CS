@@ -102,7 +102,8 @@ func _fade(part: MeshInstance3D, eye: Vector3, focus: Vector3) -> void:
 func _physics_process(_delta: float) -> void:
 	if player.health <= 0 or not run.running:
 		return
-	prompt.offset_top = 127.0 if spawner.boss_spawned or run.frenzy else 76.0
+	# Keep an ongoing keeper hunt below the threat and power rows during the finale.
+	prompt.position.y = 224.0 if spawner.boss_spawned or run.frenzy else 76.0
 	if expires > 0:
 		var remaining := expires - run.elapsed
 		if remaining <= 0:
