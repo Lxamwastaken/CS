@@ -63,10 +63,13 @@ func _run() -> void:
 	_check(not gate.discovered, "Passing a shrine does not find the gate")
 	await _walk(KEY_A, 0, goal.x)
 	_check(gate.discovered and marker.visible and marker.text.contains("Summon"), "Walk from spawn to the medallion")
+	var hint := current_scene.get_node("hud/Interact") as Label
+	_check(hint.visible and hint.text.contains("[E]  Summon"), "Show the boss action in range")
 	_check(gate.arch.transparency > 0.7, "Arch clears the chase camera")
 	_check(not paused and not spawner.boss_spawned and not run.frenzy, "Discovery alone starts no encounter")
 	await _walk(KEY_D, 0, 18)
 	_check(marker.visible and marker.text.ends_with("left"), "Gate remains marked after leaving")
+	_check(not hint.visible, "Clear the boss action out of range")
 	_check(gate.arch.transparency == 0.0, "Restore gate at distance")
 	player.view_yaw = PI
 	for frame in 3:

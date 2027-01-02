@@ -33,6 +33,8 @@ func _free_choice() -> void:
 	var before := loot.run.gold
 	await _approach(loot.chests.back())
 	_check(loot.prompt.text.contains("Free"), "Label earned choice")
+	var hint := current_scene.get_node("hud/Interact") as Label
+	_check(hint.visible and hint.text.contains("[E]  Open"), "Free coffin popup")
 	await _tap(KEY_E)
 	await _tap(KEY_SPACE)
 	await _tap(KEY_1)
@@ -46,6 +48,7 @@ func _test() -> void:
 	loot.player.auto_attack.process_mode = Node.PROCESS_MODE_DISABLED
 	var run := loot.run
 	var menu := loot.choices
+	var hint := current_scene.get_node("hud/Interact") as Label
 	await _free_choice()
 	run.elapsed = 150.0
 	for tick in 4:
@@ -57,6 +60,7 @@ func _test() -> void:
 	await _approach(chest)
 	await _tap(KEY_E)
 	_check(loot.prompt.text.contains("Need 1 more") and not paused and loot.chests.has(chest), "Insufficient funds keep coffin")
+	_check(hint.visible and hint.text.contains("Need 1 more") and not hint.text.contains("[E]"), "Show the shortfall")
 	run.collect_gold()
 	await _tap(KEY_E)
 	_check(paused and not menu.reveal.visible and menu.buttons.get_child_count() == 3, "Inspect three known options")

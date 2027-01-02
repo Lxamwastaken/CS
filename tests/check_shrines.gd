@@ -65,6 +65,10 @@ func _test() -> void:
 	_check(routes.state == Routes.State.OPEN and routes.chests[0].visible, "Real kunai reveal a chest")
 	_check(player.level == 1 and player.auto_attack.bonus_targets == 0, "Detour required")
 	await _walk_to(Routes.CACHES[0])
+	var hint := current_scene.get_node("hud/Interact") as Label
+	_check(not paused and hint.visible and hint.text.contains("[E]  Claim"), "Wait for an explicit jade chest claim")
+	await _tap()
+	_check(not hint.visible, "Hide the action while choosing")
 	if not paused or menu.pending != 1:
 		push_error("Collecting a chest must open exactly one choice")
 		quit(1)
@@ -94,6 +98,7 @@ func _test() -> void:
 	var until := routes.expires
 	routes.keeper.take_damage(routes.keeper.health)
 	await _walk_to(Routes.CACHES[1])
+	await _tap()
 	_check(is_equal_approx(routes.expires, until + Routes.DURATION), "Extend time on second cache")
 	_check(player.auto_attack.bonus_targets == 2 and menu.pending == 1, "No stacked multiplier")
 	_pick()

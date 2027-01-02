@@ -167,7 +167,9 @@ func _challenge(index: int, species: int) -> void:
 			if species == Visitor.Species.SLIPJAW:
 				_check(routes.keeper.aim.x < -33, "Pounce aims beyond the original wall")
 	_check(attacked and routes.state == Routes.State.OPEN, "Real attacks and kunai defeat the keeper")
-	await _walk(KEY_S, Vector3.AXIS_Z, 18)
+	# Brake on the near edge of the cache before pressing E.
+	await _walk(KEY_S, Vector3.AXIS_Z, 16.4)
+	await _tap(KEY_E)
 	_check(paused and loot.choices.pending == 1 and not loot.choices.choosing_relic, "One shrine pick")
 	await _tap(KEY_1)
 
