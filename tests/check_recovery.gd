@@ -83,6 +83,8 @@ func _burst() -> void:
 	var player := current_scene.get_node("Player") as Player
 	var run := current_scene.get_node("RunManager") as RunManager
 	player.auto_attack.process_mode = Node.PROCESS_MODE_DISABLED
+	# Keep the contact attacker alive for all ten hits.
+	player.get_node("CrescentAttack").process_mode = Node.PROCESS_MODE_DISABLED
 	var enemy := preload("res://enemies/enemy.tscn").instantiate() as Enemy
 	enemy.target = player
 	enemy.position = player.position + Vector3.RIGHT * 2.0
