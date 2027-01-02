@@ -36,6 +36,7 @@ Each checkbox is a proposed playable change. Split large items into testable ste
 - [x] [Windows pack smoke test](https://github.com/Lxamwastaken/CS/pull/69). Exclude unresolved Vessel previews and verify packed Sunfall startup and traversal on the runtime subset.
 - [x] [Repair four headless checks](https://github.com/Lxamwastaken/CS/pull/70). Exercise timed boss attacks, Volatile, Gold Crest layout and Spillway sightlines without startup errors.
 - [x] [Keep ongoing shrine instructions readable](https://github.com/Lxamwastaken/CS/pull/71) alongside boss and frenzy HUD rows.
+- [x] [Match Tollman Wave to its damage radius](https://github.com/Lxamwastaken/CS/pull/72) with a stationary horizontal ring and mapped Q check.
 - [ ] 11 **Validation.** Repeat with new and experienced players. Review deaths, HUD clarity, retries and voluntary exits. Close the M9/M10 checks below, run full regression and verify export before calling the milestone complete.
 
 ### Environment experiment alongside M11

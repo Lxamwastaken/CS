@@ -2,7 +2,7 @@
 
 ## Resume here
 
-Play `m11/keeper-hud` above #70. Normal launches retain standard pacing.
+Play `m11/tollman-ring` above #71. Normal launches retain standard pacing.
 
 ### Windows pack check
 
@@ -12,7 +12,11 @@ Run `godot --headless --export-pack "Windows Desktop" /tmp/CS.pck` and inspect t
 
 ### Ongoing shrine readability
 
-With a live keeper hunt, the old prompt at y=127 intersected the threat row in both boss and frenzy on Gold Crest and Sunfall. Move the intact label below the power row at y=224 for these phases only. Godot 4.8 fixed 60 FPS, seed 42. Difficulty, shrines and Sunfall passed in the runtime project and rebuilt PCK. The difficulty check reads gate policy from the spawner and holds exact clock values. Confirm readability during a real warning and boss pulse. The broader sweep also found a Tollman ring placement error and a test attacking during enemy arrival.
+With a live keeper hunt, the old prompt at y=127 intersected the threat row in both boss and frenzy on Gold Crest and Sunfall. Move the intact label below the power row at y=224 for these phases only. Godot 4.8 fixed 60 FPS, seed 42. Difficulty, shrines and Sunfall passed in the runtime project and rebuilt PCK. The difficulty check reads gate policy from the spawner and holds exact clock values. Confirm readability during a real warning and boss pulse. The broader packed sweep also exposed failures in live frenzy (90 s timeout after failed High Road, Outer and Gold Crest checks), Outer Gardens south shrine, focused-fire pace, recovery and relics. Keep these open. Confirm the scripted builds and interference from other weapons before any balance changes.
+
+### Tollman Wave
+
+The torus was turned upright and scaled to 16% of the hit radius. It also set global position before entering the tree. Use a top-level horizontal ring at the cast point, expanding to 4.5 m over the existing 0.28 s. No damage, radius or cooldown changes. Godot 4.8 headless Q test after enemy arrival checked damage, cooldown, cast position after movement, mesh size and cleanup in source and PCK. Visitor lifetime also passed with zero slots after 1,000 removals. Check it visually on a slope.
 
 ### Regression blockers
 
