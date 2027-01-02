@@ -2,11 +2,11 @@
 
 ## Resume here
 
-Play `m11/crescent-repeat` above #62. The repeating cooldown prevented a second automatic Crescent. With one-shot cooldown, `check_crescent.gd` on Vale passed three visible launch/return cycles and 24 credited damage on a stationary guard with kunai disabled. Verify readability with kunai active. Begin run enters Sunfall Vale. Use `-- --comparison-routes` for internal routes. The baseline recorder enables them automatically. Test the free opening, 40-gold shop, three optional shrines and E beyond the southern crown. Confirm five picks, frenzy, encore, Endless and retry in rendered play.
+Play `m11/kunai-crossing` above #63. The repeating cooldown prevented a second automatic Crescent. With one-shot cooldown, `check_crescent.gd` on Vale passed three visible launch/return cycles and 24 credited damage on a stationary guard with kunai disabled. Verify readability with kunai active. Begin run enters Sunfall Vale. Use `-- --comparison-routes` for internal routes. The baseline recorder enables them automatically. Test the free opening, 40-gold shop, three optional shrines and E beyond the southern crown. Confirm five picks, frenzy, encore, Endless and retry in rendered play.
 
 Godot 4.8 headless with production scenes, scripts, sounds and art loaded through the connector. Vale passed keyboard start, shop classification, terrain, downhill travel and gate input. Open Gardens, Gold Crest, baseline recorder, character selection and accelerated Endless checks passed. Some runs reported footstep playback resources on exit and Vessel fallback to the scene path. No export or GPU measurements.
 
-Liam reported 40 minutes AFK in 57 minutes and no visible Crescent. Check repeat throws and upgrade counts before balancing. Special attacks felt easy. Test early encirclement and recovery first. Keep exceptional Endless builds viable. #61's isolated blade test bypassed actual impacts and its lead also controls target lock. Recheck live continuity and targeting before accepting it.
+Liam reported 40 minutes AFK in 57 minutes and no visible Crescent. Check repeat throws and upgrade counts before balancing. Special attacks felt easy. Test early encirclement and recovery first. Keep exceptional Endless builds viable. See the live guard measurements below.
 
 The short controlled trials below suggest movement helps. Every trial survived, so they tell us little about the point where a player must react. Leave density and damage unchanged until full-game evidence identifies the problem. Keep human observations separate from headless measurements.
 
@@ -24,9 +24,9 @@ Added `tests/measure_swarm_load.gd` to sample 100, 250 and 500 live enemies for 
 
 ### M11.03d kunai visual continuity
 
-At intervals below 92 ms, the old preview used `Timer.time_left` as both its flight progress and lifetime. At 10 ms, that can be shorter than one rendered frame, so the kunai appears to vanish even though damage still lands. The fix gives each thrown blade an independent 80 ms visual flight and primes it with an 80 ms minimum lead when cooldowns are faster. Target lock timing needs verification.
+#61 counted isolated nodes. In production the strike cancelled their flight, and the longer preview changed target lock timing. Restore #60 AutoAttack and allow the mesh to finish a 100 ms arc while sparks and damage stay immediate.
 
-Added `tests/check_kunai_visual_continuity.gd` for 250, 100, 92, 50, 20 and 10 ms intervals with 100, 250 and 500 crowd fixtures. The reduced QA fixture passed all 18 combinations with zero visual gaps; peak active visuals at 10 ms were 28. Full rendered combat, actual dense Endless enemies, frame cost and export remain blocked until the complete project is available.
+Godot 4.8 headless at fixed 60 FPS, seed 42, production Sunfall scene in round 11 with spawner disabled, Crescent active and 18 targets. Controlled durable slow guards (100/250/500), 30 warmup and 90 sampled frames per interval. At 250/100/92/50/20/10 ms, frames with visible meshes in the 0.9–4.7 m lane rose from 30/45/49/30/0/0 to 30/75/81/90/90/90 at every count. Volleys stayed 6/15/16/30/75/90 with 180 damage each. The 10 ms setting is frame limited. At 10 ms median wall ms per frame changed from 36.9/44.1/79.1 to 33.3/43.8/78.2. Single samples, no GPU or export. Profile moving mixed enemies and lethal hits before raising budgets. Check sparks preceding the blade visually.
 
 ### M11.03b playtest sheet
 

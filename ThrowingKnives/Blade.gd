@@ -4,9 +4,7 @@ extends Node3D
 
 const Art := preload("res://ThrowingKnives/KnifeArt.gd")
 const LIFE := 0.174
-## Minimum time a thrown kunai remains visible, independent of cooldown.
-## Fast attack timers may be shorter than one rendered frame.
-const FLIGHT_MIN := 0.080
+const FLIGHT_MIN := 0.1
 const ANGLES := [-0.95, 0.53, 1.15, 2.46, 3.61, 4.17]
 const LENGTHS := [0.13, 0.27, 0.16, 0.20, 0.11, 0.20]
 
@@ -26,11 +24,8 @@ var _started := false
 var _lateral := Vector3.RIGHT
 var _carry := Vector3.UP
 var _from := Vector3.ZERO
-var _flight_origin := Vector3.ZERO
-var _flight_destination := Vector3.ZERO
-var _flight_age := 0.0
-var _flight_duration := 0.0
-var _flight_active := false
+var _origin := Vector3.ZERO
+var _remaining := 0.0
 
 func _mesh(shape: Mesh, label: String) -> MeshInstance3D:
 	var piece := MeshInstance3D.new()
@@ -112,22 +107,10 @@ func fly(start: Vector3, destination: Vector3, t: float) -> void:
 	var pivot := _from.lerp(end, t) + curve * arc * span
 	_place(pivot, face, 1.0 + 0.043 * arc, 0.23 * cos(t * TAU * 1.4) - 0.08)
 
-func launch_flight(start: Vector3, destination: Vector3, duration: float) -> void:
-	# Flight rendering is independent of the attack timer. This keeps fast
-	# cooldowns readable without changing when damage is applied.
-	_flight_origin = start
-	_flight_destination = destination
-	_flight_duration = maxf(FLIGHT_MIN, duration)
-	_flight_age = 0.0
-	_flight_active = true
-	_started = false
-	show()
-	add_to_group("kunai_visual")
-	set_process(true)
-
-func strike(point: Vector3, incoming: Vector3, shapes: Array[ArrayMesh], phase: float, dead: bool) -> void:
-	_flight_active = false
-	_age = 0.0
+func strike(point: Vector3, incoming: Vector3, shapes: Array[ArrayMesh], phase: float, dead: bool,
+		origin: Vector3, remaining: float) -> void:
+	_origin = origin
+	_remaining = remaining
 	_point = point
 	_frame = _plane(incoming)
 	_dead = dead
@@ -150,7 +133,12 @@ func _draw_strike(t: float) -> void:
 	var face := _frame * Basis(Vector3.BACK, 0.58 * release)
 	var radius := 1.0 - release
 	var pivot := _point + retreat - face.x * (Art.TIP * _size * radius - 0.048)
-	_place(pivot, face, radius, -0.5 * sin(9.0 * t))
+	# Keep impact sparks synchronous with damage. Only the mesh finishes
+	# travelling, within the existing strike lifetime.
+	if _age < _remaining:
+		fly(_origin, _point, 1.0 - (_remaining - _age) / FLIGHT_MIN)
+	else:
+		_place(pivot, face, radius, -0.5 * sin(9.0 * t))
 	_knife.visible = t < 0.78
 	_ribbon.visible = _knife.visible
 	for k: int in _sparks.size():
@@ -162,15 +150,6 @@ func _draw_strike(t: float) -> void:
 		_sparks[k].transform = Transform3D(basis_now, _point + path)
 
 func _process(delta: float) -> void:
-	if _flight_active:
-		_flight_age += delta
-		fly(_flight_origin, _flight_destination,
-			clampf(_flight_age / maxf(_flight_duration, 0.001), 0.0, 1.0))
-		if _flight_age >= _flight_duration:
-			_flight_active = false
-			hide()
-			queue_free()
-		return
 	_age += delta
 	if _age >= LIFE:
 		queue_free()
