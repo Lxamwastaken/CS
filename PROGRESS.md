@@ -2,7 +2,7 @@
 
 ## Resume here
 
-Play `m11/decision-markers` above #75. Normal launches retain standard pacing.
+Play `m11/vale-frenzy` above #76. Normal launches retain standard pacing.
 
 ### Decision replay
 
@@ -26,7 +26,9 @@ Across the stack 37 of 40 root tests/check_*.gd passed including targeted reruns
 
 #73 isolates the automatic Crescent in two focused fixtures. A 200 HP target previously had 182 HP after one 10 damage throw. The extra 8 came from Crescent. It also killed the attacker before ten contacts. Relics, recovery and repeated Crescent passed in source and PCK. Normal gameplay still has both weapons.
 
-Next reproduce check_live_frenzy against #67 and the tip separately with a longer timeout. High Road and Outer missed full clears, Gold Crest missed the last batch and the sweep timed out at 90 wall seconds. Also inspect check_outer_gardens (south shrine expects exactly one hit) and check_pace (20 damage build killed Tollman before first impact). Preserve real attacks and existing expectations until diagnosed. No enemy tuning. Keep the human swarm comparison open.
+Godot 4.8 headless runtime subset, 60 Hz, layout 42, 550 s timeout. #67 and #75 produced identical check_live_frenzy output with seven failed assertions. Both also missed the expected one south-shrine hit and lost Tollman before impact at 20 damage. Instrumented rerun showed contact deaths on High Road (285 spawned), Outer (300) and Gold Crest (174 reactive, 276 regular jumps). Keep failures open. No balance changes.
+
+Run `godot --headless --fixed-fps 60 --script res://tests/check_live_frenzy.gd -- --vale-only --layout-seed=118` for the primary map. The level 40 scripted build uses real inputs, six relic ranks and both weapons, with artificial setup at the gate. Both cleared 300 arrivals and all five picks, one win each. Reactive jumps finished in 19.35 s of frenzy with 20 HP and 88 peak enemies. Regular jumps finished in 18 s with 19 HP and 89 peak. This does not measure the human opening.
 
 ### Windows pack check
 

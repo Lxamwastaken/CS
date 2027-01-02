@@ -30,6 +30,8 @@ A new player should struggle to survive. A skilled player should recognize dange
 
 ### What must survive a powerful build
 
+Compare boss and frenzy outcomes on Sunfall Vale itself. Distinguish contact deaths from stalls by recording final HP, death cause, win count and remaining enemies. Preserve the comparison maps.
+
 Keep ordinary enemies vulnerable to overwhelming damage. Use occasional threats with a clear warning and a counter that still matters when the pack dies quickly. First test the existing Volatile warning and boss pulse with a late build. If those fail, try one new pattern at a time. Avoid scaling health to cancel out the player's damage, unavoidable overlapping attacks and constant hazards that drown out the warning.
 
 Endless rounds may become safely AFK after a build has earned overwhelming power. Treat that as a late-run reward while measuring swarm frame time before moving the same density into early stages.

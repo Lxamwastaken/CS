@@ -1,12 +1,14 @@
 extends SceneTree
 ## godot --headless --fixed-fps 60 --script res://tests/check_live_frenzy.gd
 ## Start at the boss. Leave attacks, health, pickups, spawning and enemy AI live.
+## Append -- --vale-only --layout-seed=118 for the paired Sunfall gate replay.
 const Loot := preload("res://relics/relics.gd")
 const Relic := preload("res://relics/relic.gd")
 const Choices := preload("res://ui/level_up.gd")
 const Visitor := preload("res://Pursuit/visitor.gd")
 const GARDENS := "res://traversal/outer_gardens.tscn"
 const CREST := "res://traversal/gold_crest.tscn"
+const VALE := "res://traversal/sunfall_vale.tscn"
 const ROUTE := [KEY_W, KEY_D, KEY_S, KEY_A]
 var failures := 0
 var wins := 0
@@ -42,19 +44,18 @@ func _pick(menu: Choices) -> void:
 	_check(menu.pending == before - 1, "Spend one pick per keypress")
 
 func _test() -> void:
+	if "--vale-only" in OS.get_cmdline_user_args():
+		await _gate_pair(VALE)
+		print("Vale frenzy failures: ", failures)
+		quit(int(failures > 0))
+		return
 	for path: String in ["res://scenes/main.tscn", "res://traversal/high_road.tscn", GARDENS]:
 		seed(42)
 		change_scene_to_file(path)
 		await scene_changed
 		await _fight(current_scene.get_node("Relics") as Loot)
 		await _clear()
-	# Same gate, gear and turns. Compare reacting to pounces with regular jumps.
-	for jump_often in [false, true]:
-		seed(42)
-		change_scene_to_file(CREST)
-		await scene_changed
-		await _fight(current_scene.get_node("Relics") as Loot, jump_often)
-		await _clear()
+	await _gate_pair(CREST)
 	for dodge in [false, true]:
 		seed(42)
 		change_scene_to_file(GARDENS)
@@ -63,6 +64,15 @@ func _test() -> void:
 		await _clear()
 	print("Live frenzy failures: ", failures)
 	quit(1 if failures else 0)
+
+func _gate_pair(path: String) -> void:
+	# Same gate, gear and turns. Compare reacting to pounces with regular jumps.
+	for jump_often in [false, true]:
+		seed(42)
+		change_scene_to_file(path)
+		await scene_changed
+		await _fight(current_scene.get_node("Relics") as Loot, jump_often)
+		await _clear()
 
 func _clear() -> void:
 	current_scene.queue_free()
@@ -137,7 +147,8 @@ func _fight(loot: Loot, jump_often := false) -> void:
 	run.run_won.connect(func() -> void: wins += 1)
 	player.auto_attack.volley_landed.connect(func(_hits): volleys += 1)
 	run.elapsed = run.boss_time
-	if current_scene.scene_file_path == CREST:
+	var gated := current_scene.scene_file_path in [CREST, VALE]
+	if gated:
 		player.position = current_scene.get_node("BossGate").position + Vector3.UP * 0.04
 		for frame in 6:
 			await physics_frame
@@ -152,11 +163,11 @@ func _fight(loot: Loot, jump_often := false) -> void:
 	var low := player.health
 	var peak_fx := 0
 	var movement := KEY_NONE
-	var gardens := current_scene.scene_file_path in [GARDENS, CREST]
+	var gardens := gated or current_scene.scene_file_path == GARDENS
 	var jumping := false
 	# Bounded even if a menu or a final survivor stalls the run.
 	# The south gate route can spend over 40 seconds on the boss alone.
-	var limit := 5400 if current_scene.scene_file_path == CREST else 3600
+	var limit := 5400 if gated else 3600
 	for frame in limit:
 		await physics_frame
 		if not run.running:
@@ -195,6 +206,9 @@ func _fight(loot: Loot, jump_often := false) -> void:
 		tick += 1
 	for code in ROUTE + [KEY_SHIFT, KEY_SPACE]:
 		_key(code, false)
+	print(current_scene.name, " regular jumps ", jump_often, " wins ", wins,
+			" final HP ", player.health, " cause ", run.death_cause,
+			" spawned ", run.frenzy_spawned, " alive ", get_node_count_in_group(&"enemies"))
 	print(current_scene.name, " peak enemies ", peak, " volleys ", volleys, " peak effects ", peak_fx,
 			" minimum HP ", low, " frenzy seconds ", snappedf(run.frenzy_elapsed, 0.01))
 	_check(boss_picks and menu.pending == 0 and not menu.visible, "All picks resolved")
