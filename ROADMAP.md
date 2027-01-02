@@ -6,6 +6,10 @@ Each checkbox is a proposed playable change. Split large items into testable ste
 
 ## M11 · Difficulty, discovery and survival
 
+- [x] [In-range action prompts](https://github.com/Lxamwastaken/CS/pull/74). Require E to claim jade caches as well as coffins.
+- [ ] Replace ornate menu styling with a handmade pixel interface throughout the run.
+- [ ] Replay seed 118. Record first voluntary detour, first build-changing choice and longest stretch without a decision. Compare with the existing swarm experiment before changing combat balance.
+
 **Sunfall Vale is the primary run.** Keep alternate landscapes for internal comparisons.
 - [x] [Unify the Vale run](https://github.com/Lxamwastaken/CS/pull/62). Start, gold, timed shops, seeded shrine sites and a voluntary south gate.
 - [x] [Repeat Crescent attacks](https://github.com/Lxamwastaken/CS/pull/63). Verify three automatic throws and exact damage credit on Vale.

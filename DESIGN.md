@@ -4,6 +4,12 @@
 
 This is the direction for future work. [Progress](PROGRESS.md) describes what is playable today.
 
+## Decisions in motion
+
+Use an explicit in-range E prompt for every optional world interaction. Name the action, show a price or explain the blocker. Keep routine XP and gold collection automatic. Running over a keeper's reward should never open a menu without consent.
+
+Aim for a handmade, gritty pixel interface with clear silhouettes and immediate keyboard focus. Keep the original garden setting. A fast clear can still feel empty if the player never changes plans. Measure meaningful detours and build decisions alongside enemy counts.
+
 ## Earn the snowball
 
 A new player should struggle to survive. A skilled player should recognize danger sooner, take bigger risks and build enough power to tear through a crowd. Exceptional Endless builds can earn sustained safety. Judge difficulty by the decisions a player makes under pressure.

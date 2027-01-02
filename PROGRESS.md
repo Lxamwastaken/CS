@@ -2,7 +2,13 @@
 
 ## Resume here
 
-Play `m11/crescent-test-isolation` above #72. Normal launches retain standard pacing.
+Play `m11/interaction-prompts` above #73. Normal launches retain standard pacing.
+
+### Latest playtest
+
+Liam cleared seed 118 in 7:15 at level 42 and found the run boring. Kunai accounted for 147,073 of 175,580 damage, Crescent 1,618 and Tollman Wave 16. One run cannot establish the cause. Test whether visible opportunities change routes and whether the player has a reason to use Q. Preserve earned power.
+
+#74 adds a shared in-range action prompt for coffins, shops, keeper challenges, jade rewards and the south gate. E now claims a jade reward. XP stays automatic. Godot 4.8 headless on production runtime files, seed 42. Coffin prices, shrine choices, gate and Sunfall passed. Outer Gardens still fails the existing south-shrine hit assertion. Check action visibility while sprinting in a pack.
 
 ### Regression handoff
 

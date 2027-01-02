@@ -134,7 +134,8 @@ func _physics_process(_delta: float) -> void:
 			var delta_pos := player.global_position - chest.global_position
 			_point_to("Jade chest", chest.global_position)
 			if Vector2(delta_pos.x, delta_pos.z).length() < 2.1 and absf(delta_pos.y) < 3.5:
-				_claim()
+				if $"../hud".offer("Claim jade chest"):
+					_claim()
 
 func _guide_keeper() -> void:
 	var title := "Crowned %s    %d/%d HP" % [Pursuit.KINDS[keeper.species], keeper.health, keeper.max_health]
@@ -166,10 +167,11 @@ func _offer() -> void:
 			prompt.text = "Clear a pursuer to wake the shrine"
 			if guide_radius > 0:
 				prompt.text = "Clear a pursuer to challenge the Crowned %s" % Pursuit.KINDS[keepers[i]]
+			$"../hud".offer("Clear a pursuer first", false)
 			return
 		var prize := "1 relic" if keepers[i] == Visitor.Species.PALLBEARER else "1 charm + Twin jade"
-		prompt.text = "E    Challenge the Crowned %s    /    %s" % [Pursuit.KINDS[keepers[i]], prize]
-		if Input.is_action_just_pressed(&"wake_shrine"):
+		prompt.text = "Crowned %s    /    %s" % [Pursuit.KINDS[keepers[i]], prize]
+		if $"../hud".offer("Challenge Crowned %s" % Pursuit.KINDS[keepers[i]]):
 			_wake(i)
 		return
 

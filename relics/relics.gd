@@ -100,14 +100,17 @@ func _physics_process(_delta: float) -> void:
 	prompt.show()
 	var paid := _shops.has(nearest)
 	if distance <= REACH:
-		prompt.text = "E    Open Pallbearer coffin"
+		prompt.text = "Pallbearer coffin"
 		if paid:
-			prompt.text = "E    View relics    /    %d Gold" % PRICE
+			prompt.text = "Relic coffin    /    %d Gold" % PRICE
 			if run.gold < PRICE:
 				prompt.text = "Relic   /   %d Gold   /   Need %d more" % [PRICE, PRICE - run.gold]
 		elif run.gold_enabled:
 			prompt.text += "    /    Free"
-		if Input.is_action_just_pressed(&"wake_shrine"):
+		var action := "View relics  /  %d Gold" % PRICE if paid else "Open free coffin"
+		if paid and run.gold < PRICE:
+			action = "Need %d more gold" % (PRICE - run.gold)
+		if $"../hud".offer(action, not paid or run.gold >= PRICE):
 			_open(nearest)
 	else:
 		var offset := (nearest.position - player.position).rotated(Vector3.UP, -player.view_yaw)

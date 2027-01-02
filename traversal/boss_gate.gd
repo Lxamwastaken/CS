@@ -51,7 +51,7 @@ func _process(delta: float) -> void:
 			if loot.shrines.active >= 0:
 				marker.text = "Finish the shrine first"
 			elif not _coffin_in_reach():
-				marker.text = "E    Summon boss"
+				marker.text = "Summon boss"
 	elif discovered:
 		var index := posmod(roundi(atan2(offset.x, -offset.z) / (PI * 0.25)), 8)
 		marker.text = "Gate   /   %d m %s" % [ceili(offset.length()), Directions[index]]
@@ -69,9 +69,11 @@ func _coffin_in_reach() -> bool:
 func _physics_process(_delta: float) -> void:
 	if not discovered or waves.boss_spawned or not run.running or run.frenzy or get_tree().paused:
 		return
-	if not Input.is_action_just_pressed(&"wake_shrine") or loot.shrines.active >= 0:
+	if player.global_position.distance_to(global_position) > REACH or _coffin_in_reach():
 		return
-	if player.global_position.distance_to(global_position) <= REACH and not _coffin_in_reach():
+	if loot.shrines.active >= 0:
+		$"../hud".offer("Finish the shrine first", false)
+	elif $"../hud".offer("Summon boss"):
 		waves.summon_boss()
 		seal.hide()
 		marker.hide()
