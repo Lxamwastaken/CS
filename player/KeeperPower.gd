@@ -67,7 +67,10 @@ func activate() -> bool:
 	return true
 
 func _fire_tollman_wave() -> void:
-	var power := ceili(player.auto_attack.damage * damage_ratio)
+	var base_damage := player.auto_attack.damage
+	if player.crescent.equipped:
+		base_damage = maxi(base_damage, player.crescent.damage)
+	var power := ceili(base_damage * damage_ratio)
 	for node in get_tree().get_nodes_in_group(&"enemies"):
 		var enemy := node as Enemy
 		if is_instance_valid(enemy) and not enemy.is_queued_for_deletion() and enemy.global_position.distance_to(global_position) <= radius:
