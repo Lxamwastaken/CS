@@ -44,7 +44,8 @@ Each checkbox is a proposed playable change. Split large items into testable ste
 - [x] [Keep ongoing shrine instructions readable](https://github.com/Lxamwastaken/CS/pull/71) alongside boss and frenzy HUD rows.
 - [x] [Match Tollman Wave to its damage radius](https://github.com/Lxamwastaken/CS/pull/72) with a stationary horizontal ring and mapped Q check.
 - [x] [Isolate Crescent in focused checks](https://github.com/Lxamwastaken/CS/pull/73) for kunai relic interactions and consecutive contacts.
-- [ ] Reproduce Outer Gardens south shrine, Tollman focused fire and live frenzy failures against the parent stack with full weapon behavior. Keep balance fixed during diagnosis.
+- [x] [Reproduce comparison failures and add the Sunfall gate pair](https://github.com/Lxamwastaken/CS/pull/77). Keep full weapon behavior.
+- [ ] Diagnose contact losses, south-shrine hit count and Tollman focused fire without changing enemy stats or relaxing the checks.
 - [ ] 11 **Validation.** Repeat with new and experienced players. Review deaths, HUD clarity, retries and voluntary exits. Close the M9/M10 checks below, run full regression and verify export before calling the milestone complete.
 
 ### Environment experiment alongside M11
