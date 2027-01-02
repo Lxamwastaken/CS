@@ -21,6 +21,8 @@ func _test() -> void:
 	var run = sample.run
 	run.set_process(false)
 	sample.waves.timer.stop()
+	_key(KEY_F7)
+	var no_marker: bool = sample.marker_count == 0
 	run.elapsed = 4.0
 	sample.player.take_damage(10)
 	run.elapsed = 7.0
@@ -32,7 +34,9 @@ func _test() -> void:
 	sample.waves._arrivals = 8
 	await process_frame
 	await process_frame
-	var ok: bool = sample.hits == 1 and sample.previous_hits == 1 and sample.previous_arrivals == 8 and sample.first_dodge == 7.0
+	var ok: bool = no_marker and sample.hits == 1 and sample.previous_hits == 1 and sample.previous_arrivals == 8 and sample.first_dodge == 7.0
+	_key(KEY_F6)
+	ok = ok and sample.first_detour == 20.0 and sample.longest_gap == 10.0
 	run.elapsed = 22.0
 	sample.player.take_damage(10)
 	ok = ok and sample.longest == 18.0 and sample.hits == 2
@@ -40,6 +44,7 @@ func _test() -> void:
 	await scene_changed
 	sample = current_scene.get_node("Baseline")
 	ok = ok and sample.hits == 0 and sample.first_dodge < 0
+	ok = ok and sample.marker_count == 0 and sample.first_detour < 0
 	sample.player.take_damage(1000, "Boss pulse")
 	ok = ok and sample.hits == 1 and sample.run.death_cause == "Boss pulse"
 	paused = false
@@ -56,6 +61,20 @@ func _test() -> void:
 	_key(KEY_F9)
 	ok = ok and sample.peak_alive == 1 and sample.first_dodge >= 0
 	ok = ok and sample._p95_us() > 0
+	ok = ok and sample.layout_seed == current_scene.get_node("Relics").site_rng.seed
+	sample.run.set_process(false)
+	sample.run.elapsed = 12.0
+	sample.player.add_xp(sample.player.xp_needed)
+	await process_frame
+	_key(KEY_F6)
+	ok = ok and paused and sample.first_detour < 0
+	_key(KEY_1)
+	await process_frame
+	ok = ok and not paused and sample.rewards.size() == 1 and sample.first_build < 0
+	_key(KEY_F7)
+	sample.run.elapsed = 16.0
+	_key(KEY_F7)
+	ok = ok and sample.first_build == 12.0 and sample.marker_count == 3
 	paused = true
 	ok = ok and sample.last_frame_us == 0
 	paused = false

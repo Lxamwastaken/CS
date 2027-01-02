@@ -8,7 +8,7 @@ This is the direction for future work. [Progress](PROGRESS.md) describes what is
 
 Use an explicit in-range E prompt for every optional world interaction. Name the action, show a price or explain the blocker. Keep routine XP and gold collection automatic. Running over a keeper's reward should never open a menu without consent.
 
-Use the original Vale Cut pixel font, square focus edges, weathered reward tiles and block-printed landscape stamps for a handmade, gritty interface. Preserve clear silhouettes and immediate keyboard focus. Keep the original garden setting. A fast clear can still feel empty if the player never changes plans. Measure meaningful detours and build decisions alongside enemy counts.
+Use the original Vale Cut pixel font, square focus edges, weathered reward tiles and block-printed landscape stamps for a handmade, gritty interface. Preserve clear silhouettes and immediate keyboard focus. Keep the original garden setting. A fast clear can still feel empty if the player never changes plans. Measure meaningful detours and build decisions alongside enemy counts. Record what the player chose separately from when they report a change of plan. A gap between markers alone cannot establish boredom.
 
 ## Earn the snowball
 

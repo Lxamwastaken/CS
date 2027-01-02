@@ -9,6 +9,7 @@ Each checkbox is a proposed playable change. Split large items into testable ste
 - [x] [In-range action prompts](https://github.com/Lxamwastaken/CS/pull/74). Require E to claim jade caches as well as coffins.
 - [x] [Vale Cut interface](https://github.com/Lxamwastaken/CS/pull/75). Replace ornate menu typography, focus ribbons, reward paper and results illustration.
 - [ ] Check text at 720p and 1080p, button focus, choice descriptions and the E prompt against dense crowds on a rendered build.
+- [x] [Decision markers](https://github.com/Lxamwastaken/CS/pull/76). Log voluntary detours and build-changing picks alongside player-reported dodges and actual rewards.
 - [ ] Replay seed 118. Record first voluntary detour, first build-changing choice and longest stretch without a decision. Compare with the existing swarm experiment before changing combat balance.
 
 **Sunfall Vale is the primary run.** Keep alternate landscapes for internal comparisons.

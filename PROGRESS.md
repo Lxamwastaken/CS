@@ -2,7 +2,13 @@
 
 ## Resume here
 
-Play `m11/vale-cut` above #74. Normal launches retain standard pacing.
+Play `m11/decision-markers` above #75. Normal launches retain standard pacing.
+
+### Decision replay
+
+Run `godot --script res://tests/record_baseline.gd -- --layout-seed=118`, choose Sunfall Vale and repeat with `--vale-swarms` appended. Tap F6 when committing to a detour, F7 after resuming from a pick that changed your plan, F9 when forced to dodge. Each pick logs automatically. Marker gaps include the opening and current tail in game time, and stay null until a marker exists. Compare marker rows with picks, position, gold and damage per source. A missing marker is not evidence of inactivity.
+
+Godot 4.8 headless runtime subset, fixed 60 FPS. check_baseline passed both modes including pause, first markers and resets. Verified 14 JSON rows per mode. measure_vale_opening with --short, layout 118 and combat seed 42, same WASD square and first-slot policy. Standard → trial at 90 seconds, arrivals 88 → 96, peak 34 → 54, hits 5 → 4, level 8 → 7, gold 39 → 32. No detours or player intent measured. Exclude timings from concurrent runs. Keep the trial optional.
 
 ### Interface and playtest handoff
 
