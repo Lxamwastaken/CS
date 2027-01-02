@@ -2,7 +2,17 @@
 
 ## Resume here
 
-Play `m11/crescent-moving-return` above #83. Normal launches retain standard pacing.
+Play `m11/crescent-return-trial` above #84. Normal launches retain standard combat and pacing.
+
+### Opt-in Crescent return
+
+Play Sunfall with `godot -- --layout-seed=118 --crescent-return`. Equip the gold Crescent with E. After impact, strafe to pull the blade through a second foe. A successful outbound strike permits one different enemy on the visible return path to take one Crescent hit. Results credit Crescent Return separately. The flag is ignored with --vale-swarms. No return damage in Encore or Endless. The live recorder labels the trial.
+
+Godot 4.8 headless runtime subset, 60 Hz. On #84 a temporary contact probe saw another foe within the 0.72 m blade radius on 3 of 75 returns. Reproduce the comparison with `godot --headless --fixed-fps 60 --script res://tests/measure_vale_opening.gd -- --layout-seed=118 --short --focus-crescent` and repeat with --crescent-return. In 90 seconds the trial added 20 return damage. Both reached level 8 with 90 HP, 5 hits, 40 gold and peak 44. In the temporary Crescent gate fixture below, the trial credited 436 return damage and ended at 30.00 s versus 30.58 s without it. Both died to contact. This is no evidence of improved survival.
+
+check_crescent_return compares holding still with D across a line of guards. Test default, trial, and both flags together. A staged crossing added 8 damage to one other guard only in the trial. Lost locks and simulated round 11 added zero. An isolated no-contact scan of 500 distant guards took a median 95 microseconds over 120 calls with the distance filter. This excludes enemy simulation and rendering. Test whether a person can read and steer the return in crowds without losing track of dodges before considering wider use.
+
+Passed the three return modes, Crescent, choices, accelerated Endless, Vale wave rules, two recorder runs and speed comparison (31 m/s cap). Windows preset PCK passed the trial crossing and reproduced the opening damage totals. Source import of the entire repository, native Windows export and rendered tests remain open.
 
 ### Crescent in motion
 

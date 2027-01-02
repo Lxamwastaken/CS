@@ -61,6 +61,7 @@ Keep the environment visible during coffin choices. Let players skip the reveal 
 
 - Keep the flat run and the existing Outer Gardens experience available as comparisons. A stage transition must carry the build while resetting local encounters and making the new traversal challenge obvious. Put major rule changes behind a separate playable route until evaluated.
 - The Crescent tracks its original target until the strike, then travels from that point to the moving player. If the target disappears, finish the arc at its last position without transferring the hit. Keep damage and cooldown timing independent of travel distance.
+- In the separate Sunfall return trial, reward steering the visible blade through one other foe after a successful strike. Respect height, ignore spawning enemies and never hit the original target twice. Test separately from swarm pacing. Leave Encore and Endless unchanged.
 - Measure individual kunai and contact effects with independent attacks disabled in isolated tests. Keep both weapons enabled for live pressure checks. Preserve Sweep +1 per pick, voluntary shrine activation, distinct jade and relic rewards, five boss picks and reliable retry.
 - Permanent feats unlock optional play styles. Keep both original profiles available and preserve unknown save keys. Lookout trades throw frequency for reach.
 - Reveal existing gear once on the first relic rank. Keep the head and throwing hand clear and avoid triggering equip animations during combat.

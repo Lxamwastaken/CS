@@ -6,6 +6,8 @@ extends MeshInstance3D
 var floor_y: float
 
 func _ready() -> void:
+	var args := OS.get_cmdline_user_args()
+	weapon.return_trial = "--crescent-return" in args and "--vale-swarms" not in args
 	if weapon.equipped:
 		queue_free()
 		return
@@ -14,7 +16,7 @@ func _ready() -> void:
 	mesh = weapon._blade.mesh
 	material_override = weapon._blade.material_override
 	var sign := Label3D.new()
-	sign.text = "CRESCENT"
+	sign.text = "CRESCENT  /  LINE UP THE RETURN" if weapon.return_trial else "CRESCENT"
 	sign.font = preload("res://ui/type/ValeCut.ttf")
 	sign.font_size = 40
 	sign.pixel_size = 0.007

@@ -173,6 +173,7 @@ class Observer extends Node:
 			"damage_sources": run.damage_by_source, "gold": run.gold,
 			"crescent": player.crescent.equipped, "crescent_damage": player.crescent.damage,
 			"crescent_cooldown": player.crescent.cooldown,
+			"crescent_return_trial": player.crescent.return_trial,
 			"window_frame_p95_us": _p95_us(), "frames": frame_times.size(),
 			"swarm_trial": swarm_trial, "window_peak_alive": peak_alive,
 			"event": reason, "route": route, "seconds": run.elapsed,
