@@ -10,11 +10,14 @@
 
 [ext_resource type="Script" path="res://traversal/vale_layout.gd" id="6_layout"]
 
+[ext_resource type="Script" path="res://traversal/vale_waves.gd" id="7_waves"]
+
 [node name="SunfallVale" instance=ExtResource("1_run")]
 script = ExtResource("6_layout")
 region_name = "Sunfall Vale"
 
 [node name="Spawner" parent="."]
+script = ExtResource("7_waves")
 gate_required = true
 
 [node name="RunManager" parent="."]
@@ -140,4 +143,3 @@ theme_override_font_sizes/font_size = 22
 theme_override_colors/font_color = Color(0.71, 1, 0.88, 1)
 theme_override_colors/font_outline_color = Color(0.04, 0.12, 0.14, 1)
 theme_override_constants/outline_size = 7
-

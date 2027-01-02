@@ -11,7 +11,8 @@ Each checkbox is a proposed playable change. Split large items into testable ste
 - [x] [Repeat Crescent attacks](https://github.com/Lxamwastaken/CS/pull/63). Verify three automatic throws and exact damage credit on Vale.
 - [x] [Carry charm counts](https://github.com/Lxamwastaken/CS/pull/65) through internal stage changes and check Sweep in accelerated Endless.
 - [ ] Verify Crescent readability, rapid kunai in live crowds and rendered upgrade accounting. Play through the gate, five picks, frenzy and Endless on Vale.
-- [ ] After matched baselines, compare alternating swarms and recovery in the first five minutes on Vale before interception or special attack tuning. Preserve Endless.
+- [x] [Opt-in Vale swarm comparison](https://github.com/Lxamwastaken/CS/pull/68). Add repeatable input playback and record peak enemies and frame time per window.
+- [ ] Compare five minutes with and without `--vale-swarms` in rendered play. Record forced dodges, build, progression and frame times before enabling changes by default or tuning interception and special attacks. Preserve Endless.
 
 **Active work starts here.** Follow the first open M11 step. M9 and M10 below retain outstanding playtests. Keep routine cleanup in separate PRs so it cannot change the comparison. The aim is a hard opening, an earned snowball and late threats that still demand attention.
 

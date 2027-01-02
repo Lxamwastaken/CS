@@ -28,7 +28,7 @@ Keep ordinary enemies vulnerable to overwhelming damage. Use occasional threats 
 
 Endless rounds may become safely AFK after a build has earned overwhelming power. Treat that as a late-run reward while measuring swarm frame time before moving the same density into early stages.
 
-Sunfall Vale is the single player-facing map. Keep comparison scenes accessible for tests. Prioritize pressure from surrounding crowds and recovery between swarms. Keep health, damage, special attacks and Endless balance fixed during pacing experiments.
+Sunfall Vale is the single player-facing map. Keep comparison scenes accessible for tests. Prioritize pressure from surrounding crowds and recovery between swarms. Use `--vale-swarms` to compare bursts against ordinary launches. Count enemies and hits separately. Only a player can say which dodge felt necessary. Keep health, damage, special attacks and Endless balance fixed during pacing experiments.
 
 Before the snowball, standing still indefinitely or circling without looking should eventually fail under sustained pressure. Short safe windows are a reward. If an attentive player cannot explain what hit them and name a move that would have worked, fix the cue or escape before increasing damage.
 
