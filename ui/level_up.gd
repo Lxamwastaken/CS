@@ -85,7 +85,7 @@ func offer_relics(options: Array[int], ranks: Array[int], price := 0, purchase :
 	_clear_buttons()
 	for id in options:
 		var card := RelicCard.new()
-		card.setup_relic(id, ranks[id] + 1, buttons.get_child_count())
+		card.setup_relic(id, ranks, buttons.get_child_count())
 		card.pressed.connect(_pick_relic.bind(id, card))
 		buttons.add_child(card)
 	if _purchase.is_valid():

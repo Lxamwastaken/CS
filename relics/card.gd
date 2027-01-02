@@ -8,12 +8,14 @@ var detail: String
 var badge: Texture2D
 var rank_text: String
 
-func setup_relic(id: int, rank: int, index: int) -> void:
+func setup_relic(id: int, ranks: Array[int], index: int) -> void:
 	_setup_tag(index)
 	title = Relic.NAMES[id]
-	detail = Relic.describe(id, rank)
+	var preview := ranks.duplicate()
+	preview[id] += 1
+	detail = Relic.describe(id, preview)
 	badge = Relic.icon(id)
-	rank_text = "RANK  " + Relic.RANKS[rank - 1]
+	rank_text = "RANK  " + Relic.RANKS[ranks[id]]
 	accessibility_name = "%d. %s. %s. %s" % [key, title, rank_text, detail]
 
 func _draw() -> void:
