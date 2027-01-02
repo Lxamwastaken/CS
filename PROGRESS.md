@@ -2,7 +2,13 @@
 
 ## Resume here
 
-Play `m11/jade-batch` above #65. Liam wants substantially larger swarms, with dropped XP performance addressed first. Next profile mixed combat with live kills and drops, then compare the opening baseline. Keep spawn budgets fixed until measured.
+Play `m11/pickup-layer` above #66. Compare the opening before experimenting with swarms.
+
+### Mixed combat and mass pickup
+
+Godot 4.8 headless at fixed 60 FPS, Vale layout and RNG seed 42. Copy tests/measure_mixed_drops.gd to #66 for comparison. Round 11 state, production spawner with timer off, 100 or 250 simultaneous arrivals, 18 targets, 200 damage every 100 ms, 2,000 extra gems, 40 m magnet at tick 135 and inflated XP threshold to avoid menus. Over 210 frames, enemy contacts with those gems fell from 4,337 / 14,003 to zero. Kills (95 / 219), gold (2,093 / 2,214) and XP (2,132 / 2,324) matched. Median wall ms fell 18.7 → 17.3 and 48.1 → 35.6. P95 changed 81.0 → 85.6 and 112.9 → 81.3. Single paired stress run. Repeat on Windows before inferring frame budgets.
+
+ Liam wants substantially larger swarms, with dropped XP performance addressed first. Next profile mixed combat with live kills and drops, then compare the opening baseline. Keep spawn budgets fixed until measured.
 
 ### Ground jade
 

@@ -26,7 +26,8 @@ Each checkbox is a proposed playable change. Split large items into testable ste
 - [ ] 05 **Directional swarms.** Try one clearly signalled flank followed by a lull. Compare it with steady pressure at the same total count. Retain it only if players change their route and can explain why.
 - [ ] 06 **Escape routes.** Test edges, all four corners and overlapping keeper attacks at starter speed. Verify a visible exit without a rare upgrade. Check that an experienced player can exploit momentum to take a faster line.
 - [x] [Batch dropped jade visuals](https://github.com/Lxamwastaken/CS/pull/66). Measure 0–5,000 idle drops and verify individual collection, gold and boss rewards.
-- [ ] Check rendered jade and profile large mixed swarms with live drops, pickup bursts and movement before increasing density.
+- [x] [Isolate XP pickups from enemies](https://github.com/Lxamwastaken/CS/pull/67) and profile mixed kills and pickup bursts.
+- [ ] Check rendered jade, player movement, sustained frame time and memory during real Endless rounds.
 - [ ] 07 **Crowd cost.** Measure frame times, memory and active enemy counts during the same route, frenzy and repeated Endless rounds. Profile before raising the cap. Recheck controls and warnings under load.
 - [ ] 08 **Discovery.** Prototype one optional shrine with a consistent danger cue and a safe landmark for comparison. Ask a new player what they expect before activation and what they recognize next time. Keep the consequence discoverable and any permanent cost explicit.
 - [ ] 09 **Opening and snowball.** Compare cautious and risky routes. Record the first meaningful upgrade, first pack cleared effortlessly and time spent waiting for power. Improve early choices if the opening feels slow. Preserve exceptional combinations.
