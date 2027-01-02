@@ -2,7 +2,24 @@
 
 ## Resume here
 
-Play `m11/run-charm-counts` above #64. Next profile mixed crowds and collect the paired opening baseline before pacing changes.
+Play `m11/jade-batch` above #65. Liam wants substantially larger swarms, with dropped XP performance addressed first. Next profile mixed combat with live kills and drops, then compare the opening baseline. Keep spawn budgets fixed until measured.
+
+### Ground jade
+
+Godot 4.8, production Sunfall Vale scene, fixed 60 FPS headless, seed 42, spawner off. Run `tests/measure_jade.gd` on this branch and copy the same probe to #65 for comparison. Two runs per version, 90 samples after 20 warmup frames per count. Median wall ms per frame:
+
+| Idle gems | #65 | Batched |
+|---|---|---|
+| 0 | 1.4 / 4.2 | 5.8 / 1.8 |
+| 500 | 3.6 / 6.1 | 5.7 / 3.1 |
+| 2,000 | 9.0 / 13.3 | 7.2 / 5.6 |
+| 5,000 | 24.7 / 21.9 | 12.6 / 11.2 |
+
+Small samples vary. At 5,000, p95 fell from 39.1 / 45.4 to 21.1 / 17.1 ms. Each gem still has a physics area. check_jade_batch, check_gold and check_finish passed, including five picks on Vale. Check rendered jade color, bobbing, motion during magnet pickup, and camera culling on terrain. Headless tests cannot establish GPU cost or visibility.
+
+### Prior handoff
+
+
 
 Stage transfer retained Sweep target gains but lost its displayed count. Godot 4.8 headless check_run_stats reproduced a missing ×3 before the fix and passed after, including retry. check_stage_transition passed after correcting its SceneTree lookup. check_endless passed 18 Sweep stacks across 100 accelerated rounds on both flat and Vale (append `-- --vale`). These are controlled transitions, not real-time endurance. Check rendered results with all upgrades.
  The repeating cooldown prevented a second automatic Crescent. With one-shot cooldown, `check_crescent.gd` on Vale passed three visible launch/return cycles and 24 credited damage on a stationary guard with kunai disabled. Verify readability with kunai active. Begin run enters Sunfall Vale. Use `-- --comparison-routes` for internal routes. The baseline recorder enables them automatically. Test the free opening, 40-gold shop, three optional shrines and E beyond the southern crown. Confirm five picks, frenzy, encore, Endless and retry in rendered play.
