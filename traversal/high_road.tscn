@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://scenes/main.tscn" id="1_run"]
 [ext_resource type="Script" path="res://traversal/course.gd" id="2_course"]
-[ext_resource type="FontFile" path="res://ui/type/Fraunces_700Bold.ttf" id="3_font"]
+[ext_resource type="FontFile" path="res://ui/type/ValeCut.ttf" id="3_font"]
 [ext_resource type="PackedScene" path="res://traversal/shrines/shrines.tscn" id="4_shrines"]
 
 [node name="HighRoad" instance=ExtResource("1_run")]

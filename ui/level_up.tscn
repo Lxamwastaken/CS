@@ -8,8 +8,8 @@
 [ext_resource type="Resource" uid="uid://cgahno55tnh2d" path="res://upgrades/Swift_Feet.tres" id="6_dsysc"]
 [ext_resource type="Resource" uid="uid://0x6g4vm6143o" path="res://upgrades/Tough_Skin.tres" id="7_rd747"]
 
-[ext_resource type="FontFile" path="res://ui/type/Fraunces_700Bold.ttf" id="8_serif"]
-[ext_resource type="Texture2D" path="res://ui/ink/bough.svg" id="9_leaf"]
+[ext_resource type="FontFile" path="res://ui/type/ValeCut.ttf" id="8_serif"]
+[ext_resource type="Script" path="res://ui/vale_stamp.gd" id="9_leaf"]
 
 [ext_resource type="Script" path="res://relics/reveal.gd" id="10_reveal"]
 [ext_resource type="AudioStream" path="res://audio/foley/impactGlass_light_001.ogg" id="11_burst"]
@@ -47,7 +47,7 @@ alignment = 1
 [node name="Left" type="TextureRect" parent="Center/Box/Header"]
 custom_minimum_size = Vector2(180, 30)
 layout_mode = 2
-texture = ExtResource("9_leaf")
+script = ExtResource("9_leaf")
 expand_mode = 1
 stretch_mode = 5
 
@@ -60,7 +60,7 @@ text = "LEVEL  2"
 [node name="Right" type="TextureRect" parent="Center/Box/Header"]
 custom_minimum_size = Vector2(180, 30)
 layout_mode = 2
-texture = ExtResource("9_leaf")
+script = ExtResource("9_leaf")
 expand_mode = 1
 stretch_mode = 5
 flip_h = true

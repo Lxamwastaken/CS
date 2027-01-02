@@ -5,7 +5,7 @@ signal finished
 
 const Relic := preload("res://relics/relic.gd")
 const Stage := preload("res://relics/coffin_stage.gd")
-const FONT := preload("res://ui/type/Fraunces_700Bold.ttf")
+const FONT := preload("res://ui/type/ValeCut.ttf")
 const BONE := Color("#fff1ce")
 const EMBER := Color("#ff8e32")
 const JADE := Color("#6be7cb")
